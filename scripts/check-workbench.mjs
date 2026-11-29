@@ -18,9 +18,13 @@ await new Promise(r=>setTimeout(r,30));
 const $=s=>d.querySelector(s);
 const click=s=>{assert.ok($(s),s);$(s).click();};
 const archive=()=>JSON.parse($('#export-preview').textContent);
+const fittingStock=()=>archive().inventory.find(material=>material.id==='MAT-F01').currentQuantity;
 function test(name,fn){fn();results.push({name,pass:true});}
 
 test('initial scenario and guided steps',()=>{
+  assert.match($('#meta-title').textContent,/回声岛/);
+  assert.equal(d.querySelectorAll('.passport').length,6);
+  assert.match($('#case-current').textContent,/声光款/);
   assert.equal($('#sum-gap').textContent,'2 件');
   assert.equal(d.querySelectorAll('.step-panels > .panel:not([hidden])').length,1);
   click('#case-next');assert.equal($('#step-2').hidden,false);
@@ -30,16 +34,26 @@ test('stock update refreshes passport, gap and focus',()=>{
   assert.equal($('#sum-gap').textContent,'0 件');
   assert.match(d.querySelectorAll('.passport')[3].textContent,/当前可用8 件/);
   assert.equal(d.activeElement.id,'inv-MAT-F01');
-  assert.equal(archive().inventory[3].currentQuantity,8);
+  assert.equal(fittingStock(),8);
   assert.equal(archive().changeHistory.length,1);
 });
-test('plan switch changes selected gap and assembly order',()=>{
+test('plan switch changes stock gap, assembly materials, and illustration',()=>{
   click('[data-scenario="initial"]');click('[data-select-plan="PLAN-B"]');
   assert.equal($('#sum-gap').textContent,'0 件');
   click('#asm-next');click('#asm-next');
-  assert.equal(d.querySelectorAll('#asm-svg .shape-shell').length,2);
-  assert.equal(d.querySelectorAll('#asm-svg .shape-wood').length,0);
-  assert.match($('#asm-detail').textContent,/可复用螺栓 × 2/);
+  assert.ok($('#asm-svg .shape-platter'));
+  assert.ok($('#asm-svg .fabric-trim'));
+  assert.equal($('#asm-svg .shape-speaker'),null);
+  assert.equal($('#asm-svg .shape-lens'),null);
+  assert.match($('#asm-detail').textContent,/旧连接件 × 2/);
+  assert.equal(archive().selectedPlan.requirements['MAT-S01'],undefined);
+  for (const plan of data.plans) {
+    const planned = {};
+    for (const materials of plan.stepMaterials) {
+      for (const [id, qty] of Object.entries(materials)) planned[id] = (planned[id] ?? 0) + qty;
+    }
+    assert.deepEqual(planned,plan.requirements);
+  }
 });
 test('confirmation immediately updates archive and invalidates on inventory change',()=>{
   const cb=$('[data-confirm-step]');cb.checked=true;cb.dispatchEvent(new w.Event('change',{bubbles:true}));
@@ -50,22 +64,24 @@ test('confirmation immediately updates archive and invalidates on inventory chan
 });
 test('numeric boundary and reset stop playback state',()=>{
   const input=$('#inv-MAT-F01');input.value='-5';input.dispatchEvent(new w.Event('change',{bubbles:true}));
-  assert.equal(archive().inventory[3].currentQuantity,0);
+  assert.equal(fittingStock(),0);
   click('#asm-play');click('#reset-case');
   assert.equal($('#asm-play').getAttribute('aria-pressed'),'false');
-  assert.equal(archive().inventory[3].currentQuantity,6);
+  assert.equal(fittingStock(),6);
   assert.equal(archive().changeHistory.length,0);
 });
 test('export blob is generated and checked against displayed values',()=>{
   click('[data-scenario="complete"]');click('#export-json');click('#export-html');
   assert.equal(blobs.length,2);
+  assert.equal(archive().meta.caseId,'ECHO-ISLE-001');
   assert.equal(archive().selectedPlan.gaps.length,0);
+  assert.equal(archive().assembly.steps[2].plannedMaterials['MAT-L01'],1);
   assert.ok(blobs[0].size>1000);assert.ok(blobs[1].size>1000);
 });
 test('add two scenario adds to the current inventory',()=>{
   const input=$('#inv-MAT-F01');input.value='20';input.dispatchEvent(new w.Event('change',{bubbles:true}));
   click('[data-scenario="complete"]');
-  assert.equal(archive().inventory[3].currentQuantity,22);
+  assert.equal(fittingStock(),22);
 });
 test('export status describes selected plan and expires when state changes',()=>{
   click('[data-scenario="initial"]');click('[data-select-plan="PLAN-B"]');click('#export-json');

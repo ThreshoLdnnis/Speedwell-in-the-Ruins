@@ -53,17 +53,17 @@ def stage_background():
 
 def camera(yaw, show_labels):
     sine, cosine = math.sin(yaw), math.cos(yaw)
-    sin_pitch, cos_pitch = math.sin(.49), math.cos(.49)
+    sin_pitch, cos_pitch = math.sin(.37), math.cos(.37)
     right = (cosine, 0, -sine)
     up = (-sine * sin_pitch, cos_pitch, -cosine * sin_pitch)
     forward = (sine * cos_pitch, sin_pitch, cosine * cos_pitch)
-    focus = (0, .70, 0)
+    focus = (0, 1.45, 0)
     eye = [focus[i] + 11 * forward[i] for i in range(3)]
-    offset = (WIDTH * .57 if show_labels else WIDTH * .50, HEIGHT * .46)
+    offset = (WIDTH * .60 if show_labels else WIDTH * .50, HEIGHT * .49)
 
     def project(point):
         relative = [value - center for value, center in zip(point, focus)]
-        factor = 113 * 11 / (11 - dot(relative, forward))
+        factor = 103 * 11 / (11 - dot(relative, forward))
         return offset[0] + dot(relative, right) * factor, offset[1] - dot(relative, up) * factor
 
     return project, eye, forward
@@ -86,7 +86,7 @@ def draw_geometry(drawing, mesh, amount, yaw, show_labels):
         projected.append((dot(center, forward), face, points))
     for _, face, points in sorted(projected, key=lambda item: item[0]):
         rgb = tuple(int(face['color'][i:i + 2], 16) for i in (1, 3, 5))
-        strength = .56 + .56 * max(0, dot(face['normal'], (-.36, .81, .46)))
+        strength = 1.03 if face['glow'] else .51 + .62 * max(0, dot(face['normal'], (-.36, .81, .46)))
         rim = max(0, dot(face['normal'], (.58, .2, -.79)))
         color = tuple(min(255, round(value * strength + rim * light)) for value, light in zip(rgb, (9, 19, 11)))
         edge = tuple(round(.80 * value + .20 * light) for value, light in zip(color, (196, 206, 195))) if face['edge'] else None
@@ -102,12 +102,12 @@ def load_font(filename, size):
 
 def draw_labels(drawing, stage, fonts):
     mono, title, caption = fonts
-    drawing.text((38, 39), 'REFORM / DEMO-001', font=mono, fill='#b1c6a8')
+    drawing.text((38, 39), 'REFORM / ECHO ISLE', font=mono, fill='#b1c6a8')
     drawing.line((38, 72, 200, 72), fill='#61785b')
     drawing.text((38, 90), stage, font=title, fill='#edf3e9', spacing=5)
-    drawing.text((38, 551), 'PLAN A', font=mono, fill='#c2d5b7')
+    drawing.text((38, 551), 'LIGHT + SOUND', font=mono, fill='#c2d5b7')
     drawing.text((38, 578), 'Concept geometry / illustrative order', font=caption, fill='#a7bda2')
-    drawing.text((WIDTH - 236, HEIGHT - 58), 'ReForm / Assembly Study', font=mono, fill='#a2b99d')
+    drawing.text((WIDTH - 250, HEIGHT - 58), 'Echo Isle / Assembly Study', font=mono, fill='#a2b99d')
 
 
 def main():
@@ -123,8 +123,8 @@ def main():
             draw_labels(drawing, stage, fonts)
         return picture
 
-    render(.85, .56).save(ROOT / 'assembly-poster.jpg', quality=90, optimize=True)
-    render(.12, .56).save(ROOT / 'assembly-assembled.jpg', quality=89, optimize=True)
+    render(.93, .29).save(ROOT / 'assembly-poster.jpg', quality=90, optimize=True)
+    render(0, .29).save(ROOT / 'assembly-assembled.jpg', quality=89, optimize=True)
     video_path = ROOT / 'assembly-motion.webm'
     writer = cv2.VideoWriter(str(video_path), cv2.VideoWriter_fourcc(*'VP80'), FPS, (WIDTH, HEIGHT))
     if not writer.isOpened():
@@ -134,7 +134,7 @@ def main():
         for frame in range(round(SECONDS * FPS)):
             elapsed = frame / FPS
             amount = ease((elapsed - .5) / 1.6) - ease((elapsed - 3.8) / 1.45)
-            yaw = .59 + .39 * math.sin(math.pi * elapsed / SECONDS)
+            yaw = .29 + .36 * math.sin(math.pi * elapsed / SECONDS)
             stage = next(label for stop, label in [
                 (.55, '01 / REFERENCE\nFORM'),
                 (2.3, '02 / SEPARATE\nCOMPONENTS'),

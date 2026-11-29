@@ -14,7 +14,8 @@
   const info = document.getElementById('component-info');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const defaultInfo = info.textContent;
-  const camera = { yaw: .58, pitch: .49, zoom: 1 };
+  const initialCamera = { yaw: .29, pitch: .37, zoom: 1 };
+  const camera = { ...initialCamera };
   let activeComponent = 'all';
   let spread = Number(slider.value) / 100;
   let width = 0;
@@ -42,14 +43,14 @@
     const right = [cx,0,-sx];
     const up = [-sx * sp,cp,-cx * sp];
     const forward = [sx * cp,sp,cx * cp];
-    const focus = [0,.70,0];
+    const focus = [0,1.45,0];
     const location = forward.map((axis, index) => focus[index] + 11 * axis);
-    const scale = Math.min(width / 6.7, height / 4.85) * zoom;
+    const scale = Math.min(width / 7.35, height / 5.50) * zoom;
     const project = point => {
       const relative = [point[0], point[1] - focus[1], point[2]];
       const depth = dot(relative, forward);
       const magnitude = scale * 11 / (11 - depth);
-      return [width / 2 + dot(relative,right) * magnitude, height * .47 - dot(relative,up) * magnitude, depth];
+      return [width / 2 + dot(relative,right) * magnitude, height * .49 - dot(relative,up) * magnitude, depth];
     };
     return { project, location, depthAt: point => dot(point, forward) };
   }
@@ -77,9 +78,13 @@
       line(project([-3.25,-.84,axis]), project([3.25,-.84,axis]), color);
     }
     if (spread > .15) {
-      for (const x of [-1.62,1.62]) {
-        const from = project([x,.28 - spread*.7,.85]);
-        const to = project([x,.40 + spread*1.05,.85]);
+      for (const [anchor, displacement] of [
+        [[-.63,1.69,.20],[-1.17,.34,.28]],
+        [[.28,1.84,-.79],[.48,.69,-.86]],
+        [[.99,.66,.80],[1.22,.12,.40]]
+      ]) {
+        const from = project(anchor);
+        const to = project(anchor.map((axis,i) => axis + displacement[i] * spread));
         context.setLineDash([3,6]);
         line(from,to,'#adc7a082');
         context.setLineDash([]);
@@ -89,7 +94,7 @@
 
   function fillFace(face, points) {
     const selected = activeComponent === 'all' || face.id === activeComponent;
-    const strength = .56 + .56 * Math.max(0, dot(face.normal, [-.36,.81,.46]));
+    const strength = face.glow ? 1.03 : .51 + .62 * Math.max(0, dot(face.normal, [-.36,.81,.46]));
     const rim = Math.max(0, dot(face.normal, [.58,.2,-.79]));
     const tones = face.rgb.map((channel, i) => clamp(Math.round(channel * strength + rim * [9,19,11][i]), 0, 255));
     context.beginPath();
@@ -188,7 +193,7 @@
     activeComponent = button.dataset.component;
     for (const current of components.children) current.setAttribute('aria-pressed', String(current === button));
     const part = scene.components.find(component => component.id === activeComponent);
-    info.textContent = part ? `${part.code} · ${part.count}。${part.description}` : defaultInfo;
+    info.textContent = part ? `${part.code}${part.count ? ` · ${part.count}` : ''}。${part.description}` : defaultInfo;
     drawSoon();
   });
   slider.addEventListener('input', () => {
@@ -199,7 +204,7 @@
   reducedMotion.addEventListener('change', stopPlayback);
   reset.addEventListener('click', () => {
     stopPlayback();
-    Object.assign(camera, { yaw: .58, pitch: .49, zoom: 1 });
+    Object.assign(camera, initialCamera);
     updateSpread(.72);
   });
   canvas.addEventListener('pointerdown', event => {

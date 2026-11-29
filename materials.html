@@ -1,27 +1,70 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b09"><meta name="description" content="浏览归塑项目的示例材料护照与材料证据链。">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><title>材料智能中心 · 归塑 ReForm</title><script defer src="site.js"></script></head>
-<body><a class="skip-link" href="#content">跳至正文</a>
-<header class="site-header"><div class="site-inner">
-  <a class="brand" href="index.html"><span class="brand-mark">R<span>F</span></span><span>归塑 <b>ReForm</b></span></a>
-  <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-  <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="materials.html" aria-current="page">材料智能</a><a href="design.html">AI 设计</a><a href="manufacture.html">制造流程</a><a href="cases.html">产品案例</a></nav>
-  <a class="btn btn-header" href="workbench/index.html">体验工作台</a>
-</div></header><main id="content"><section class="site-inner page-lead"><div><p class="micro">MATERIAL INTELLIGENCE</p><h1>材料智能中心</h1><p class="lede">让每件旧料在进入设计前，都有一份记录来源、库存和待确认事项的材料护照。</p></div><a class="btn" href="workbench/index.html#step-2">编辑示例库存</a></section>
-<section class="site-inner split feature-split material-feature">
- <figure class="media-figure"><img src="assets/img/material-inventory.jpg" alt="旧木板、金属角码和电子外壳的分类概念" loading="lazy"><figcaption>概念图 · 材料采集与分类</figcaption></figure>
- <div class="inspector panel"><p class="micro">MATERIAL PASSPORT</p><h2>材料护照</h2>
- <div class="segmented" role="group" aria-label="选择材料"><button type="button" data-mat="MAT-W01" aria-pressed="true">旧木板</button><button type="button" data-mat="MAT-M01" aria-pressed="false">角码</button><button type="button" data-mat="MAT-E01" aria-pressed="false">外壳</button><button type="button" data-mat="MAT-F01" aria-pressed="false">螺栓</button></div>
- <dl class="readout" id="material-readout" aria-live="polite"><div><dt>材料编号</dt><dd data-field="id">MAT-W01</dd></div><div><dt>初始库存</dt><dd data-field="quantity">1 件</dd></div><div><dt>表观尺寸</dt><dd data-field="dimensions">400 × 300 × 18 mm（演示值）</dd></div><div><dt>来源状态</dt><dd data-field="provenance">虚构示例</dd></div></dl>
- <p class="quiet" data-field="risk">真实使用前需检查开裂、污染及承载能力</p>
- </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="查阅回声岛用到的六类废旧物件、再造用途与材料护照。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+  <title>材料智能中心 · 归塑 ReForm</title>
+</head>
+<body>
+<a class="skip-link" href="#content">跳至正文</a>
+<header class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">R<span>F</span></span><span>归塑 <b>ReForm</b></span></a>
+    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav id="site-nav" class="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="materials.html" aria-current="page">材料智能</a>
+      <a href="design.html">AI 设计</a>
+      <a href="manufacture.html">制造流程</a>
+      <a href="cases.html">产品案例</a>
+    </nav>
+    <a class="btn btn-header" href="workbench/index.html">体验工作台</a>
+  </div>
+</header>
+<main id="content">
+<section class="site-inner page-lead story-lead">
+  <div><p class="micro">MATERIAL INTELLIGENCE / 材料智能中心</p><h1>每件旧物，都有下一种用途</h1><p class="lede">托盘的同心纹、镜头的玻璃、毛绒上旧旧的针脚，都是设计的起点。点选它们，看看我们打算保留什么。</p></div>
+  <a class="btn" href="workbench/index.html#step-2">试着调整库存</a>
 </section>
-<section class="site-inner detail-section"><div class="section-head"><div><p class="micro">EVIDENCE CHAIN</p><h2>让观察、测量和确认各有出处。</h2></div></div>
-<div class="line-grid three"><article><h3>采集</h3><p>拍摄原貌，记录来源、日期和待处理状态。</p></article><article><h3>测量</h3><p>按统一单位录入尺寸、质量和可用数量。</p></article><article><h3>复核</h3><p>需要检测的成分、污染和强度保留待确认。</p></article></div>
-<details class="disclosure"><summary>查看材料护照 JSON</summary><pre><code id="material-json">{
-  "id": "MAT-W01",
-  "quantity": 1,
-  "provenance": "虚构示例"
-}</code></pre></details></section><div class="site-inner module-more"><span class="micro">CONTINUE THE LOOP</span><a class="btn" href="design.html">AI 设计工作室</a><a class="btn" href="workbench/index.html">进入工作台</a></div></main><footer class="site-footer"><div class="site-inner footer-inner"><div><a class="brand" href="index.html"><span class="brand-mark">R<span>F</span></span><span>归塑 <b>ReForm</b></span></a><p>以可追溯的材料数据，连接循环设计与制造。</p></div><div class="footer-links"><a href="workbench/index.html">交互工作台</a><a href="docs/project-plan.html">项目规划书</a><a href="https://github.com/ThreshoLdnnis/NVIDIA-Qoder-GUISU">GitHub</a></div><span class="micro">HACK4GOOD / 环保议题 · 阶段原型</span></div></footer></body></html>
+<section class="site-inner split feature-split material-feature">
+  <figure class="media-figure "><img src="assets/img/echo-isle-materials.webp" alt="旧唱片机托盘、摄像头镜头、灯带、旧金属件、毛绒布套和音响平铺在工作台" loading="lazy"><figcaption>概念图 · 回声岛的六类用料</figcaption></figure>
+  <div class="inspector panel"><p class="micro">MATERIAL PASSPORT</p><h2>旧物的下一站</h2>
+    <div class="segmented" role="group" aria-label="选择回声岛材料">
+      <button type="button" data-mat="MAT-P01" aria-pressed="true">唱片机托盘</button>
+      <button type="button" data-mat="MAT-C01" aria-pressed="false">摄像头镜头</button>
+      <button type="button" data-mat="MAT-L01" aria-pressed="false">旧灯带</button>
+      <button type="button" data-mat="MAT-F01" aria-pressed="false">连接件</button>
+      <button type="button" data-mat="MAT-T01" aria-pressed="false">毛绒外套</button>
+      <button type="button" data-mat="MAT-S01" aria-pressed="false">旧音响</button>
+    </div>
+    <p class="material-role" id="material-role" aria-live="polite">保留唱片托盘的同心圆纹，让它成为整座岛的底座。</p>
+    <dl class="readout" id="material-readout" aria-live="polite">
+      <div><dt>材料编号</dt><dd data-field="id">MAT-P01</dd></div>
+      <div><dt>示例库存</dt><dd data-field="quantity">1 件</dd></div>
+      <div><dt>尺寸记录</dt><dd data-field="dimensions">待现场测量</dd></div>
+      <div><dt>记录来源</dt><dd data-field="provenance">演示资料</dd></div>
+    </dl>
+    <p class="quiet" data-field="risk">试制时检查托盘边缘和安装定位。</p>
+  </div>
+</section>
+<section class="site-inner detail-section">
+  <div class="section-head"><div><p class="micro">BEFORE THE WORKBENCH</p><h2>留下好用的，也记下待确认的。</h2></div></div>
+  <div class="line-grid three"><article><h3>看材料</h3><p>拍下原貌与磨损，给每件旧物一个编号，之后还能找回它。</p></article><article><h3>量尺寸</h3><p>记录尺寸、质量和可用数量，注明数据来自实测、估计还是示例。</p></article><article><h3>做检查</h3><p>镜头只作装饰，音响和灯带留待检修。毛绒可以拆下清洁和更换。</p></article></div>
+  <details class="disclosure"><summary>查看这件旧物的档案数据</summary><pre><code id="material-json">等待示例数据</code></pre></details>
+</section><div class="site-inner module-more"><span class="micro">回声岛的下一站</span><a class="btn" href="design.html">看看旧物如何变成设计</a></div>
+</main>
+<footer class="site-footer">
+  <div class="site-inner footer-inner">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">R<span>F</span></span><span>归塑 <b>ReForm</b></span></a>
+      <p>让每件旧物，都有下一次出场。</p></div>
+    <div class="footer-links"><a href="workbench/index.html">交互工作台</a><a href="docs/project-plan.html">原始规划书</a><a href="https://github.com/ThreshoLdnnis/NVIDIA-Qoder-GUISU">GitHub</a></div>
+    <span class="micro">HACK4GOOD / 循环设计原型</span>
+  </div>
+</footer>
+</body>
+</html>

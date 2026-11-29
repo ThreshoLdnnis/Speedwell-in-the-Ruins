@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="归塑工作台。检查材料护照、调整库存、比较预设方案、预演装配并导出材料档案。">
-<title>归塑 ReForm | 循环设计工作台</title>
+<meta name="description" content="在回声岛工作台，给退役旧物分配新角色，比较声光款与静光款，沿装配步骤留下再造档案。">
+<title>回声岛工作台 · 归塑 ReForm</title>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="workbench.css">
 <script src="app.js" defer></script>
@@ -24,26 +24,26 @@
 <main id="case" class="wb-frame" tabindex="-1">
   <header class="wb-intro">
     <div>
-      <p class="wb-overline">REFORM / WORKBENCH</p>
-      <h1>循环设计工作台</h1>
-      <p class="wb-deck">初始库存只有 6 枚螺栓。试着补齐库存，或选用需要更少紧固件的方案，然后导出你的选择。</p>
+      <p class="wb-overline">ECHO ISLE / WORKBENCH</p>
+      <h1>给旧物排一场新演出。</h1>
+      <p class="wb-deck">唱片托盘、旧镜头和一圈灯带已经就位。手上有六枚连接件：你会再找两枚做声光款，还是让音响留给下一次修复，先做一座静光岛？</p>
     </div>
     <dl class="wb-meta">
-      <div><dt>案例</dt><dd id="meta-title">模块化工业艺术品</dd></div>
-      <div><dt>数据来源</dt><dd id="meta-status">虚构示例</dd></div>
+      <div><dt>案例</dt><dd id="meta-title">回声岛 Echo Isle</dd></div>
+      <div><dt>案例状态</dt><dd id="meta-status">概念案例</dd></div>
       <div><dt>数据版本</dt><dd id="meta-revision">—</dd></div>
     </dl>
   </header>
 
-  <noscript><p class="wb-fatal">材料工作台需要 JavaScript 才能加载数据和计算缺口。</p></noscript>
+  <noscript><p class="wb-fatal">开启 JavaScript 后，即可调整材料数量、比较两款回声岛。</p></noscript>
   <p id="wb-load-error" class="wb-fatal" role="alert" hidden></p>
 
   <div class="case-presets" aria-label="案例情景">
-    <span class="wb-overline">快速试验</span>
+    <span class="wb-overline">试试两种走法</span>
     <button type="button" class="btn btn-ghost btn-sm" data-scenario="initial">恢复初始库存</button>
-    <button type="button" class="btn btn-ghost btn-sm" data-scenario="complete">补入 2 枚螺栓</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-scenario="complete">补入 2 枚连接件</button>
     <a href="#step-3" class="btn btn-ghost btn-sm">比较两种方案</a>
-    <p id="case-feedback" class="case-feedback" role="status">该案例的改动保存在当前标签页。</p>
+    <p id="case-feedback" class="case-feedback" role="status">这一轮取舍会保存在当前标签页。</p>
   </div>
 
   <div class="case-layout">
@@ -62,16 +62,16 @@
         <!-- STEP 1 -->
         <section class="panel" id="step-1" aria-labelledby="s1-title">
           <div class="panel-head">
-            <h3 id="s1-title"><span class="num-badge">1</span> 材料护照 · 示例演示</h3>
-            <p class="panel-desc">每件示例材料的唯一编号、来源、尺寸、质量和当前可用数量。所有记录均使用虚构材料及示例测量值。</p>
+            <h3 id="s1-title"><span class="num-badge">1</span> 看见旧物的下一份工作</h3>
+            <p class="panel-desc">同一件旧物，旧身份和新用途都写进护照。这里的尺寸、重量和数量是概念设计用的示例值。</p>
           </div>
           <div class="passport-grid" id="passport-list"></div>
           <details class="callout wb-disclosure">
-            <summary class="callout-title">数据来源与复核说明</summary>
+            <summary class="callout-title">做实物之前，还要补哪些记录？</summary>
             <ul>
-              <li><strong>虚构示例</strong>：该条记录由需求文档构造，用于说明字段结构，不对应任何实物。</li>
-              <li><strong>待补证据</strong>：真实使用前需要照片、测量记录、成分或安全筛查结论。</li>
-              <li>外观不能推断成分：电子外壳的塑料类别、木材处理方式等必须检测后才能登记。</li>
+              <li>拍下旧物原貌，把可留用的部件编号，记录每个零件从哪来。</li>
+              <li>在接触真实材料后，补上尺寸、称重和需要复核的状态。</li>
+              <li>旧镜头负责造型。灯带与音响进入试制前，分别确认供电、温升和部件状态。</li>
             </ul>
           </details>
         </section>
@@ -79,8 +79,8 @@
         <!-- STEP 2 -->
         <section class="panel" id="step-2" hidden aria-labelledby="s2-title">
           <div class="panel-head">
-            <h3 id="s2-title"><span class="num-badge">2</span> 修改库存</h3>
-            <p class="panel-desc">用 <kbd>+</kbd> / <kbd>−</kbd> 或直接输入数量调整任意示例材料，右侧汇总与步骤 3 的方案状态即时刷新。数据仅保存在当前浏览器会话中。</p>
+            <h3 id="s2-title"><span class="num-badge">2</span> 手边有什么？</h3>
+            <p class="panel-desc">试着多放一卷灯带、少留一只音响，或者直接改连接件数量。两款方案会跟着这批旧物一起更新。</p>
           </div>
           <div class="inv-layout">
             <div class="inv-controls">
@@ -100,10 +100,10 @@
               </div>
             </div>
             <aside class="live-summary" aria-live="polite" aria-atomic="true">
-              <p class="micro-label">实时计算结果</p>
+              <p class="micro-label">这批旧物的现状</p>
               <dl class="summary-list">
                 <div><dt>可用材料总量</dt><dd id="sum-qty">—</dd></div>
-                <div><dt>可用材料总重（演示值）</dt><dd id="sum-mass">—</dd></div>
+                <div><dt>库存重量（示例）</dt><dd id="sum-mass">—</dd></div>
                 <div><dt>数量齐套方案</dt><dd id="sum-feasible">—</dd></div>
                 <div><dt>所选方案缺口</dt><dd id="sum-gap">—</dd></div>
               </dl>
@@ -115,64 +115,30 @@
         <!-- STEP 3 -->
         <section class="panel" id="step-3" hidden aria-labelledby="s3-title">
           <div class="panel-head">
-            <h3 id="s3-title"><span class="num-badge">3</span> 比较方案与缺口</h3>
-            <p class="panel-desc">对照两份预设物料清单。每个缺口由当前库存即时计算。</p>
+            <h3 id="s3-title"><span class="num-badge">3</span> 留一点声音，还是只留光？</h3>
+            <p class="panel-desc">声光款把旧音响和毛绒留在一起。静光款把毛绒挪到底座边，音响可以留待下一次修复。</p>
           </div>
           <div class="plan-grid" id="plan-list"></div>
           <div class="callout callout-slim">
-            <p><span class="badge badge-demo">示例演示</span> 默认高亮方案是演示选择，不代表工程推荐；真实方案需要结构、载荷与安全评估后才能排序。</p>
+            <p>这里按件数检查齐套。真实制作还要核对旧零件配合、散热和稳定性。</p>
           </div>
         </section>
 
         <!-- STEP 4 -->
         <section class="panel" id="step-4" hidden aria-labelledby="s4-title">
           <div class="panel-head">
-            <h3 id="s4-title"><span class="num-badge">4</span> 装配预演</h3>
-            <p class="panel-desc">依所选方案查看装配顺序、所需材料与人工检查项。</p>
+            <h3 id="s4-title"><span class="num-badge">4</span> 让回声岛慢慢成形。</h3>
+            <p class="panel-desc">从唱片托盘开始，一步一步看镜头、光环、毛绒和音响落在哪里。</p>
           </div>
           <div class="asm-layout">
             <figure class="asm-stage">
               <svg viewBox="0 0 420 300" role="img" aria-labelledby="asm-svg-title asm-svg-desc" id="asm-svg">
                 <title id="asm-svg-title">装配示意预演图</title>
-                <desc id="asm-svg-desc">深色背景上的示意图：木板底座、金属角码、两个电子外壳与紧固件随装配步骤逐层出现，仅表达顺序，不代表受力或公差。</desc>
-                <g class="asm-layer" data-layer="1">
-                  <rect x="18" y="18" width="384" height="264" rx="10" class="asm-guide"/>
-                  <text x="30" y="42" class="asm-text">工作台 / 材料就位</text>
-                  <rect x="40" y="60" width="86" height="52" rx="4" class="shape-wood ghost"/>
-                  <rect x="150" y="66" width="40" height="40" rx="3" class="shape-metal ghost"/>
-                  <rect x="205" y="66" width="40" height="40" rx="3" class="shape-metal ghost"/>
-                  <rect x="262" y="62" width="70" height="48" rx="4" class="shape-shell ghost"/>
-                  <circle cx="360" cy="86" r="9" class="shape-bolt ghost"/>
-                  <circle cx="380" cy="86" r="9" class="shape-bolt ghost"/>
-                </g>
-                <g class="asm-layer" data-layer="2">
-                  <rect x="120" y="150" width="180" height="112" rx="6" class="shape-wood"/>
-                  <path d="M120 150 h34 M266 150 h34" class="asm-edge"/>
-                  <rect x="120" y="150" width="24" height="24" rx="3" class="shape-metal"/>
-                  <rect x="276" y="150" width="24" height="24" rx="3" class="shape-metal"/>
-                  <rect x="120" y="238" width="24" height="24" rx="3" class="shape-metal"/>
-                  <rect x="276" y="238" width="24" height="24" rx="3" class="shape-metal"/>
-                </g>
-                <g class="asm-layer" data-layer="3">
-                  <rect x="168" y="176" width="84" height="60" rx="5" class="shape-shell"/>
-                  <rect x="262" y="176" width="46" height="42" rx="5" class="shape-shell"/>
-                </g>
-                <g class="asm-layer" data-layer="4">
-                  <circle cx="176" cy="184" r="5" class="shape-bolt"/>
-                  <circle cx="244" cy="184" r="5" class="shape-bolt"/>
-                  <circle cx="176" cy="228" r="5" class="shape-bolt"/>
-                  <circle cx="244" cy="228" r="5" class="shape-bolt"/>
-                  <circle cx="270" cy="184" r="4.5" class="shape-bolt"/>
-                  <circle cx="300" cy="184" r="4.5" class="shape-bolt"/>
-                  <circle cx="270" cy="210" r="4.5" class="shape-bolt"/>
-                  <circle cx="300" cy="210" r="4.5" class="shape-bolt"/>
-                </g>
-                <g class="asm-layer" data-layer="5">
-                  <path d="M96 268 l10 10 l20 -22" class="asm-check"/>
-                  <text x="140" y="282" class="asm-text">人工复核：外观 / 紧固 / 锐边</text>
-                </g>
+                <desc id="asm-svg-desc">回声岛的唱片托盘、弧形支撑、镜头、光环和织物部件随步骤依次出现。</desc>
+                <rect width="420" height="300" rx="14" class="drawing-surface"/>
+                <text x="22" y="34" class="asm-text">回声岛 / 等待装配步骤</text>
               </svg>
-              <figcaption><span class="badge badge-demo">示意预演</span> 用于说明装配先后顺序。</figcaption>
+              <figcaption>结构示意。<a class="figure-link" href="../manufacture.html">看可旋转的三维拆解</a></figcaption>
             </figure>
             <div class="asm-side">
               <ol class="asm-steps" id="asm-steps"></ol>
@@ -193,14 +159,14 @@
         <!-- STEP 5 -->
         <section class="panel" id="step-5" hidden aria-labelledby="s5-title">
           <div class="panel-head">
-            <h3 id="s5-title"><span class="num-badge">5</span> 档案导出</h3>
-            <p class="panel-desc">导出内容与当前画面完全一致：包含时间、案例版本、当前库存、所选方案、逐条缺口、风险声明与状态标签。</p>
+            <h3 id="s5-title"><span class="num-badge">5</span> 把这次取舍写下来。</h3>
+            <p class="panel-desc">选了哪一款，用了哪些旧物，哪一处还得补件。把屏幕上的这轮设计带走，给下一次实物试制留个起点。</p>
           </div>
-          <div id="archive-summary" class="archive-summary"></div><details class="change-history" open><summary>本次修改记录</summary><ol id="revision-list"></ol></details><div class="export-layout">
+          <div id="archive-summary" class="archive-summary"></div><details class="change-history" open><summary>回看这轮设计的取舍</summary><ol id="revision-list"></ol></details><div class="export-layout">
             <div class="export-actions">
               <button type="button" class="btn btn-primary" id="export-json">下载案例档案 JSON</button>
               <button type="button" class="btn btn-ghost" id="export-html">下载可打印档案 HTML</button>
-              <p class="micro-note" id="export-check" role="status">未导出。点击按钮后会校验导出内容与画面数值是否一致。</p>
+              <p class="micro-note" id="export-check" role="status">下载时会用当前库存和方案生成一份新档案。</p>
             </div>
             <details class="code-block code-compact"><summary>查看完整档案数据</summary>
               <p class="code-label">导出内容预览 <span class="badge badge-demo">示例演示</span></p>
@@ -235,7 +201,7 @@
   </details>
 </main>
 <footer class="wb-footer">
-  <div class="wb-frame"><a class="wb-brand" href="../index.html"><strong>归塑 ReForm</strong></a><p>Hack4Good · 循环材料再设计</p><a href="../cases.html">查看产品案例</a></div>
+  <div class="wb-frame"><a class="wb-brand" href="../index.html"><strong>归塑 ReForm</strong></a><p>让物的下一次用途有据可查。</p><a href="../cases.html">查看产品案例</a></div>
 </footer>
 </body>
 </html>

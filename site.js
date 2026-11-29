@@ -24,6 +24,7 @@
     const tabs = [...document.querySelectorAll('[data-mat]')];
     const fields = [...document.querySelectorAll('[data-field]')];
     const source = document.querySelector('#material-json');
+    const role = document.querySelector('#material-role');
     const show = id => {
       const material = data.materials.find(row => row.id === id);
       if (!material) return;
@@ -32,6 +33,7 @@
         const key = field.dataset.field;
         field.textContent = key === 'quantity' ? `${material.quantity} 件` : material[key];
       });
+      role.textContent = material.role;
       source.textContent = JSON.stringify(material, null, 2);
     };
     tabs.forEach(button => button.addEventListener('click', () => show(button.dataset.mat)));
@@ -41,25 +43,31 @@
   function addDesignControls(data) {
     const tabs = [...document.querySelectorAll('[data-plan]')];
     const slider = document.querySelector('#bolt-slider');
+    const image = document.querySelector('.design-feature .media-figure img');
+    const caption = document.querySelector('.design-feature .media-figure figcaption');
     const initial = data.materials.find(row => row.id === 'MAT-F01').quantity;
     const texts = Object.fromEntries(['bolt-value', 'bolt-required', 'bolt-available', 'bolt-gap', 'plan-explanation', 'plan-note'].map(id => [id, document.getElementById(id)]));
     let selected = tabs[0].dataset.plan;
     slider.value = String(initial);
     const show = () => {
       const plan = data.plans.find(row => row.id === selected);
+      const activeTab = tabs.find(button => button.dataset.plan === selected);
       const required = plan.requirements['MAT-F01'];
       const available = slider.valueAsNumber;
       const gap = Math.max(0, required - available);
       slider.setAttribute('aria-valuetext', `${available} 枚`);
       tabs.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.plan === selected)));
+      if (image.getAttribute('src') !== activeTab.dataset.photo) image.src = activeTab.dataset.photo;
+      image.alt = activeTab.dataset.alt;
+      caption.textContent = `AI 生成概念图 · ${plan.name}`;
       texts['bolt-value'].textContent = `${available} 枚`;
       texts['bolt-required'].textContent = required;
       texts['bolt-available'].textContent = available;
       texts['bolt-gap'].textContent = gap;
-      texts['plan-explanation'].textContent = `${plan.description}。`;
+      texts['plan-explanation'].textContent = plan.description;
       texts['plan-note'].textContent = gap > 0
-        ? `螺栓缺 ${gap} 枚，可补料或比较另一方案。其他部件按初始示例库存。`
-        : '螺栓数量满足。尺寸、结构、连接和工艺仍需单独复核。';
+        ? `还差 ${gap} 枚连接件。可以补料，也可以试试另一款。`
+        : '连接件够用了。试制时再检查尺寸、配合与材料状态。';
     };
     slider.addEventListener('input', show);
     tabs.forEach(button => button.addEventListener('click', () => {
@@ -100,24 +108,16 @@
 
   const galleryPhoto = document.querySelector('#gallery-photo');
   if (galleryPhoto) {
-    const titles = ['原材料', '预设方案', '装配预演', '档案记录'];
-    const captions = [
-      '以一块旧木板、四个金属角码、两件电子外壳和六枚螺栓建立示例库存。',
-      '候选方案沿用同一批材料。框架优先需八枚螺栓，模块优先需六枚。',
-      '装配步骤引用所选方案及部件编号，保留实际制作前的检查点。',
-      '档案记录材料、库存、方案与缺口；真实试制后可补充照片、余料和修改记录。'
-    ];
     const buttons = [...document.querySelectorAll('[data-gallery]')];
     const dialog = document.querySelector('#photo-dialog');
     const photoLarge = document.querySelector('#photo-large');
     const opener = document.querySelector('#open-photo');
     buttons.forEach(button => button.addEventListener('click', () => {
-      const index = Number(button.dataset.gallery);
       buttons.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
       galleryPhoto.src = button.dataset.photo;
       galleryPhoto.alt = button.dataset.alt;
-      document.querySelector('#gallery-title').textContent = titles[index];
-      document.querySelector('#gallery-copy').textContent = captions[index];
+      document.querySelector('#gallery-title').textContent = button.dataset.title;
+      document.querySelector('#gallery-copy').textContent = button.dataset.copy;
     }));
     opener.addEventListener('click', () => {
       photoLarge.src = galleryPhoto.src;

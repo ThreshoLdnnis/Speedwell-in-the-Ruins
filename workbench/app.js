@@ -7,7 +7,7 @@
 
   var DATA_URL = "data/sample-case.json";
   var FALLBACK_URL = "data/sample-case.js";
-  var STATE_KEY = "reform.demo.case.state.v2";
+  var STATE_KEY = "reform.echo-isle.workbench.v1";
 
   var caseData = null;
   var state = null;
@@ -167,8 +167,9 @@
         if (pair[0] === "数据置信") dd.className = conf.cls, dd.textContent = conf.text;
         dl.appendChild(dd);
       });
+      card.appendChild(el("p", "material-role", m.role));
       card.appendChild(dl);
-      card.appendChild(el("p", "risk", "风险备注：" + m.risk));
+      card.appendChild(el("p", "risk", m.risk));
       box.appendChild(card);
     });
   }
@@ -363,11 +364,13 @@
       return "缺口 " + i.gap + " 件：" + i.name + "——" + (m ? m.risk : "");
     });
     var generic = [
-      ["确认示例工牌与材料护照编号一致，工具与夹具就位。"],
-      ["检查连接件孔位与紧固件规格；示意预演不含公差与受力校核。"],
-      ["确认模块定位与间隙仅为顺序示意，不代表可装配性验证。"],
-      ["复核紧固顺序与扭矩；扭矩数值需由真实工艺确定，本站未提供。"],
-      ["人工进行外观、锐边、稳固度检查并记录结论，未通过则回到方案环节。"]
+      ["拍下旧物的原貌，对照材料护照，标出裂纹、缺口和需要保留的痕迹。"],
+      ["核对圆盘边缘、底座状态与连接点，记录不同来源零件的尺寸偏差。"],
+      ["镜头只保留光学外观。检查玻璃、固定位置，并记录需要复核的间隙。"],
+      [plan.id === "PLAN-A"
+        ? "毛绒边留在音响外侧，留出出声网面和散热空间。"
+        : "确认毛绒软边与灯带的间隔，保留可从支架拆下的连接位置。"],
+      ["试制时复核锐边、稳定性与模块拆换，再把需要调整的地方写进档案。"]
     ];
     return risks.concat(generic[idx] || []);
   }
@@ -398,8 +401,8 @@
     var detail = byId("asm-detail");
     detail.textContent = "";
     if (state.asmStep === 0) {
-      detail.appendChild(el("h4", null, "尚未开始预演"));
-      detail.appendChild(el("p", null, "点击“下一步”按所选方案「" + plan.name + "」逐步展开示意装配顺序。动画仅表达先后关系，标注为示意预演。"));
+      detail.appendChild(el("h4", null, "从摊开几件旧物开始"));
+      detail.appendChild(el("p", null, "点击“下一装配步”，看看旧物怎样组成「" + plan.name + "」。画面用于展示装配顺序。"));
       return;
     }
     var idx = state.asmStep - 1;
@@ -479,7 +482,7 @@
           id: m.id, name: m.name, category: m.category,
           dimensions: m.dimensions, massG: m.massG,
           initialQuantity: m.quantity, currentQuantity: state.inventory[m.id],
-          provenance: m.provenance, confidence: confidenceLabel(m).text, risk: m.risk
+          provenance: m.provenance, confidence: confidenceLabel(m).text, role: m.role, risk: m.risk
         };
       }),
       totals: { availableQty: tot.qty, availableMassKg: tot.massKg },
@@ -493,7 +496,7 @@
       assembly: {
         label: "示意预演（非物理仿真）",
         steps: plan.steps.map(function (title, i) {
-          return { index: i + 1, title: title, manuallyConfirmed: !!state.confirmed[plan.id + "-" + (i + 1)] };
+          return { index: i + 1, title: title, plannedMaterials: stepMaterials(plan, i + 1), manuallyConfirmed: !!state.confirmed[plan.id + "-" + (i + 1)] };
         })
       },
       changeHistory: state.history.slice(),
@@ -566,8 +569,8 @@
       "<table><thead><tr><th>ID</th><th>名称</th><th>类别</th><th>尺寸（演示值）</th><th>可用数量</th><th>数据置信</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
       "<h2>所选方案：" + archive.selectedPlan.name + "（" + archive.selectedPlan.id + "）</h2>" +
-      "<p>" + archive.selectedPlan.description + "　可行状态：" + (archive.selectedPlan.feasible ? "可行" : "存在缺口") + "</p><ul>" + gaps + "</ul>" +
-      "<h2>候选方案状态</h2><table><thead><tr><th>方案</th><th>可行</th><th>缺口合计</th><th>用料总重</th></tr></thead><tbody>" +
+      "<p>" + escapeHtml(archive.selectedPlan.description) + "　库存状态：" + (archive.selectedPlan.feasible ? "数量齐套" : "存在缺口") + "</p><ul>" + gaps + "</ul>" +
+      "<h2>候选方案状态</h2><table><thead><tr><th>方案</th><th>数量齐套</th><th>缺口合计</th><th>用料总重</th></tr></thead><tbody>" +
       archive.plans.map(function (p) {
         return "<tr><td>" + p.id + " " + p.name + "</td><td>" + (p.feasible ? "是" : "否") + "</td><td>" + p.gapTotal + " 件</td><td>" + p.neededMassKg + " kg</td></tr>";
       }).join("") + "</tbody></table>" +
@@ -722,24 +725,53 @@
     byId("export-check").textContent = "画面内容已再次修改，上一次导出结果与当前状态不再一致，请重新导出校验。";
   }
   function stepMaterials(plan, step) {
-    var stages = plan.id === "PLAN-A" ? {2:{"MAT-W01":1,"MAT-M01":4,"MAT-F01":4},3:{"MAT-E01":2},4:{"MAT-F01":4}} : {2:{"MAT-E01":2,"MAT-F01":2},3:{"MAT-W01":1},4:{"MAT-M01":2,"MAT-F01":4}};
-    return stages[step] || {};
+    return plan.stepMaterials[step - 1] || {};
   }
   function renderAssemblyGraphic(plan) {
-    var b = plan.id === "PLAN-B", n = state.asmStep;
-    var metal = b ? 2 : 4, bolt = b ? 6 : 8;
-    var count = n >= 4 ? bolt : n >= 2 ? (b ? 2 : 4) : 0;
-    var svg = byId("asm-svg");
-    var base = '<title id="asm-svg-title">'+escapeHtml(plan.name)+' 装配顺序示意 · 步骤 '+n+' / '+plan.steps.length+'</title>'+
-      '<desc id="asm-svg-desc">深色工作台上的示意图：木板底座、金属角码、电子外壳与紧固件随步骤逐层出现，仅表达先后顺序，不代表受力、公差或可装配性。</desc>'+
-      '<rect width="420" height="300" rx="14" fill="#0c0e13"/><text x="24" y="35" class="asm-text">'+escapeHtml(plan.name)+' · 示意预演</text>';
-    if(n >= (b ? 3 : 2)) base += '<rect x="88" y="110" width="244" height="150" rx="6" class="shape-wood"/>';
-    if(n >= (b ? 4 : 2)) [[88,110],[308,236],[308,110],[88,236]].slice(0,metal).forEach(function(p){base += '<rect x="'+p[0]+'" y="'+p[1]+'" width="24" height="24" rx="3" class="shape-metal"/>';});
-    if(n >= (b ? 2 : 3)) base += '<rect x="125" y="150" width="100" height="65" rx="5" class="shape-shell"/><rect x="240" y="150" width="55" height="65" rx="5" class="shape-shell"/>';
-    for(var i=0;i<count;i++) base += '<circle cx="'+(105+i*28)+'" cy="280" r="5" class="shape-bolt"/>';
-    var confirmed = plan.steps.every(function(_,i){return state.confirmed[plan.id+"-"+(i+1)];});
-    base += '<text x="24" y="70" class="asm-text">'+(n===0?'点击下一步开始': '步骤 '+n+' / '+plan.steps.length)+' · '+(confirmed?'检查项已勾选（演示）':'检查项待人工勾选')+'</text>';
-    svg.innerHTML=base;
+    var step = state.asmStep;
+    var included = {};
+    plan.stepMaterials.slice(0, step).forEach(function (materials) {
+      Object.keys(materials).forEach(function (id) {
+        included[id] = (included[id] || 0) + materials[id];
+      });
+    });
+    var artwork = [
+      '<title id="asm-svg-title">回声岛 · ' + escapeHtml(plan.name) + ' · 第 ' + step + ' 步</title>',
+      '<desc id="asm-svg-desc">唱片托盘、弧形支撑、镜头与灯带依次出现。声光款的毛绒环绕音响，静光款的毛绒成为底座软边。</desc>',
+      '<rect width="420" height="300" rx="14" class="drawing-surface"/>',
+      '<text x="22" y="30" class="asm-text">回声岛 / ' + escapeHtml(plan.name) + '</text>',
+      '<path d="M40 252H380 M210 58V247" class="asm-guide"/>'
+    ];
+    if (included["MAT-P01"]) artwork.push(
+      '<g class="shape-platter"><ellipse cx="208" cy="223" rx="132" ry="30"/>',
+      '<ellipse cx="208" cy="219" rx="132" ry="24"/>',
+      '<ellipse cx="208" cy="219" rx="108" ry="18" fill="none"/>',
+      '<ellipse cx="208" cy="219" rx="83" ry="12" fill="none"/></g>',
+      '<path class="shape-bracket" d="M149 217c-40-18-57-48-51-83 7-39 42-75 91-75"/>'
+    );
+    if (included["MAT-T01"] && !included["MAT-S01"]) artwork.push(
+      '<path class="shape-fabric fabric-trim" d="M86 230c48 26 191 29 239 0"/>'
+    );
+    if (included["MAT-L01"]) artwork.push(
+      '<ellipse class="shape-halo" cx="188" cy="130" rx="70" ry="75"/>'
+    );
+    if (included["MAT-C01"]) artwork.push(
+      '<g class="shape-lens"><circle cx="188" cy="130" r="33"/>',
+      '<circle cx="188" cy="130" r="24"/><circle cx="188" cy="130" r="16"/>',
+      '<circle class="lens-glint" cx="181" cy="123" r="5"/></g>'
+    );
+    if (included["MAT-S01"]) artwork.push(
+      '<path class="shape-fabric" d="M222 209c-7-58 24-83 57-79 40 2 73 33 61 79-20 30-102 28-118 0Z"/>',
+      '<path class="shape-speaker" d="M235 195c-4-37 19-54 45-52 31 3 55 26 46 52-16 21-72 19-91 0Z"/>',
+      '<path class="speaker-grille" d="M263 156l-9 40m21-44-10 48m23-46-10 48m24-43-9 42m20-34-7 30"/>'
+    );
+    var fittings = included["MAT-F01"] || 0;
+    for (var i = 0; i < fittings; i++) {
+      artwork.push('<circle cx="' + (276 + i * 13) + '" cy="275" r="3.5" class="shape-fitting"/>');
+    }
+    var caption = step === 0 ? "下一装配步开始预演" : "第 " + step + " / " + plan.steps.length + " 步";
+    artwork.push('<text x="22" y="279" class="asm-text">' + caption + '</text>');
+    byId("asm-svg").innerHTML = artwork.join("");
   }
   function refreshArchive() {
     var a = buildArchive(), plan = currentPlan(), now = computePlanStatus(plan,state.inventory);
@@ -748,7 +780,7 @@
     byId("archive-summary").textContent = plan.name + " · 初始缺口 " + initial.gapTotal + " 件 → 当前 " + now.gapTotal + " 件 · 已勾选复核 " + confirmed + " / " + plan.steps.length + " 步（演示）";
     byId("export-preview").textContent = JSON.stringify(a,null,2);
     var history = byId("revision-list"); history.textContent = "";
-    if(!state.history.length) history.appendChild(el("li",null,"尚无修改。尝试补入两枚螺栓，或选择另一方案。"));
+    if(!state.history.length) history.appendChild(el("li",null,"这里会留下每次取舍。试着补两枚连接件，或换成静光款。"));
     state.history.slice(-8).reverse().forEach(function(h){history.appendChild(el("li",null,new Date(h.at).toLocaleTimeString('zh-CN',{hour12:false}) + " · " + h.label + " · 所选方案缺口 " + h.gap + " 件"));});
     if(byId("case-current")) byId("case-current").textContent = "当前方案："+plan.name+" · 缺口 "+now.gapTotal+" 件";
   }

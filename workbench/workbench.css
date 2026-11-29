@@ -125,10 +125,19 @@
 .workbench-page .asm-stage svg { display: block; width: 100%; height: auto; }
 .workbench-page .asm-stage figcaption { margin: 10px 4px 3px; color: var(--wb-muted); font-size: .77rem; }
 .workbench-page .asm-text { fill: #c8d9ce; font-size: 13px; font-family: inherit; }
-.workbench-page .shape-wood { fill: #392e20; stroke: #bc9d77; stroke-width: 1.5; }
-.workbench-page .shape-metal { fill: #4b5b50; stroke: #c2d4c8; stroke-width: 1.5; }
-.workbench-page .shape-shell { fill: #2a4834; stroke: #b7e6c7; stroke-width: 1.5; }
-.workbench-page .shape-bolt { fill: #dbe9e0; stroke: #718979; stroke-width: 1; }
+.workbench-page .material-role { color: var(--wb-accent); font-size: .84rem; margin-bottom: 13px; }
+.workbench-page .drawing-surface { fill: #15201a; }
+.workbench-page .shape-platter { fill: #243a2c; stroke: #95bfa2; stroke-width: 1.2; }
+.workbench-page .shape-bracket { fill: none; stroke: #8a7558; stroke-width: 9; stroke-linecap: round; }
+.workbench-page .shape-halo { fill: none; stroke: #ebdcab; stroke-width: 4; }
+.workbench-page .shape-lens circle { fill: #213830; stroke: #86b7a1; stroke-width: 1.5; }
+.workbench-page .shape-lens circle.lens-glint { fill: #e3f5e8; stroke: none; }
+.workbench-page .shape-fabric { fill: #54745a; stroke: #9bb99d; stroke-width: 2; }
+.workbench-page .fabric-trim { fill: none; stroke-width: 10; stroke-linecap: round; }
+.workbench-page .shape-speaker { fill: #18251d; stroke: #c0cdb7; stroke-width: 1.5; }
+.workbench-page .speaker-grille { fill: none; stroke: #8d9f88; stroke-width: 1.5; }
+.workbench-page .shape-fitting { fill: #dbe9e0; stroke: #718979; stroke-width: 1; }
+.workbench-page .figure-link { text-decoration: underline; text-underline-offset: 2px; color: var(--wb-accent); }
 .workbench-page .asm-guide { fill: none; stroke: var(--wb-line); stroke-dasharray: 5 4; }
 .workbench-page .asm-edge, .workbench-page .asm-check { stroke: var(--wb-accent); fill: none; }
 .workbench-page .asm-side { min-width: 0; display: grid; gap: 12px; }
