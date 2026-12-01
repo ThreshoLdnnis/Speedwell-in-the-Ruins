@@ -897,7 +897,9 @@
       });
     }
 
-    selectCase(0);
+    const requestedCaseId = new URLSearchParams(window.location.search).get("case");
+    const requestedCaseIndex = SPEEDWELL_CASES.findIndex((entry) => entry.caseId === requestedCaseId);
+    selectCase(Math.max(0, requestedCaseIndex));
   </script>
 </body>
 </html>
