@@ -1,0 +1,413 @@
+{
+  "schemaVersion": "0.3.0-speedwell",
+  "compatibleWith": "workbench/data/sample-case.json (v0.2.0)",
+  "notes": "严格兼容现有 site.js 中 materials[] 的 9 个核心字段（id, name, category, dimensions, massG, quantity, role, risk, provenance），并新增可选的 phase1Meta 字段以支持下一阶段材料智能引擎的接口匹配与无损拆修校验。",
+  "cases": [
+    {
+      "caseId": "CASE-01-FISSURE-BLOOM",
+      "name": "隙光 · 缝生灯",
+      "englishName": "Fissure Bloom",
+      "style": "建筑粗野主义 × 金缮微光",
+      "recommendedPhase": "Phase 0/1（首页新招牌）",
+      "disassemblyRule": "零胶水 · 双侧滚花黄铜手拧螺栓夹持，灯珠与光纤模组 10 秒抽换",
+      "materials": [
+        {
+          "id": "MAT-HS01",
+          "name": "退役功放铸铝散热片",
+          "category": "工业金属旧件",
+          "dimensions": "约 120 × 85 × 68 mm，鳍片槽宽 5.5 mm（示例）",
+          "massG": 460,
+          "quantity": 1,
+          "role": "作为「废墟」主体骨架与配重底座，利用原有氧化鳍片狭缝自然遮光并导引光纤探出",
+          "risk": "鳍片边缘可能存在毛刺或导热硅脂残留，试装前需去油清洗并做边缘倒角钝化",
+          "provenance": "虚构示例（Phase 1 拟接入电子拆解回收商批次档案）",
+          "phase1Meta": {
+            "interfaceSpec": "鳍片槽宽 4.5–7.0 mm 自适应弹性硅胶夹",
+            "disassemblyTool": "免工具（手拧 M4 滚花黄铜螺栓）",
+            "stockFallback": "缺货时可由报废服务器 CPU 铝挤散热块替代，AI 设计引擎同步重算夹具宽度"
+          }
+        },
+        {
+          "id": "MAT-CN01",
+          "name": "断裂建筑混凝土试块",
+          "category": "建筑余料",
+          "dimensions": "约 126 × 92 × 38 mm，含自然裂口（示例）",
+          "massG": 680,
+          "quantity": 1,
+          "role": "构成底部粗犷断层底座，隐喻碎砖缝隙，同时提供稳固重心防止倾倒",
+          "risk": "表层可能掉粉或划伤木质桌面，需涂覆水性哑光封闭剂并在底部贴附回收软木脚垫",
+          "provenance": "虚构示例（工地抗压试块余料）",
+          "phase1Meta": {
+            "interfaceSpec": "双侧夹板侧向抱紧（不钻孔）",
+            "disassemblyTool": "免工具（手拧螺栓松开即分离）",
+            "stockFallback": "可用废旧红砖切块或花岗岩台面边角料替代"
+          }
+        },
+        {
+          "id": "MAT-OF01",
+          "name": "回收侧发光光纤与手机微距镜片花萼",
+          "category": "光学与光源旧件",
+          "dimensions": "光纤 Φ3 mm × 140 mm，镜片花瓣 Φ14 mm（示例）",
+          "massG": 18,
+          "quantity": 1,
+          "role": "作为「婆婆纳」新生功能芯，从金属狭缝中生长而出，折射柔和天蓝色与暖白微光",
+          "risk": "5V COB 灯珠连续点亮需依赖散热片导热，须核验驱动限流电阻与绝缘热缩套管完整性",
+          "provenance": "虚构示例（拆机摄像头模组 + 回收光学组件）",
+          "phase1Meta": {
+            "interfaceSpec": "标准 PH2.0 快插接口 + USB-C 5V 供电底座",
+            "disassemblyTool": "免工具直插拔",
+            "stockFallback": "无微距镜片时可替换为回收蓝玻璃碎料磨砂透光片"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-02-LICHEN-HOROLOGY",
+      "name": "苔钟 · 机芯标本",
+      "englishName": "Lichen Horology",
+      "style": "精密机械诗意 × 博物标本",
+      "recommendedPhase": "Phase 1（材料护照标准件标杆）",
+      "disassemblyRule": "100% 复用原厂 M3 螺孔，表盘苔藓环与机芯模组独立卡扣拆换",
+      "materials": [
+        {
+          "id": "MAT-HD01",
+          "name": "退役 3.5 英寸机械硬盘腔体与磁头臂",
+          "category": "精密电子结构件",
+          "dimensions": "146 × 101.6 × 26.1 mm（标准 3.5 寸外形）",
+          "massG": 520,
+          "quantity": 1,
+          "role": "保留工业压铸铝腔体、镜面碟片与磁头摆臂，将报废数据载体转化为极简桌面时计",
+          "risk": "拆解时须注意内部强磁钕铁硼磁铁夹手风险，磁碟表面极易留指纹需戴无尘手套操作",
+          "provenance": "虚构示例（企业机房退役坏道硬盘）",
+          "phase1Meta": {
+            "interfaceSpec": "标准 3.5 寸顶盖 M3 / 6-32 螺纹孔位矩阵",
+            "disassemblyTool": "T6 / T8 梅花螺丝刀（全过程无胶水）",
+            "stockFallback": "支持不同品牌 3.5 寸盘体，通过孔位模板自动匹配"
+          }
+        },
+        {
+          "id": "MAT-AC01",
+          "name": "废旧显示器导光板切割透明面罩",
+          "category": "光学回收塑料",
+          "dimensions": "146 × 101.6 × 3.0 mm（示例）",
+          "massG": 48,
+          "quantity": 1,
+          "role": "充当无框防尘标本盖板，让硬盘内部金属光泽与外圈苔藓刻度清晰可见",
+          "risk": "亚克力/PMMA 切割边容易应力开裂，钻孔位置需距边缘 ≥ 6 mm 并做火焰或砂纸抛光",
+          "provenance": "虚构示例（报废 LCD 显示器背光模组）",
+          "phase1Meta": {
+            "interfaceSpec": "四角通孔配合 M3 不锈钢柱塞螺丝",
+            "disassemblyTool": "内六角扳手 10 秒拆盖",
+            "stockFallback": "可用回收 PC 透明护板或旧相框玻璃替代"
+          }
+        },
+        {
+          "id": "MAT-BT01",
+          "name": "可替换苔藓蓝玻刻度环与静音机芯",
+          "category": "生态装饰与计时模块",
+          "dimensions": "外径 96 mm / 内径 82 mm，厚度 5 mm（示例）",
+          "massG": 34,
+          "quantity": 1,
+          "role": "将永生苔藓与十二粒天蓝回收碎玻璃嵌入碟片外环，磁头臂连接静音步进轴心指示时间",
+          "risk": "永生苔藓忌阳光直射与高湿环境，需通过无框盖板隔尘并支持用户按季节抽换内环",
+          "provenance": "虚构示例（花艺余料 + 回收蓝玻璃烧结颗粒）",
+          "phase1Meta": {
+            "interfaceSpec": "磁吸卡环 + 标准石英/步进中轴套筒",
+            "disassemblyTool": "揭盖手取更换",
+            "stockFallback": "缺苔藓时可切换为回收金属蚀刻刻度环"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-03-DEW-RESONANCE",
+      "name": "露息 · 声波雾皿",
+      "englishName": "Dew Resonance",
+      "style": "东方侘寂禅意 × 工业声学",
+      "recommendedPhase": "Phase 1/2（品牌艺术联名款）",
+      "disassemblyRule": "水电物理隔离磁吸露芯舱 + 三点自适应折弯辐条支架，残器零钻孔",
+      "materials": [
+        {
+          "id": "MAT-CR01",
+          "name": "开裂窑变粗陶残碗",
+          "category": "残次陶瓷器皿",
+          "dimensions": "口径约 135–160 mm，高约 78 mm（示例）",
+          "massG": 410,
+          "quantity": 1,
+          "role": "作为「废墟」声学与冷雾容器，保留裂纹与火痕，赋予每件作品唯一编号指纹",
+          "risk": "裂纹处存在渗水或锐边风险，严禁直接盛水，所有水雾仅限于中央独立金属露芯舱内",
+          "provenance": "虚构示例（景德镇/本地陶艺工作室窑裂次品）",
+          "phase1Meta": {
+            "interfaceSpec": "三点式自适应钢丝爪抱持（适配口径 120–175 mm）",
+            "disassemblyTool": "免工具直接提起分离",
+            "stockFallback": "亦可用废旧小型汽车铸铁刹车盘或实验室烧杯替代"
+          }
+        },
+        {
+          "id": "MAT-SP01",
+          "name": "回收自行车不锈钢辐条支架",
+          "category": "金属线材旧件",
+          "dimensions": "Φ2.0 mm 不锈钢线，单根长 260 mm × 3（示例）",
+          "massG": 45,
+          "quantity": 3,
+          "role": "按 AI 设计引擎生成的折弯角度弯制为三脚悬浮支架，将残碗轻盈托离桌面",
+          "risk": "端部截断面较锋利，须加装硅胶微套防滑并保护桌面",
+          "provenance": "虚构示例（车行更换下来的废旧轮组辐条）",
+          "phase1Meta": {
+            "interfaceSpec": "底部三角交叉卡扣环固定",
+            "disassemblyTool": "尖嘴钳或手掰微调角度",
+            "stockFallback": "可用 Φ2.5 mm 回收不锈钢焊丝替代"
+          }
+        },
+        {
+          "id": "MAT-PD01",
+          "name": "磁吸声波雾化露芯舱",
+          "category": "声学与微雾核心模块",
+          "dimensions": "Φ58 × 64 mm 氧化铝圆柱舱（示例）",
+          "massG": 165,
+          "quantity": 1,
+          "role": "整合拆机全频扬声器、超声波微雾片与钴蓝光学滤镜环，实现雨声白噪音与冷雾蓝光共鸣",
+          "risk": "须确保雾化片与下方功放腔体采用独立硅胶密封圈完全隔离，严防冷凝水倒灌",
+          "provenance": "虚构示例（旧蓝牙音箱单元 + 标准 5V 微雾模组）",
+          "phase1Meta": {
+            "interfaceSpec": "上下磁吸对位接口，USB-C 尾部快拆线",
+            "disassemblyTool": "免工具旋开清洗雾化杯",
+            "stockFallback": "无雾化需求时可切换为纯声学「静露舱」"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-04-ANEMONE-DIFFUSER",
+      "name": "风信 · 织网香器",
+      "englishName": "Anemone Diffuser",
+      "style": "机能风 × 轻盈纺织雕塑",
+      "recommendedPhase": "Phase 2（潮流买手店联名款）",
+      "disassemblyRule": "户外伞绳抽绳 1 秒脱卸布囊水洗，涡轮风扇 5V 模块快插",
+      "materials": [
+        {
+          "id": "MAT-FG01",
+          "name": "报废电风扇金属护网罩",
+          "category": "金属网格旧件",
+          "dimensions": "直径约 220 mm，穹顶高 115 mm（示例）",
+          "massG": 310,
+          "quantity": 1,
+          "role": "倒置构成建筑感外骨骼穹顶，形成空气对流框架与安全防护层",
+          "risk": "老旧喷漆可能起皮生锈，需钢丝刷除锈后保留哑光黑底或清漆封固",
+          "provenance": "虚构示例（报废台式电风扇拆解件）",
+          "phase1Meta": {
+            "interfaceSpec": "底部原厂螺母座兼容涡轮安装板",
+            "disassemblyTool": "免工具（伞绳抽绳解开即分离）",
+            "stockFallback": "支持 180–260 mm 不同直径网罩，布囊按比例放样"
+          }
+        },
+        {
+          "id": "MAT-NY01",
+          "name": "回收冲锋衣/降落伞防撕裂尼龙花瓣囊",
+          "category": "机能回收织物",
+          "dimensions": "展开片幅 340 × 340 mm（示例）",
+          "massG": 24,
+          "quantity": 1,
+          "role": "裁剪为天蓝色婆婆纳花瓣导流布幕，在微风吹拂下如活物般呼吸起伏并柔化气流",
+          "risk": "忌直接滴加高浓度纯精油以防腐蚀防水涂层，精油须滴在中心陶瓷素坯片上",
+          "provenance": "虚构示例（户外服装厂裁床天蓝色余料）",
+          "phase1Meta": {
+            "interfaceSpec": "四角微型弹簧扣 + 2 mm 回收伞绳绑定网筋",
+            "disassemblyTool": "免工具一秒拆洗",
+            "stockFallback": "可用回收轻薄欧根纱或再生涤纶格子布替代"
+          }
+        },
+        {
+          "id": "MAT-BL01",
+          "name": "拆机笔记本静音涡轮与回收素坯陶片",
+          "category": "风道与扩香旧件",
+          "dimensions": "涡轮 70 × 70 × 12 mm，陶片 Φ48 × 8 mm（示例）",
+          "massG": 82,
+          "quantity": 1,
+          "role": "低转速静音送风，将素坯陶片吸附的植物精油香气柔和推散至花瓣穹顶外",
+          "risk": "需串联降压调速板将 5V 涡轮控制在 ≤ 28 dB 静音区间，避免高频风噪",
+          "provenance": "虚构示例（退役笔记本散热模组 + 卫浴窑素坯试片）",
+          "phase1Meta": {
+            "interfaceSpec": "3-pin 杜邦快插 + 磁吸陶片托盘",
+            "disassemblyTool": "免工具更换陶片与风扇",
+            "stockFallback": "陶片可由回收石膏块或火山石片替代"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-05-SHARD-PRISM-AUDIO",
+      "name": "星屑 · 折光音箱",
+      "englishName": "Shard Prism Audio",
+      "style": "包豪斯几何 × 赛博遗迹",
+      "recommendedPhase": "Phase 2（大宗电子废料小批量产线款）",
+      "disassemblyRule": "钣金折弯与燕尾插槽无胶装配，光学膜层与功放板抽屉式抽出",
+      "materials": [
+        {
+          "id": "MAT-ST01",
+          "name": "旧电脑机箱冲孔钢板外壳",
+          "category": "大宗钣金旧件",
+          "dimensions": "190 × 125 × 72 mm 折弯体（示例）",
+          "massG": 640,
+          "quantity": 1,
+          "role": "以未涂装冷峻金属质感与原厂散热冲孔网格构成包豪斯几何音箱腔体",
+          "risk": "剪板切口较锋利且存在共振杂音风险，内壁需卡入回收毛毡吸音垫并做折边去毛刺",
+          "provenance": "虚构示例（报废台式机机箱侧板与网板）",
+          "phase1Meta": {
+            "interfaceSpec": "免焊折弯卡舌 + 斜向 45° 燕尾光学插槽",
+            "disassemblyTool": "十字螺丝刀拧开 2 颗背板限位钉即可抽芯",
+            "stockFallback": "支持任意 0.6–1.0 mm 厚度回收冷轧钢板或铝板"
+          }
+        },
+        {
+          "id": "MAT-LC01",
+          "name": "报废液晶屏多层光学膜阶梯切片",
+          "category": "光学回收薄膜",
+          "dimensions": "6 层梯形切片，最大 160 × 55 mm（示例）",
+          "massG": 38,
+          "quantity": 6,
+          "role": "错落插入金属斜向切口，将内部声控微光折射为流动的蓝紫色莫尔条纹与棱镜光晕",
+          "risk": "增亮膜表面易刮花，裁切时须保留保护膜至最终总装前再撕除",
+          "provenance": "虚构示例（碎屏液晶显示器背光膜组）",
+          "phase1Meta": {
+            "interfaceSpec": "阶梯限位槽干式叠插，无需胶粘",
+            "disassemblyTool": "免工具逐片抽出替换",
+            "stockFallback": "不同尺寸碎屏由 AI 设计引擎自动重排切片梯形长度"
+          }
+        },
+        {
+          "id": "MAT-AU01",
+          "name": "拆机全频扬声器与蓝牙功放抽屉板",
+          "category": "声学电子旧件",
+          "dimensions": "扬声器 Φ52 mm × 2，功放板 65 × 45 mm（示例）",
+          "massG": 210,
+          "quantity": 1,
+          "role": "提供清晰桌面近场声场，并同步输出音频电平信号驱动光学膜微光律动",
+          "risk": "需核验喇叭阻抗（4Ω/8Ω）与功放输出功率匹配，避免过载破音",
+          "provenance": "虚构示例（废旧条形音箱/智能音箱拆解单元）",
+          "phase1Meta": {
+            "interfaceSpec": "模块化抽屉滑轨 + 弹簧触点/快插端子",
+            "disassemblyTool": "抽拉更换升级",
+            "stockFallback": "支持单声道与双声道两套功放滑板"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-06-SPROUT-GANTRY",
+      "name": "芽架 · 磁浮水培灯",
+      "englishName": "Sprout Gantry",
+      "style": "极简生态实验室 × 桌面温室",
+      "recommendedPhase": "Phase 0/1（实作试装短片首选）",
+      "disassemblyRule": "2020 工业铝型材 T 型螺母体系，所有机械滑轨与灯环标准件可换",
+      "materials": [
+        {
+          "id": "MAT-PR01",
+          "name": "退役打印机不锈钢光轴与 2020 铝型材",
+          "category": "精密机电旧件",
+          "dimensions": "立柱高 280 mm，底座 180 × 95 mm，光轴 Φ8 mm（示例）",
+          "massG": 540,
+          "quantity": 1,
+          "role": "搭建高刚度桌面微型龙门架，保留丝杆与滑块的机械阻尼手感，随植物生长手动调节灯高",
+          "risk": "旧光轴与丝杆常附着陈旧润滑脂，拆检时须彻底除油并更换食品级干性润滑剂",
+          "provenance": "虚构示例（报废 3D 打印机/办公激光打印机拆机件）",
+          "phase1Meta": {
+            "interfaceSpec": "标准 2020 型材 6 mm T 槽 + M4/M5 滑块螺母",
+            "disassemblyTool": "单把 3 mm 内六角扳手完成全机拆装",
+            "stockFallback": "无 2020 型材时可直接用双根光轴配合回收 rPET 3D 打印端座组装"
+          }
+        },
+        {
+          "id": "MAT-GL01",
+          "name": "回收透明玻璃药瓶与弹簧钢瓶夹",
+          "category": "回收玻璃容器",
+          "dimensions": "瓶径约 55–75 mm，高约 120 mm（示例）",
+          "massG": 145,
+          "quantity": 1,
+          "role": "真实水培婆婆纳或微型蕨类，透明瓶身呈现白色根系与蓝色花朵在工业框架内的生命反差",
+          "risk": "瓶口需核验无暗裂或崩口；底轨弹簧夹须加垫硅胶防滑条以防玻璃直接碰触金属型材",
+          "provenance": "虚构示例（冷萃咖啡瓶/试剂瓶 + 办公长尾夹钢片）",
+          "phase1Meta": {
+            "interfaceSpec": "底轨滑移式弹簧卡爪（适配瓶径 45–85 mm）",
+            "disassemblyTool": "免工具一秒取瓶换水",
+            "stockFallback": "兼容绝大多数家庭闲置透明玻璃瓶"
+          }
+        },
+        {
+          "id": "MAT-LG01",
+          "name": "全光谱植物补光灯环模组",
+          "category": "照明功能模块",
+          "dimensions": "外径 95 mm，内径 72 mm，功率 5W（示例）",
+          "massG": 96,
+          "quantity": 1,
+          "role": "固定于垂直滑块悬臂上，内置 8 小时自动光周期，保障桌面弱光环境下的植物健康开花",
+          "risk": "须选用 Ra ≥ 90 暖白全光谱灯珠，避免刺眼紫红灯效破坏家居桌面美感",
+          "provenance": "虚构示例（回收台灯灯环铝壳 + 标准化全光谱 LED 基板）",
+          "phase1Meta": {
+            "interfaceSpec": "M5 手拧锁紧旋钮 + USB-C 定时线控",
+            "disassemblyTool": "免工具旋松替换灯环",
+            "stockFallback": "可切换为阅读护眼聚光头，一架两用"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-07-PALIMPSEST-SOUNDBOX",
+      "name": "印痕 · 盲文声景盒",
+      "englishName": "Palimpsest Soundbox",
+      "style": "复古未来主义 × 触觉交互玩具",
+      "recommendedPhase": "Phase 1/2（社区共创众筹款）",
+      "disassemblyRule": "原生热插拔轴座零焊接换轴，支持用户寄送旧键帽共创",
+      "materials": [
+        {
+          "id": "MAT-KB01",
+          "name": "报废机械键盘铝合金定位板与外壳切割块",
+          "category": "消费电子旧件",
+          "dimensions": "96 × 96 × 24 mm 掌心方砖（示例）",
+          "massG": 235,
+          "quantity": 1,
+          "role": "保留原有金属拉丝划痕与标准 14 × 14 mm 轴体开孔，构成可单手把玩的工业化石方砖",
+          "risk": "铝板裁切边缘需细砂纸倒角，内部锂电池舱须预留防穿刺绝缘隔板",
+          "provenance": "虚构示例（进水或主板损毁的客制化/办公机械键盘）",
+          "phase1Meta": {
+            "interfaceSpec": "标准 MX 14 × 14 mm 定位孔 + 四角 M2.5 沉头螺丝",
+            "disassemblyTool": "拔轴器 + 十字螺丝刀全拆解",
+            "stockFallback": "钢板、FR4 或 PC 旧定位板均可直接兼容"
+          }
+        },
+        {
+          "id": "MAT-SW01",
+          "name": "混装磨损旧轴体/键帽与回收蓝玻璃主键",
+          "category": "触觉交互旧件",
+          "dimensions": "标准 1U 键帽 × 6（含 1 颗蓝玻璃主键）（示例）",
+          "massG": 42,
+          "quantity": 6,
+          "role": "保留不同旧键盘打油包浆与手感差异，中心钴蓝透光主键象征婆婆纳，一键触发主题自然声景",
+          "risk": "旧轴体可能存在双击氧化，装配前需用电子触点清洁剂活化并测试触发阻值",
+          "provenance": "虚构示例（社区回收旧键帽 + 回收蓝药瓶打磨树脂复合键帽）",
+          "phase1Meta": {
+            "interfaceSpec": "Kailh 标准五脚热插拔轴座（Hot-swap）",
+            "disassemblyTool": "免焊接拔轴器 3 秒换轴",
+            "stockFallback": "完全开放给用户自由替换手边闲置旧轴与旧键帽"
+          }
+        },
+        {
+          "id": "MAT-KN01",
+          "name": "老收音机滚花金属旋钮与微型声景主板",
+          "category": "音频控制旧件",
+          "dimensions": "旋钮 Φ26 × 18 mm，主板 78 × 78 mm（示例）",
+          "massG": 98,
+          "quantity": 1,
+          "role": "重阻尼编码器旋钮平滑混音雨声、风声与城市环境层，赋予数字音频模拟仪器的物理仪式感",
+          "risk": "需核验老旋钮轴孔直径（常见 6 mm D 型轴或梅花轴）并配对对应内衬套管",
+          "provenance": "虚构示例（废旧便携收音机/调音台旋钮 + 开源音频模块）",
+          "phase1Meta": {
+            "interfaceSpec": "6 mm D 型轴顶丝锁紧 + TF 声景卡槽",
+            "disassemblyTool": "1.5 mm 内六角顶丝松开即换钮",
+            "stockFallback": "兼容各类 6 mm 轴径旧仪器旋钮"
+          }
+        }
+      ]
+    }
+  ]
+}

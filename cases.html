@@ -1,60 +1,903 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b09">
-  <meta name="description" content="回声岛概念图集、再造材料和待完成的试制记录。">
+  <title>产品案例 · 废墟里的婆婆纳 | 归塑 ReForm</title>
+  <!-- 放入仓库根目录后，若需复用全站公共样式可保留下方链接；当前内联样式已完整兼容 styles.css 主题变量 -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="site.js"></script>
-  <title>回声岛产品案例 · 归塑 ReForm</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b09;
+      --surface: #0e1310;
+      --surface-2: #131a16;
+      --fg: #f1f3ee;
+      --muted: #a4aca5;
+      --line: #29342e;
+      --accent: #b7d9bc;
+      --speedwell: #7ba7ff;
+      --speedwell-soft: rgba(123, 167, 255, 0.14);
+      --sans: Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+      --mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+      --max: 1360px;
+      --gutter: clamp(20px, 4.8vw, 72px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+      z-index: 100;
+      padding: 8px 14px;
+      background: var(--accent);
+      color: #080b09;
+      border-radius: 6px;
+    }
+
+    .site-inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Header (Aligned with repo site-header) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 11, 9, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header .site-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    .brand-mark span { color: var(--speedwell); }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: var(--fg);
+    }
+
+    .site-nav a[aria-current="page"] {
+      position: relative;
+    }
+
+    .site-nav a[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2px;
+      background: var(--speedwell);
+    }
+
+    .mobile-menu {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fg);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #080b09;
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: #cce7d0;
+    }
+
+    /* Page Lead */
+    .page-lead {
+      padding-top: 56px;
+      padding-bottom: 32px;
+    }
+
+    .micro {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--speedwell);
+      margin: 0 0 12px;
+    }
+
+    .page-lead h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lede {
+      margin: 0 0 24px;
+      max-width: 66ch;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Segmented Case Switcher */
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 28px;
+    }
+
+    .gallery-tabs button {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gallery-tabs button:hover {
+      color: var(--fg);
+      border-color: var(--muted);
+    }
+
+    .gallery-tabs button.is-active,
+    .gallery-tabs button[aria-pressed="true"] {
+      background: var(--speedwell-soft);
+      color: var(--fg);
+      border-color: var(--speedwell);
+    }
+
+    /* Main Case Showcase Grid */
+    .case-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .media-figure {
+      margin: 0;
+    }
+
+    .media-figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0d110e;
+    }
+
+    .figure-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .case-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .tag.speedwell {
+      color: var(--speedwell);
+      border-color: rgba(123, 167, 255, 0.35);
+      background: var(--speedwell-soft);
+    }
+
+    .case-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+
+    .case-title-row h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .case-en {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .case-copy {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-box h3 {
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .spec-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--fg);
+    }
+
+    /* Material Passport Inspector (Synced with materials.html + site.js fields) */
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .mat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mat-tabs button {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .mat-tabs button.is-active {
+      color: #080b09;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    #material-role {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--fg);
+      padding: 12px 14px;
+      border-left: 2px solid var(--speedwell);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      margin: 0 0 16px;
+    }
+
+    .readout div {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .readout dt {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .readout dd {
+      margin: 0;
+      font-size: 13px;
+      color: var(--fg);
+    }
+
+    .risk-box {
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 196, 107, 0.32);
+      background: rgba(255, 196, 107, 0.06);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #f3d7a4;
+      margin-bottom: 14px;
+    }
+
+    .risk-box strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      margin-bottom: 4px;
+      color: #ffcb77;
+    }
+
+    .disclosure {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .disclosure summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .disclosure pre {
+      margin: 12px 0 0;
+      padding: 12px;
+      background: #050706;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cfe0d2;
+    }
+
+    /* Matrix Overview Strip */
+    .detail-section {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .line-grid.three {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .archive-note {
+      margin-top: 40px;
+      padding: 18px 22px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .archive-note strong { color: var(--fg); }
+
+    .site-footer {
+      margin-top: 72px;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .case-showcase { grid-template-columns: 1fr; }
+      .line-grid.three { grid-template-columns: 1fr; }
+      .mobile-menu { display: inline-flex; }
+      .site-nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 68px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px var(--gutter);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .site-nav.is-open { display: flex; }
+      .btn-header { display: none; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip-link" href="#content">跳至正文</a>
-<header class="site-header">
-  <div class="site-inner">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">R<span>F</span></span><span>归塑 <b>ReForm</b></span></a>
-    <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-    <nav id="site-nav" class="site-nav" aria-label="主导航">
-      <a href="index.html">首页</a>
-      <a href="materials.html">材料智能</a>
-      <a href="design.html">AI 设计</a>
-      <a href="manufacture.html">制造流程</a>
-      <a href="cases.html" aria-current="page">产品案例</a>
-    </nav>
-    <a class="btn btn-header" href="workbench/index.html">体验工作台</a>
-  </div>
-</header>
-<main id="content">
-<section class="site-inner page-lead story-lead">
-  <div><p class="micro">ECHO ISLE / 产品案例</p><h1>回声岛</h1><p class="lede">在桌边留一盏灯，也留一段声音。唱片机、摄像头、灯带、毛绒玩具、音响与零件，一起成为可以维修、换件和继续改造的作品。</p></div>
-  <a class="btn" href="workbench/index.html#step-1">用这批材料试一遍</a>
-</section>
-<section class="site-inner case-media" id="case-media">
-  <figure class="media-figure case-feature echo-case-feature"><img id="result-poster" src="assets/img/echo-isle-detail.webp" alt="回声岛产品概念图，浅苔绿灯环立在黑色唱片底座上，旧镜头与绒面音响相邻" width="1536" height="1024" fetchpriority="high">
-    <figcaption><span>声光款 · AI 生成概念图</span><span>实物与工程短片待拍摄</span></figcaption></figure>
-</section>
-<section class="site-inner detail-section">
-  <div class="section-head"><div><p class="micro">CASE GALLERY</p><h2>回声岛的来处</h2></div><p>从原材料到拆解结构，每一张图都能沿着作品的物料记录往回找。</p></div>
-  <div class="gallery panel">
-    <div class="segmented gallery-tabs" role="group" aria-label="选择回声岛案例环节"><button type="button" data-gallery="0" data-photo="assets/img/echo-isle-materials.webp" data-alt="唱片托盘、旧镜头、灯带、连接件、绒套和音响" data-title="六件旧物" data-copy="让原本用途不同的东西有一处共同的起点。" aria-pressed="true">六件旧物</button><button type="button" data-gallery="1" data-photo="assets/img/echo-isle-detail.webp" data-alt="回声岛声光款概念渲染" data-title="声光构想" data-copy="唱片托盘变成岛面，裸露的镜头和微微发亮的细环形成视觉焦点。" aria-pressed="false">声光构想</button><button type="button" data-gallery="2" data-photo="assets/engineering/assembly-poster.jpg" data-alt="回声岛的概念部件分解图" data-title="可拆的结构" data-copy="从底座、支臂到绒套，任何一件需要更换时，都可以找到它的连接位置。" aria-pressed="false">可拆的结构</button><button type="button" data-gallery="3" data-photo="assets/engineering/assembly-assembled.jpg" data-alt="回声岛的概念装配全景" data-title="等待实物" data-copy="网站已能演示用料、方案和档案。实物试制后，再补上重量、成品和余料去向。" aria-pressed="false">等待实物</button></div>
-    <div class="gallery-body"><img id="gallery-photo" src="assets/img/echo-isle-materials.webp" alt="唱片托盘、旧镜头、灯带、连接件、绒套和音响" loading="lazy"><div><p class="micro">图集 / 概念阶段</p><h3 id="gallery-title">六件旧物</h3><p id="gallery-copy">让原本用途不同的东西有一处共同的起点。</p><button type="button" class="btn" id="open-photo">查看大图</button></div></div>
-  </div>
-  <dialog class="photo-dialog" id="photo-dialog" aria-label="回声岛案例大图"><form method="dialog"><button type="submit" class="btn">关闭图片</button></form><img id="photo-large" src="assets/img/echo-isle-materials.webp" alt="回声岛概念图"></dialog>
-</section>
-<section class="site-inner detail-section compact">
-  <div class="section-head"><div><p class="micro">KEEP IT IN USE</p><h2>好看之外，还要用得更久。</h2></div></div>
-  <div class="line-grid two"><article><h3>能留下的，尽量留下</h3><p>复用旧托盘、镜头、音响和织物，并给容易磨损的部分预留替换空间。</p></article><article><h3>低碳要有据可算</h3><p>现场要称旧料、新增件和余料，记录试制工序。取得对照数据后，才能核算减碳。</p></article></div>
-</section><div class="site-inner module-more"><span class="micro">回声岛的下一站</span><a class="btn" href="materials.html">从原材料重走一遍</a></div>
-</main>
-<footer class="site-footer">
-  <div class="site-inner footer-inner">
-    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">R<span>F</span></span><span>归塑 <b>ReForm</b></span></a>
-      <p>让每件旧物，都有下一次出场。</p></div>
-    <div class="footer-links"><a href="workbench/index.html">交互工作台</a><a href="docs/project-plan.html">原始规划书</a><a href="https://github.com/ThreshoLdnnis/NVIDIA-Qoder-GUISU">GitHub</a></div>
-    <span class="micro">HACK4GOOD / 循环设计原型</span>
-  </div>
-</footer>
+  <a class="skip-link" href="#content">跳至正文</a>
+
+  <header class="site-header">
+    <div class="site-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">R<span>F</span></span>
+        <span>废墟里的婆婆纳 · <b>ReForm</b></span>
+      </a>
+      <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="materials.html">材料智能</a>
+        <a href="design.html">AI 设计</a>
+        <a href="manufacture.html">制造流程</a>
+        <a href="cases.html" aria-current="page">产品案例</a>
+      </nav>
+      <a class="btn btn-header" href="workbench/index.html">体验工作台</a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="site-inner page-lead story-lead">
+      <p class="micro">SPEEDWELL IN THE RUINS / 产品案例矩阵 v0.3</p>
+      <h1>让功能像野花一样，从旧物的裂隙里长出来</h1>
+      <p class="lede">保留旧物退出原用途后的工业骨架与伤痕作为「废墟」，再以零胶水、可抽换的功能模组化作「婆婆纳」。点击下方七款不同风格调性的案例，即可联动查看其材料护照与可拆修结构。</p>
+      <div class="actions">
+        <a class="btn primary" href="workbench/index.html#step-1">在工作台中模拟库存联动</a>
+        <a class="btn" href="materials.html">查看完整材料护照规范</a>
+      </div>
+
+      <!-- 7 Case Selector Tabs -->
+      <div class="segmented gallery-tabs" role="tablist" aria-label="切换七款产品案例" id="case-tabs"></div>
+    </section>
+
+    <section class="site-inner case-media" id="case-media">
+      <div class="case-showcase">
+        <!-- Left: Visual + Design Narrative -->
+        <article class="gallery panel">
+          <figure class="media-figure case-feature">
+            <img id="case-hero-img" src="" alt="">
+            <figcaption class="figure-note">
+              <span id="case-caption"></span>
+              <span id="case-phase" style="font-family: var(--mono); color: var(--speedwell);"></span>
+            </figcaption>
+          </figure>
+
+          <div class="case-meta-row">
+            <span class="tag speedwell" id="case-style-tag"></span>
+            <span class="tag" id="case-id-tag"></span>
+          </div>
+
+          <div class="case-title-row">
+            <h2 id="case-title"></h2>
+            <span class="case-en" id="case-en"></span>
+          </div>
+          <p class="case-copy" id="case-copy"></p>
+
+          <div class="spec-grid">
+            <div class="spec-box">
+              <h3>废墟 × 婆婆纳美学张力</h3>
+              <p id="case-tension"></p>
+            </div>
+            <div class="spec-box">
+              <h3>零胶水可拆修机制</h3>
+              <p id="case-repair"></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Interactive Material Passport Inspector -->
+        <aside class="inspector panel" aria-label="材料护照检查器">
+          <div class="inspector-head">
+            <h3>材料护照检查器</h3>
+            <span class="micro" style="margin:0;">9-FIELD SCHEMA</span>
+          </div>
+
+          <div class="mat-tabs" id="mat-tabs"></div>
+          <p id="material-role"></p>
+
+          <dl class="readout" id="material-readout">
+            <div>
+              <dt>材料编号 (id)</dt>
+              <dd data-field="id"></dd>
+            </div>
+            <div>
+              <dt>材料分类 (category)</dt>
+              <dd data-field="category"></dd>
+            </div>
+            <div>
+              <dt>尺寸记录 (dimensions)</dt>
+              <dd data-field="dimensions"></dd>
+            </div>
+            <div>
+              <dt>质量 / 示例库存</dt>
+              <dd data-field="massQty"></dd>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <dt>记录来源 (provenance)</dt>
+              <dd data-field="provenance"></dd>
+            </div>
+          </dl>
+
+          <div class="risk-box">
+            <strong>人工核验与风险提示 (risk)</strong>
+            <span data-field="risk"></span>
+          </div>
+
+          <details class="disclosure">
+            <summary>查看原始材料护照 JSON（兼容 workbench/data/sample-case.json）</summary>
+            <pre><code id="material-json"></code></pre>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section class="site-inner detail-section">
+      <p class="micro">ROADMAP &amp; VALIDATION / 研发路线对齐</p>
+      <h2 style="margin:0 0 8px; font-size:26px;">从概念验证走向小批量试装的三轨组合</h2>
+      <div class="line-grid three">
+        <div class="panel">
+          <p class="micro" style="margin-bottom:8px;">PHASE 0–1 · 视觉图腾与试装</p>
+          <h3 style="margin:0 0 8px; font-size:18px;">隙光 + 芽架</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">以《隙光》定调首页视觉，以《芽架》作为首支 60–90 秒拆检试装短片主角，直观呈现免工具拆换与真实植物生长。</p>
+        </div>
+        <div class="panel">
+          <p class="micro" style="margin-bottom:8px;">PHASE 1–2 · 材料护照与联名</p>
+          <h3 style="margin:0 0 8px; font-size:18px;">苔钟 + 露息 + 印痕</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">利用 3.5 寸硬盘标准 M3 孔位、热插拔键轴与自适应钢丝爪，验证 AI 设计引擎对标准件与异形残器的双重参数适配。</p>
+        </div>
+        <div class="panel">
+          <p class="micro" style="margin-bottom:8px;">PHASE 2–3 · 规模化与买手店</p>
+          <h3 style="margin:0 0 8px; font-size:18px;">星屑 + 风信</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">直击废弃液晶光学膜、旧机箱钣金与户外织物边角料三大高体量废料流，跑通智能制造工单与小批量商业交付。</p>
+        </div>
+      </div>
+
+      <div class="archive-note">
+        <strong>Phase 0 历史原型归档 · 回声岛（Echo Isle）：</strong>
+        原有由旧唱片机托盘、旧镜头、灯带与毛绒外衣组成的「回声岛」将保留在工作台演示数据与项目演进档案中，作为平台跑通“库存缺口联动（声光款 / 静光款）”逻辑的第一代概念验证样本。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-inner footer-inner">
+      <span>废墟里的婆婆纳 · Speedwell in the Ruins（归塑 ReForm 案例矩阵 v0.3）</span>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="materials.html">材料智能</a>
+        <a href="design.html">AI 设计</a>
+        <a href="manufacture.html">制造流程</a>
+        <a href="workbench/index.html">体验工作台</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SPEEDWELL_CASES = [
+      {
+        caseId: "CASE-01-FISSURE-BLOOM",
+        name: "隙光 · 缝生灯",
+        en: "Fissure Bloom",
+        style: "建筑粗野主义 × 金缮微光",
+        phase: "Phase 0/1 · 首页新招牌",
+        photo: "assets/cases/01-fissure-bloom.jpg",
+        caption: "铸铝散热片与断裂混凝土的狭缝中，天蓝色光纤与四瓣旧镜片花萼迎光生长",
+        copy: "把工业散热铝块与建筑切角混凝土的冷硬断层直接端上桌面，让一束细如野草的发光光纤从氧化鳍片狭缝中探出头，顶端由回收手机微距镜片构成四瓣透光花萼，三秒内无需解释即读懂「废墟里的婆婆纳」。",
+        tension: "暗色氧化金属与粗粝断裂混凝土构成冷硬废墟，一抹高通透钴蓝光萼成为唯一柔光焦点。",
+        repair: "零胶水结构：双侧外露滚花黄铜手拧螺栓夹持散热片与混凝土，灯珠光纤模组 10 秒抽换。",
+        materials: [
+          { id: "MAT-HS01", name: "退役功放铸铝散热片", category: "工业金属旧件", dimensions: "120 × 85 × 68 mm，槽宽 5.5 mm（示例）", massG: 460, quantity: 1, role: "作为废墟主体骨架与配重底座，利用原有鳍片狭缝自然遮光并导引光纤探出。", risk: "鳍片边缘可能存在毛刺或硅脂残留，试装前须去油清洗并做倒角钝化。", provenance: "虚构示例（电子拆解回收批次）" },
+          { id: "MAT-CN01", name: "断裂建筑混凝土试块", category: "建筑余料", dimensions: "126 × 92 × 38 mm，含自然裂口（示例）", massG: 680, quantity: 1, role: "构成底部粗犷断层底座，隐喻碎砖缝隙并提供稳固重心。", risk: "表层可能掉粉或划伤桌面，须涂水性哑光封闭剂并加贴回收软木脚垫。", provenance: "虚构示例（工地抗压试块余料）" },
+          { id: "MAT-OF01", name: "侧发光光纤与旧镜片花萼", category: "光学与光源旧件", dimensions: "光纤 Φ3 × 140 mm，花瓣 Φ14 mm（示例）", massG: 18, quantity: 1, role: "作为婆婆纳新生功能芯，从金属狭缝生长而出，折射天蓝与暖白微光。", risk: "5V COB 灯珠需依赖散热片导热，须核验限流电阻与绝缘套管。", provenance: "虚构示例（拆机摄像头模组）" }
+        ]
+      },
+      {
+        caseId: "CASE-02-LICHEN-HOROLOGY",
+        name: "苔钟 · 机芯标本",
+        en: "Lichen Horology",
+        style: "精密机械诗意 × 博物标本",
+        phase: "Phase 1 · 材料护照标杆",
+        photo: "assets/cases/02-lichen-horology.jpg",
+        caption: "退役 3.5 寸机械硬盘磁头臂化作慢速指针，扫过永生苔藓与天蓝回收碎玻璃刻度环",
+        copy: "直接以企业机房退役的 3.5 英寸机械硬盘为主体框架，拆除坏道电路板后嵌入静音步进机芯，让原本毫秒级读写的磁头臂慢下来，成为扫过镜面磁碟的极简指针。",
+        tension: "高精度压铸铝盘腔与冷冽镜面碟片，对比外圈温润的永生苔藓与十二粒天蓝碎玻璃。",
+        repair: "100% 复用原厂 M3 螺纹孔位锁固回收亚克力防尘盖，苔藓刻度环采用磁吸可按季更换。",
+        materials: [
+          { id: "MAT-HD01", name: "退役 3.5 寸机械硬盘腔体", category: "精密电子结构件", dimensions: "146 × 101.6 × 26.1 mm（标准件）", massG: 520, quantity: 1, role: "保留工业铝腔体、镜面碟片与磁头摆臂，作为桌面时计主体结构。", risk: "拆解时须防范内部强磁钕铁硼磁铁夹手，磁碟表面操作须戴无尘手套。", provenance: "虚构示例（退役坏道硬盘）" },
+          { id: "MAT-AC01", name: "废显示器导光板透明面罩", category: "光学回收塑料", dimensions: "146 × 101.6 × 3.0 mm（示例）", massG: 48, quantity: 1, role: "无框防尘标本盖板，清晰呈现硬盘金属光泽与外圈刻度细节。", risk: "PMMA 切割边易应力开裂，钻孔须距边缘 ≥ 6 mm 并抛光处理。", provenance: "虚构示例（废旧 LCD 背光模组）" },
+          { id: "MAT-BT01", name: "苔藓蓝玻刻度环与静音芯", category: "生态装饰与计时模块", dimensions: "外径 96 mm / 内径 82 mm（示例）", massG: 34, quantity: 1, role: "磁吸式可换生态刻度环与静音步进轴心，赋予时间缓慢的生长感。", risk: "永生苔藓忌阳光直射与高湿，需盖板隔尘并支持用户抽换内环。", provenance: "虚构示例（花艺余料 + 蓝玻璃颗粒）" }
+        ]
+      },
+      {
+        caseId: "CASE-03-DEW-RESONANCE",
+        name: "露息 · 声波雾皿",
+        en: "Dew Resonance",
+        style: "东方侘寂禅意 × 工业声学",
+        phase: "Phase 1/2 · 品牌联名款",
+        photo: "assets/cases/03-dew-resonance.jpg",
+        caption: "三根回收自行车不锈钢辐条托起开裂老粗陶碗，中央露芯舱升起淡蓝微光冷雾",
+        copy: "在听觉与氛围维度上全面升维回声岛：以一只窑裂次品黑陶碗作为废墟容器，中央悬浮氧化铝声波雾化露芯舱，轻柔雨声白噪音响起时，一缕被钴蓝滤镜照亮的冷雾从残缺裂口缓缓升腾。",
+        tension: "粗粝火痕裂纹陶土与精密车削阳极氧化铝的材质碰撞，辅以流动水雾与微光。",
+        repair: "残器零钻孔，AI 引擎按器皿口径输出辐条折弯角度；露芯舱水电物理隔离，免工具旋开清洗。",
+        materials: [
+          { id: "MAT-CR01", name: "开裂窑变粗陶残碗", category: "残次陶瓷器皿", dimensions: "口径 135–160 mm，高 78 mm（示例）", massG: 410, quantity: 1, role: "作为废墟声学与雾气容器，保留天然窑裂赋予每件作品唯一编号指纹。", risk: "裂纹处存在渗水风险，严禁直接盛水，水雾仅限中央独立金属露芯舱内。", provenance: "虚构示例（本地陶艺工作室次品）" },
+          { id: "MAT-SP01", name: "回收自行车不锈钢辐条架", category: "金属线材旧件", dimensions: "Φ2.0 × 260 mm × 3（示例）", massG: 45, quantity: 3, role: "按器皿弧度折弯成三脚悬浮支架，将残陶轻盈托离桌面。", risk: "截断面较锋利，须加装硅胶微套防滑并保护桌面。", provenance: "虚构示例（车行废旧轮组辐条）" },
+          { id: "MAT-PD01", name: "磁吸声波雾化露芯舱", category: "声学与微雾核心模块", dimensions: "Φ58 × 64 mm 氧化铝舱（示例）", massG: 165, quantity: 1, role: "整合拆机全频扬声器、超声波微雾片与钴蓝滤镜环，输出雨声与冷雾。", risk: "雾化杯与下方功放腔须采用独立硅胶密封圈彻底隔离，防冷凝水倒灌。", provenance: "虚构示例（旧蓝牙音箱单元）" }
+        ]
+      },
+      {
+        caseId: "CASE-04-ANEMONE-DIFFUSER",
+        name: "风信 · 织网香器",
+        en: "Anemone Diffuser",
+        style: "机能风 × 轻盈纺织雕塑",
+        phase: "Phase 2 · 买手店联名款",
+        photo: "assets/cases/04-anemone-diffuser.jpg",
+        caption: "哑光黑电风扇金属护网作为外骨骼穹顶，天蓝色防撕裂尼龙花瓣随静音微风呼吸起伏",
+        copy: "打破电子废料冰冷僵硬的刻板印象：将报废电风扇金属护网倒置为建筑穹顶，内部以回收冲锋衣天蓝色格子布裁剪出花瓣导流囊，拆机笔记本静音涡轮送风时，花瓣如活物般轻柔起伏扩香。",
+        tension: "放射状硬朗黑铁网罩与半透轻盈天蓝机能织物的动态呼吸反差。",
+        repair: "户外伞绳抽绳 1 秒快拆，布囊脏污可瞬间脱下水洗，涡轮风扇与素坯陶片免工具替换。",
+        materials: [
+          { id: "MAT-FG01", name: "报废电风扇金属护网罩", category: "金属网格旧件", dimensions: "直径 220 mm，高 115 mm（示例）", massG: 310, quantity: 1, role: "倒置构成外骨骼穹顶框架，兼具空气对流与安全防护功能。", risk: "老旧喷漆易起皮生锈，需除锈后哑光封固。", provenance: "虚构示例（废旧台式电风扇拆解）" },
+          { id: "MAT-NY01", name: "回收冲锋衣尼龙花瓣囊", category: "机能回收织物", dimensions: "展开片幅 340 × 340 mm（示例）", massG: 24, quantity: 1, role: "裁剪为婆婆纳蓝花瓣导流布幕，随微风呼吸起伏并柔化气流。", risk: "忌直接滴加纯精油腐蚀涂层，精油须滴在中心素坯陶片上。", provenance: "虚构示例（户外服装厂天蓝余料）" },
+          { id: "MAT-BL01", name: "拆机笔记本涡轮与素坯片", category: "风道与扩香旧件", dimensions: "涡轮 70×70 mm，陶片 Φ48 mm（示例）", massG: 82, quantity: 1, role: "低转速静音送风，将素坯陶片吸附的植物香气柔和推散。", risk: "需串联降压调速板将风噪控制在 ≤ 28 dB 静音区间。", provenance: "虚构示例（退役笔记本散热模组）" }
+        ]
+      },
+      {
+        caseId: "CASE-05-SHARD-PRISM-AUDIO",
+        name: "星屑 · 折光音箱",
+        en: "Shard Prism Audio",
+        style: "包豪斯几何 × 赛博遗迹",
+        phase: "Phase 2 · 小批量产线款",
+        photo: "assets/cases/05-shard-prism-audio.jpg",
+        caption: "未涂装机箱冲孔钢板弯折体斜切口内，层叠废液晶光学膜折射出流动的蓝紫莫尔条纹",
+        copy: "直击全球体量巨大的废弃液晶屏与旧电脑机箱钢板痛点。将冲孔钢板弯折为利落包豪斯几何体，在斜向燕尾切口里错落插入废屏幕多层增亮膜与扩散膜，让声控微光在光学膜间折射出赛博蓝紫波纹。",
+        tension: "裸露划痕与锈点的原色冷轧钢板，对比斜切缝隙中折射出的迷幻蓝紫棱镜光层。",
+        repair: "钣金免焊折弯 + 燕尾干式插槽，光学膜片与功放主板如抽屉般逐片抽出升级。",
+        materials: [
+          { id: "MAT-ST01", name: "旧电脑机箱冲孔钢板外壳", category: "大宗钣金旧件", dimensions: "190 × 125 × 72 mm 折弯体（示例）", massG: 640, quantity: 1, role: "以未涂装冷峻金属与原厂散热冲孔构成包豪斯音箱主腔体。", risk: "切口锋利且易产生箱体共振，内壁需加回收毛毡吸音垫并折边。", provenance: "虚构示例（报废台式机机箱侧板）" },
+          { id: "MAT-LC01", name: "废液晶屏多层光学膜切片", category: "光学回收薄膜", dimensions: "6 层梯形切片，最大 160×55 mm（示例）", massG: 38, quantity: 6, role: "错落插入斜向切口，将声控微光折射为流动的蓝紫色莫尔条纹。", risk: "增亮膜表面极易刮花，总装前须保留原保护膜。", provenance: "虚构示例（碎屏液晶背光膜组）" },
+          { id: "MAT-AU01", name: "拆机扬声器与功放抽屉板", category: "声学电子旧件", dimensions: "喇叭 Φ52 mm×2，主板 65×45 mm（示例）", massG: 210, quantity: 1, role: "提供清晰近场声场并输出音频电平驱动光学膜微光律动。", risk: "须核验喇叭阻抗（4Ω/8Ω）与功放功率匹配，避免过载破音。", provenance: "虚构示例（废旧智能音箱拆解）" }
+        ]
+      },
+      {
+        caseId: "CASE-06-SPROUT-GANTRY",
+        name: "芽架 · 磁浮水培灯",
+        en: "Sprout Gantry",
+        style: "极简生态实验室 × 桌面温室",
+        phase: "Phase 0/1 · 试装短片首选",
+        photo: "assets/cases/06-sprout-gantry.jpg",
+        caption: "退役打印机铝型材与光轴构成可调龙门架，暖白环灯照亮旧玻璃瓶中真实绽放的婆婆纳",
+        copy: "把「废墟里的婆婆纳」从视觉隐喻变为真实发生的生命日常。利用退役 3D/办公打印机的精密不锈钢光轴与 2020 铝型材搭起桌面龙门架，滑块夹持全光谱补光环灯，随旧药瓶中真实婆婆纳的生长手工上移灯高。",
+        tension: "精密工业线性滑轨、丝杆与冷银铝材，守护一株带着纤细白根与天蓝四瓣小花的真实野花。",
+        repair: "标准 2020 工业铝型材 T 型螺母体系，单把 3 mm 内六角扳手即可全机拆装与零件替换。",
+        materials: [
+          { id: "MAT-PR01", name: "退役打印机光轴与铝型材", category: "精密机电旧件", dimensions: "立柱高 280 mm，底座 180×95 mm（示例）", massG: 540, quantity: 1, role: "搭建桌面微型龙门架，保留丝杆滑块机械阻尼，随植物生长调节灯距。", risk: "旧光轴常附着陈旧油脂，须彻底除油并换涂干性润滑剂。", provenance: "虚构示例（报废 3D/办公打印机）" },
+          { id: "MAT-GL01", name: "回收透明药瓶与弹簧钢夹", category: "回收玻璃容器", dimensions: "瓶径 55–75 mm，高 120 mm（示例）", massG: 145, quantity: 1, role: "真实水培婆婆纳或微型蕨类，透明瓶身直观呈现根系与花朵。", risk: "核验瓶口无崩口暗裂，底轨弹簧夹须垫硅胶防滑条护瓶。", provenance: "虚构示例（冷萃咖啡瓶 + 长尾夹）" },
+          { id: "MAT-LG01", name: "全光谱植物补光灯环模组", category: "照明功能模块", dimensions: "外径 95 mm，功率 5W（示例）", massG: 96, quantity: 1, role: "固定于滑块悬臂，内置 8 小时自动光周期保障桌面植物健康开花。", risk: "须选用 Ra ≥ 90 暖白全光谱灯珠，避免刺眼紫红光效。", provenance: "虚构示例（旧台灯铝环 + LED 基板）" }
+        ]
+      },
+      {
+        caseId: "CASE-07-PALIMPSEST-SOUNDBOX",
+        name: "印痕 · 盲文声景盒",
+        en: "Palimpsest Soundbox",
+        style: "复古未来主义 × 触觉交互玩具",
+        phase: "Phase 1/2 · 社区共创款",
+        photo: "assets/cases/07-palimpsest-soundbox.jpg",
+        caption: "报废机械键盘定位板切成的掌心方砖上，磨损旧键帽与老旋钮拱卫着一颗透光蓝玻璃主键",
+        copy: "致敬精密触觉交互的掌心冥想仪器。将废旧机械键盘铝合金定位板切割为小方砖，混装磨损包浆各异的旧轴体与一颗重阻尼老收音机金属旋钮，中心嵌入回收钴蓝玻璃打磨的婆婆纳主键，敲击即可叠加雨声与微风声景。",
+        tension: "布满岁月划痕与打油包浆的旧键盘化石，与中央澄澈发光的蓝玻璃按键形成强烈触觉叙事。",
+        repair: "原生 Kailh 热插拔轴座零焊接 3 秒换轴，完全开放给社区用户寄送旧键帽参与共创再造。",
+        materials: [
+          { id: "MAT-KB01", name: "报废键盘铝定位板与外壳", category: "消费电子旧件", dimensions: "96 × 96 × 24 mm 掌心方砖（示例）", massG: 235, quantity: 1, role: "保留金属划痕与标准 14×14 mm 轴孔，构成可单手把玩的工业化石方砖。", risk: "裁切铝边需细砂纸倒角，内部电池舱须加防穿刺绝缘隔板。", provenance: "虚构示例（主板损毁机械键盘）" },
+          { id: "MAT-SW01", name: "磨损旧键帽与蓝玻璃主键", category: "触觉交互旧件", dimensions: "标准 1U 键帽 × 6（含蓝玻主键）（示例）", massG: 42, quantity: 6, role: "保留不同旧键盘手感差异，中心蓝玻键象征婆婆纳并触发主题声景。", risk: "旧轴体可能双击氧化，装配前需触点清洁活化并测触发阻值。", provenance: "虚构示例（社区旧键帽 + 回收蓝玻）" },
+          { id: "MAT-KN01", name: "老收音机旋钮与声景主板", category: "音频控制旧件", dimensions: "旋钮 Φ26×18 mm，主板 78×78 mm（示例）", massG: 98, quantity: 1, role: "重阻尼编码器平滑混音雨声、风声与城市环境音层。", risk: "核验老旋钮 6 mm 轴孔规格并配对对应内衬套管。", provenance: "虚构示例（废旧便携收音机旋钮）" }
+        ]
+      }
+    ];
+
+    let activeCaseIdx = 0;
+    let activeMatIdx = 0;
+
+    const caseTabsEl = document.getElementById("case-tabs");
+    const matTabsEl = document.getElementById("mat-tabs");
+
+    function renderCaseTabs() {
+      caseTabsEl.innerHTML = SPEEDWELL_CASES.map((c, idx) => `
+        <button type="button"
+          role="tab"
+          data-gallery="${c.caseId}"
+          aria-pressed="${idx === activeCaseIdx}"
+          class="${idx === activeCaseIdx ? "is-active" : ""}"
+          onclick="selectCase(${idx})">
+          0${idx + 1} · ${c.name}
+        </button>
+      `).join("");
+    }
+
+    function renderMaterial(mat) {
+      document.getElementById("material-role").textContent = mat.role;
+      document.querySelector('[data-field="id"]').textContent = mat.id;
+      document.querySelector('[data-field="category"]').textContent = mat.category;
+      document.querySelector('[data-field="dimensions"]').textContent = mat.dimensions;
+      document.querySelector('[data-field="massQty"]').textContent = `${mat.massG} g · 库存 ${mat.quantity} 件`;
+      document.querySelector('[data-field="provenance"]').textContent = mat.provenance;
+      document.querySelector('[data-field="risk"]').textContent = mat.risk;
+      document.getElementById("material-json").textContent = JSON.stringify(mat, null, 2);
+    }
+
+    function selectMaterial(matIdx) {
+      activeMatIdx = matIdx;
+      const curCase = SPEEDWELL_CASES[activeCaseIdx];
+      matTabsEl.innerHTML = curCase.materials.map((m, i) => `
+        <button type="button"
+          data-mat="${m.id}"
+          class="${i === activeMatIdx ? "is-active" : ""}"
+          onclick="selectMaterial(${i})">
+          ${m.id} · ${m.name}
+        </button>
+      `).join("");
+      renderMaterial(curCase.materials[activeMatIdx]);
+    }
+
+    function selectCase(idx) {
+      activeCaseIdx = idx;
+      activeMatIdx = 0;
+      const c = SPEEDWELL_CASES[idx];
+
+      const img = document.getElementById("case-hero-img");
+      img.src = c.photo;
+      img.alt = `${c.name}（${c.en}）工业设计概念图`;
+
+      document.getElementById("case-caption").textContent = c.caption;
+      document.getElementById("case-phase").textContent = c.phase;
+      document.getElementById("case-style-tag").textContent = c.style;
+      document.getElementById("case-id-tag").textContent = c.caseId;
+      document.getElementById("case-title").textContent = c.name;
+      document.getElementById("case-en").textContent = c.en;
+      document.getElementById("case-copy").textContent = c.copy;
+      document.getElementById("case-tension").textContent = c.tension;
+      document.getElementById("case-repair").textContent = c.repair;
+
+      renderCaseTabs();
+      selectMaterial(0);
+    }
+
+    // Mobile nav toggle (Aligned with site.js)
+    const menuBtn = document.querySelector(".mobile-menu");
+    const siteNav = document.getElementById("site-nav");
+    if (menuBtn && siteNav) {
+      menuBtn.addEventListener("click", () => {
+        const open = siteNav.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          siteNav.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    selectCase(0);
+  </script>
 </body>
 </html>
