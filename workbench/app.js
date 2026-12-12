@@ -1,5 +1,5 @@
 /* =============================================================
-   归塑 ReForm · 交互演示原型运行时
+   废墟里的婆婆纳 · 交互演示原型运行时
    数据：./data/sample-case.json（虚构示例）  状态：sessionStorage
    ============================================================= */
 (function () {
@@ -557,14 +557,14 @@
           return "<li>" + g.name + "（" + g.id + "）需 " + g.required + "，可用 " + g.available + "，缺 " + g.gap + "</li>";
         }).join("")
       : "<li>当前库存下所选方案无缺口</li>";
-    return "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>归塑 ReForm 案例档案 " +
+    return "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>废墟里的婆婆纳 案例档案 " +
       archive.meta.caseId + "</title><style>body{font-family:\"Microsoft YaHei\",sans-serif;color:#12202c;margin:32px;line-height:1.7}" +
       "h1{font-size:20px}h2{font-size:15px;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:12px}" +
       "th,td{border:1px solid #9db0c4;padding:6px;text-align:left}th{background:#eef3f8}.warn{border:2px solid #c0562a;" +
       "padding:10px 12px;font-size:12px;color:#8a3d18}ul{font-size:12px}footer{margin-top:26px;font-size:11px;color:#5b6f82}" +
       "@media print{body{margin:12mm}}</style></head><body>" +
       "<div class=\"warn\"><strong>示例演示档案</strong>：材料、尺寸、重量与装配步骤均为虚构示例，未进行成分识别、结构验证、物理仿真或减碳核算。</div>" +
-      "<h1>归塑 ReForm 案例档案 · " + archive.meta.caseTitle + "</h1>" +
+      "<h1>废墟里的婆婆纳 案例档案 · " + archive.meta.caseTitle + "</h1>" +
       "<p>导出时间：" + archive.meta.exportedAt + "<br>案例编号：" + archive.meta.caseId + "　版本：" + archive.meta.revision +
       "<br>状态标签：" + archive.meta.statusLabel + "<br>数据来源：" + archive.meta.dataSource + "</p>" +
       "<h2>当前库存（" + archive.totals.availableQty + " 件 / " + archive.totals.availableMassKg + " kg 演示值）</h2>" +
@@ -582,7 +582,7 @@
       "<h2>本次修改记录</h2><ul>" + archive.changeHistory.map(function (h) { return "<li>" + escapeHtml(h.at) + " · " + escapeHtml(h.label) + "</li>"; }).join("") + "</ul>" +
       "<h2>风险声明</h2><ul>" + archive.riskStatements.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>" +
       "<p>" + archive.meta.environmentNote + "</p>" +
-      "<footer>本档案由归塑 ReForm 交互演示原型生成，内容可被真实材料记录替换后重新导出。</footer></body></html>";
+      "<footer>本档案由废墟里的婆婆纳 交互演示原型生成，内容可被真实材料记录替换后重新导出。</footer></body></html>";
   }
 
   /* =============================================================
@@ -695,7 +695,7 @@
     byId("export-json").addEventListener("click", function () {
       var archive = buildArchive();
       var v = verifyArchive(archive);
-      download("ReForm-" + archive.meta.caseId + "-" + stamp() + ".json", JSON.stringify(archive, null, 2), "application/json");
+      download("婆婆纳-" + archive.meta.caseId + "-" + stamp() + ".json", JSON.stringify(archive, null, 2), "application/json");
       exportedYet = true;
       byId("export-check").textContent = v.ok
         ? "已导出并校验：档案与画面数值一致（可用库存 " + v.domQty + " 件，所选方案缺口 " + archive.selectedPlan.gaps.reduce(function (sum, item) { return sum + item.gap; }, 0) + " 件；两个候选方案的状态均已核对）。"
@@ -703,7 +703,7 @@
     });
     byId("export-html").addEventListener("click", function () {
       var archive = buildArchive();
-      download("ReForm-" + archive.meta.caseId + "-" + stamp() + ".html", printableArchive(archive), "text/html");
+      download("婆婆纳-" + archive.meta.caseId + "-" + stamp() + ".html", printableArchive(archive), "text/html");
       exportedYet = true;
       byId("export-check").textContent = "已导出可打印档案（含时间、版本、库存、所选方案、缺口、风险声明与状态标签）。";
     });

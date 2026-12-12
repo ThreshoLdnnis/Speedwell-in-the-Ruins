@@ -2,7 +2,7 @@
   <title id="t">五段业务流程图解</title>
   <desc id="d">材料采集与安全筛查、材料护照及库存、方案与工程设计、装配预演与人工复核、制作档案与反馈五个环节依次连接，并标注当前演示状态。</desc>
   <rect width="1200" height="420" fill="#0b1118"/>
-  <text x="50" y="46" fill="#e9eff5" font-size="22" font-weight="700">五段业务流程 · 归塑 ReForm</text>
+  <text x="50" y="46" fill="#e9eff5" font-size="22" font-weight="700">五段业务流程 · 废墟里的婆婆纳</text>
   <text x="50" y="76" fill="#9db0c4" font-size="14">图解（自绘，非实拍）· 当前站点在浏览器内演示第 2—5 段的规则逻辑；第 1 段没有真实采集记录</text>
 
   <g stroke="#24384c" stroke-width="1.5">

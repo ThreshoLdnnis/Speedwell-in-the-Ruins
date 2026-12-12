@@ -30,7 +30,6 @@
 .wb-brand { display: inline-flex; align-items: baseline; gap: 10px; justify-self: start; font-size: 18px; text-decoration: none; font-weight: 520; line-height: 1; }
 .wb-brand strong { letter-spacing: -.045em; font-weight: 640; }
 .wb-brand span { margin-left: 0; font-size: .72em; color: var(--wb-muted); }
-.wb-brand::before { content: 'RF'; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 10px var(--wb-mono); border: 1px solid var(--wb-line); color: var(--wb-accent); }
 .wb-nav nav { display: flex; gap: clamp(18px, 3vw, 46px); justify-content: center; }
 .wb-nav nav a, .wb-nav-current, .wb-footer a:last-child { font-size: 13px; color: var(--wb-muted); white-space: nowrap; text-decoration: none; }
 .wb-nav nav a:hover, .wb-footer a:hover { color: var(--wb-ink); }

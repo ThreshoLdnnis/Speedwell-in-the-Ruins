@@ -84,7 +84,7 @@ createServer((req, res) => {
   stream.on("error", () => res.destroy());
   stream.pipe(res);
 }).listen(port, host, () => {
-  console.log(`归塑 ReForm · http://${host}:${port}/`);
+  console.log(`废墟里的婆婆纳 · http://${host}:${port}/`);
   const missing = missingConfig(ai);
   console.log(missing.length ? `照片识别未开启，缺少环境变量 ${missing.join("、")}` : `照片识别使用 ${ai.model}`);
 }).on("error", (error) => {
