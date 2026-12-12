@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>废墟开花 · 废墟里的婆婆纳</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="common.css">
+<style>
+body{--accent:#ffdb9d;background:#03161b;--bloom:0;--radius:0%;--dx:0px;--dy:0px}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.photo{position:absolute;inset:-1.8%;background:center/cover no-repeat;transform:translate(var(--dx),var(--dy))}
+#night{background-image:url(assets/ruins.webp)}
+#dawn{background-image:url(assets/bloom.webp);mask-image:radial-gradient(circle farthest-corner at 70% 55%,black calc(var(--radius) - 15%),transparent var(--radius))}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0011148c,transparent 63%),linear-gradient(#0006,transparent 15%,transparent 63%,#001216d9)}
+canvas{position:absolute;z-index:1;width:100%;height:100%;pointer-events:none}
+main{min-height:max(calc(100svh - var(--bar)),520px);padding:0 6.5vw 5.5vh;display:flex;flex-direction:column}
+.copy{margin:auto 0;position:relative;text-shadow:0 3px 28px #00141c80;padding-bottom:3vh}
+.eyebrow{display:flex;gap:18px;align-items:center;color:var(--accent);font-size:clamp(12px,1vw,19px)}
+.eyebrow:before{content:"";width:50px;border-top:1px solid}
+h1{font:500 min(7.3vw,13.5vh)/1.15 var(--song);letter-spacing:-.045em;margin:3vh 0;position:relative}
+h1 span{display:block}
+#after{position:absolute;inset:0;color:#fff2d4;opacity:0}
+#story{font:clamp(19px,1.65vw,32px)/1.7 var(--song);letter-spacing:.045em;white-space:pre-line}
+footer{display:flex;gap:4vw;align-items:center}
+#perform{color:var(--paper);display:flex;align-items:center;gap:16px;font-size:19px}
+#perform i{border:1px solid #fffc;border-radius:50%;height:58px;width:58px;display:grid;place-items:center;font:26px Georgia;transition:.35s}
+#perform:hover i{color:#31200b;background:var(--accent);border-color:var(--accent);transform:rotate(20deg)}
+label{flex:1;display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:16px}
+input{flex:1;min-width:0;cursor:ew-resize;appearance:none;background:transparent;height:38px;margin:0}
+input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--progress),#fffa var(--progress))}
+input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;transform:rotate(45deg);margin-top:-6px;background:var(--accent);box-shadow:0 0 14px #ffae37}
+input::-moz-range-track{background:white;height:2px}
+@media(max-aspect-ratio:1/1){
+ .photo{background-position:76% center;inset:-2% -2% 23%}
+ .scene:after{background:linear-gradient(#00161b90,transparent 20%,transparent 37%,#03161bed 75%,#03161b 77%)}
+ .copy{margin:auto 0 4vh;padding:0}
+ h1{font-size:clamp(45px,9vw,84px);margin:2vh 0}
+ #story{font-size:17px}footer{gap:14px}#perform{gap:0}#perform i{width:46px;height:46px}
+ #perform span{display:none}label{font-size:14px;gap:10px}
+}
+</style></head>
+<body data-page="1"><header></header>
+<div class="scene"><div class="photo" id="night"></div><div class="photo" id="dawn"></div><canvas aria-hidden="true"></canvas></div>
+<main>
+<section class="copy">
+<p class="eyebrow">星穹舱　/　旧玩具 → 微景球</p>
+<h1><span id="before">铁皮人，<br>还好吗？</span><span id="after" aria-hidden="true">废墟里，<br>开花了。</span></h1>
+<p id="story">小时候的铁皮机器人，漆都掉了。<br>想再给它一个家。</p>
+</section>
+<footer>
+<button id="perform" aria-label="播放或暂停重生动画"><i>↗</i><span>让它开花</span></button>
+<label>旧玩具<input aria-label="从旧玩具到微景球" type="range" min="0" max="1000" value="0">微景球</label>
+</footer>
+</main>
+<script src="common.js"></script><script src="bloom.js"></script>
+</body></html>

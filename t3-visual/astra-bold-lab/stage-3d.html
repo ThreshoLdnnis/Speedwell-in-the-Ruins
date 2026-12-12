@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拆开时间 · 废墟里的婆婆纳</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="common.css">
+<style>
+body{--accent:#ffc58c;--power:.52;--haze:200,99,37;background:radial-gradient(ellipse at 80% 2%,#203553,transparent 57%),#080d16}
+body.lit{--haze:244,136,42}
+main{height:calc(100svh - var(--bar));min-height:565px;display:grid;grid-template-columns:31% 1fr;grid-template-rows:1fr auto;padding:0 var(--gutter)}
+aside{align-self:center;position:relative;z-index:1;padding:16px 0;min-width:280px}
+#switch{display:flex;gap:24px;color:#a5b0c3}
+#switch button{font-size:17px;padding:0 0 6px;border-bottom:1px solid transparent}
+#switch [aria-pressed=true]{color:var(--accent);border-color:currentColor}
+h1{font:500 clamp(60px,min(6.6vw,12vh),132px)/1.2 var(--song);letter-spacing:.02em;margin:3.2vh 0 8px}
+#lead{font:clamp(18px,1.75vw,30px) var(--song);margin-bottom:4.5vh;color:#d9e1ec}
+#parts{display:grid;gap:5px;max-width:340px}
+#parts p{margin:10px 0 4px;color:var(--accent);font-size:14px;letter-spacing:.1em}
+#parts p.extra{color:#aacfff}
+#parts button{display:flex;align-items:baseline;gap:14px;text-align:left;font-size:clamp(16px,1.33vw,25px);padding:3px 0}
+#parts small{font-size:clamp(14px,1.06vw,19px);color:#bbc3d0}
+#parts [aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+#view{position:relative;isolation:isolate}
+#view:before,#view:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#view:before{background:radial-gradient(ellipse 46% 42% at 53% 57%,rgba(var(--haze),var(--power)),transparent)}
+#view:after{background:radial-gradient(ellipse 46% 7% at 50% 82%,#000b,transparent),radial-gradient(ellipse 49% 11% at 50% 82%,rgba(var(--haze),.45),transparent)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.hint{position:absolute;bottom:3%;width:100%;display:flex;justify-content:center;gap:18px;color:#bac4d0;font-size:14px}
+.hint button{color:var(--accent)}
+#pin{position:absolute;transform:translate(-50%,-100%);background:#ffe0b4;color:#2a190b;font-size:15px;white-space:nowrap;padding:5px 12px;pointer-events:none}
+#pin:after{content:"";position:absolute;left:50%;top:100%;border:6px solid transparent;border-top-color:#ffe0b4}
+footer{grid-column:1/-1;display:flex;align-items:center;gap:4vw;border-top:1px solid #ffffff36;padding:3.4vh 0 4.5vh}
+#play{background:var(--accent);color:#19191e;padding:13px 24px;border-radius:40px;min-width:145px;font-size:17px}
+#play:hover{background:#ffdfbd}
+label{display:flex;align-items:center;gap:15px;flex:1;font-size:16px;white-space:nowrap}
+label:last-child{flex:.75}
+input{width:0;flex:1;height:5px;cursor:pointer}
+output{font:20px var(--mono);color:var(--accent);min-width:5ch}
+@media(max-width:900px){main{grid-template-columns:36% 1fr}#parts button{gap:8px}aside{min-width:0}}
+@media(max-width:720px){
+ main{height:auto;grid-template-columns:1fr;grid-template-rows:auto 42svh auto}
+ aside{display:contents}#intro{grid-row:1;display:grid;grid-template-columns:1fr auto;align-items:center;padding-top:12px}
+ h1{font-size:43px;margin:0;grid-row:1}#lead{grid-column:span 2;margin:6px 0 0}
+ #switch{gap:14px}#switch button{font-size:14px}
+ #view{grid-row:2}.hint{bottom:0;font-size:12px}
+ footer{grid-row:3;display:grid;grid-template-columns:auto 1fr;padding:16px 0 0;margin-top:14px;gap:15px}
+ label:last-child{grid-column:span 2}#play{padding:10px;min-width:110px;font-size:15px}
+ #parts{grid-row:4;padding:16px 0;max-width:none}#parts button{gap:22px}
+}
+</style></head>
+<body data-page="0"><header></header>
+<main>
+<aside><div id="intro"><div id="switch"><button aria-pressed="true">旧手机</button><button aria-pressed="false">旧牛仔裤</button></div>
+<h1>琥珀屏</h1><p id="lead"></p></div><div id="parts"></div></aside>
+<div id="view"><canvas id="model" tabindex="0" aria-label="三维模型，拖动或用方向键转动"></canvas><span hidden id="pin"></span>
+<div class="hint">拖动看背面 · 点零件看出处<button id="reset">↺ 复位</button></div></div>
+<footer>
+<button id="play">拆开看看 ↗</button>
+<label>合拢<input id="spread" type="range" min="0" max="1000" value="0" aria-label="拆解进度">拆开</label>
+<label><span id="mode">拨时间</span><input id="dial" type="range" min="0" max="1439"><output for="dial"></output></label>
+</footer>
+</main>
+<script src="common.js"></script><script src="assets/three.min.js"></script><script src="objects.js"></script><script src="stage.js"></script>
+</body></html>
