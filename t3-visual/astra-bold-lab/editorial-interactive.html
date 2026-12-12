@@ -11,16 +11,16 @@ figure{position:relative;overflow:hidden;background:#bb3012;min-height:550px;iso
 .print{position:absolute;inset:0;margin:auto;width:100%;height:auto;aspect-ratio:1122/1402;top:-100%;bottom:-100%}
 .print img{width:100%;height:100%;display:block;filter:brightness(var(--exposure));transition:filter .65s}
 .beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 39% 30% at 19% 39%,#fff8a1,#ffa21e80 43%,transparent 81%);opacity:var(--glow);mix-blend-mode:screen;transition:opacity .65s}
-.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:50%;width:40px;height:40px;font:italic 23px Georgia;background:var(--paper);color:var(--ink);box-shadow:0 0 0 5px #fffcf133,0 2px 8px #24050055;transition:transform .3s}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:50%;width:40px;height:40px;font:italic 23px Georgia;background:var(--paper);color:var(--ink);border:1.5px solid #312014b8;box-shadow:0 0 0 3px #fff4de44,0 3px 9px #24050066;transition:transform .3s}
 .pin[aria-pressed=true],.pin:hover{background:var(--ink);color:var(--paper);transform:translate(-50%,-50%) scale(1.18)}
-figcaption{position:absolute;bottom:0;padding:29px 7%;width:100%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(transparent,#26070099);color:#fff6e6;font-size:15px}
+figcaption{position:absolute;bottom:0;padding:29px 7%;width:100%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(transparent,#270a0052 46%,#270a0099),radial-gradient(ellipse at 8% 100%,#1a0a0075,transparent 68%);text-shadow:0 1px 5px #280b0080;pointer-events:none;color:#fff6e6;font-size:15px}
 article{padding:3vh var(--gutter) 3.4vh;display:flex;flex-direction:column;justify-content:space-between;gap:2.4vh}
 .mast{display:flex;align-items:center;gap:15px;font-size:15px}
 .mast i{font:italic 24px Georgia;letter-spacing:-.045em}
 .mast:after{content:"";height:10px;flex:1;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 4px)}
 h1{font:900 min(7.3vw,12.8vh)/1.04 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.07em;margin-bottom:1.8vh}
-h1 em{position:relative;font:inherit;color:var(--accent)}
-h1 svg{position:absolute;width:148%;left:-21%;top:-12%;height:135%;overflow:visible;fill:none;stroke:currentColor;stroke-width:3}
+h1 em{position:relative;display:inline-block;margin:0 .17em 0 .22em;font:inherit;letter-spacing:0;color:var(--accent)}
+h1 svg{position:absolute;width:126%;left:-13%;top:-6%;height:114%;pointer-events:none;fill:none;stroke:currentColor;stroke-width:3}
 .byline{font:500 clamp(18px,1.6vw,32px)/1.45 var(--song)}
 #detail{display:flex;align-items:center;gap:2vw;border-block:1px solid;padding:1.8vh 0}
 #partNo{font:italic min(5vw,8vh)/1 Georgia;color:var(--accent);min-width:1.1em}
@@ -55,7 +55,7 @@ dialog button{margin-top:20px;background:var(--ink);color:var(--paper);padding:1
  #partNo{font-size:54px}#detail{gap:20px}
  .pin{width:32px;height:32px;font-size:18px}
  figcaption{padding:14px 5%;font-size:13px}
- #impact{font-size:14px}
+ #impact{font-size:14px;flex-wrap:wrap}dialog{padding:20px}dialog label{font-size:14px;gap:6px}dialog input{width:78px}
 }
 </style></head>
 <body data-page="2">
@@ -67,14 +67,14 @@ dialog button{margin-top:20px;background:var(--ink);color:var(--paper);padding:1
 <div class="beam"></div>
 <button class="pin" style="--x:27%;--y:26%" aria-label="耳罩">1</button>
 <button class="pin" style="--x:68%;--y:34%" aria-label="金属头梁">2</button>
-<button class="pin" style="--x:40%;--y:83%" aria-label="音量旋钮">3</button>
+<button class="pin" style="--x:51%;--y:85%" aria-label="音量旋钮">3</button>
 </div>
 <figcaption><span>耳语灯　/　点数字看旧件</span><span id="level">暖光　65%</span></figcaption>
 </figure>
 <article>
 <div class="mast"><i>Re-used</i> 旧物特刊　Nº 04</div>
 <div>
-<h1>把音量<br>调成<em>光<svg viewBox="0 0 140 130" aria-hidden="true"><path d="M123 17C84 -9 -1 35 4 83S110 131 131 72 88 0 40 27"/></svg></em>。</h1>
+<h1>把音量<br>调成<em>光<svg viewBox="0 0 140 130" aria-hidden="true"><path d="M116 12C78 -3 5 20 4 78S116 143 134 66C146 14 91 -9 46 15"/></svg></em>。</h1>
 <p class="byline">“把这副旧耳机，改成一盏床头灯。”</p>
 </div>
 <div id="detail" aria-live="polite"><i id="partNo"></i><div><h2 id="partName"></h2><p id="partUse"></p></div></div>
@@ -83,16 +83,16 @@ dialog button{margin-top:20px;background:var(--ink);color:var(--paper);padding:1
 <p id="reply" aria-live="polite"></p>
 <div class="choices"><button>睡前再暗些</button><button>留点暖光</button><button>想看会儿书</button></div>
 </section>
-<button id="impact"><span>复用 <strong>3</strong> 组旧件　另配灯芯、调光模块和底座</span><span id="weigh">称一称 ↗</span></button>
+<button id="impact"><span>复用 <strong>3</strong> 组旧件　另配 <strong>3</strong> 件</span><span id="weigh">看减废与改造清单 →</span></button>
 </article>
 </main>
 <dialog aria-labelledby="weightTitle">
 <form method="dialog">
 <h2 id="weightTitle">这副耳机留下了多少？</h2>
-<p>只称实际装回灯上的旧件，填入各组净重。新增的材料单独放。</p>
-<label>两只耳罩<input type="number" min="0" step="0.1" required>克</label>
-<label>金属头梁<input type="number" min="0" step="0.1" required>克</label>
-<label>音量旋钮<input type="number" min="0" step="0.1" required>克</label>
+<p>另配柔光灯芯、调光模块和水磨石底座。只称下列三组复用旧件，填入各组净重。</p>
+<label>两只耳罩 → 灯头和外壳<input type="number" min="0" step="0.1" required>克</label>
+<label>金属头梁 → 灯臂<input type="number" min="0" step="0.1" required>克</label>
+<label>音量旋钮 → 调光旋钮<input type="number" min="0" step="0.1" required>克</label>
 <output>等三组称重</output>
 <small>按原本要丢弃的旧件估算本次避免丢弃的重量。仅本页有效。</small>
 <div><button>记下重量</button>　<button type="button" id="cancel">取消</button></div>

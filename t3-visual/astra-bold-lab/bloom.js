@@ -89,6 +89,9 @@
     }
     if(second!==(value>=.5)){
       second=value>=.5;
+      const anchors=document.querySelectorAll('#anchor span');
+      anchors[Number(!second)].removeAttribute('aria-current');
+      anchors[Number(second)].setAttribute('aria-current','step');
       $('#before').setAttribute('aria-hidden',second);
       $('#after').setAttribute('aria-hidden',!second);
       $('#story').textContent=second?'铁皮人留着旧漆，住进了苔藓。\n另配药瓶玻璃罩和回收瓶盖底座。':original;
@@ -97,8 +100,11 @@
     if(reduced)draw(0);
   }
   function state(){
-    button.querySelector('i').textContent=playing?'Ⅱ':progress===1?'↻':'↗';
-    button.querySelector('span').textContent=playing?'暂停':progress===1?'再看一次':'让它开花';
+    button.dataset.playing=String(playing);
+    button.querySelector('i').textContent=playing?'':progress===1?'↻':'↗';
+    const action=playing?'暂停':progress===1?'再看一次':progress>0?'继续播放':'让它开花';
+    button.querySelector('span').textContent=action;
+    button.setAttribute('aria-label',action);
   }
   function tick(now){
     if(playing){

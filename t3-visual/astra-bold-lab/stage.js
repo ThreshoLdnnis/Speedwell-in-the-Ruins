@@ -23,7 +23,7 @@
   let width,height;
   function render(){
     const aspect=width/height;
-    const size=preview?Math.max(4.95,5.35/aspect):
+    const size=preview?Math.max(5.2,7.12/aspect):
       Math.max((index?5.4:5.15)+progress*1.2,((index?5:7.04)+progress*(index?3.7:2.6))/aspect);
     camera.top=size/2;camera.bottom=-camera.top;
     camera.right=size*aspect/2;camera.left=-camera.right;
@@ -51,7 +51,7 @@
     new ResizeObserver(resize).observe(canvas);
     resize();return;
   }
-  const spread=$('#spread'), dial=$('#dial'),play=$('#play');
+  const spread=$('#spread'), dial=$('#dial');
   const values=[615,72];
   function adjust(){
     values[index]=+dial.value;
@@ -68,20 +68,18 @@
   function show(p){
     progress=p;spread.value=Math.round(1000*p);
     spread.setAttribute('aria-valuetext',Math.round(p*100)+'%');
-    play.textContent=p>.5?'重新组装 ↙':'拆开看看 ↗';
     render();
   }
-  let animation, destination;
+  let animation;
   function travel(to){
     cancelAnimationFrame(animation);
-    destination=to;
     const start=performance.now(),from=progress;
     const duration=reduced?0:1250*Math.abs(to-from);
     function step(now){
       const t=duration?Math.min(1,(now-start)/duration):1;
       show(from+(to-from)*t);
       if(t<1)animation=requestAnimationFrame(step);
-      else { destination=undefined; sound(to?950:380) }
+      else sound(to?950:380);
     }
     step(start);
   }
@@ -94,7 +92,7 @@
   function choose(i){
     cancelAnimationFrame(animation);
     scene.remove(model.root);
-    destination=undefined;index=i;
+    index=i;
     if(i===1 && !objects[1])objects.push(workshop.woven());
     model=objects[i];scene.add(model.root);
     spin=-.42;tilt=.22;
@@ -118,11 +116,8 @@
     }
     focus(null);adjust();progress=0;resize();show(0);
   }
-  play.onclick=()=>{
-    sound();focus(null);travel((destination ?? progress)>.5?0:1);
-  };
   spread.oninput=()=>{
-    cancelAnimationFrame(animation);destination=undefined;focus(null);show(+spread.value/1000);
+    cancelAnimationFrame(animation);focus(null);show(+spread.value/1000);
     sound(380+progress*420,.04);
   };
   dial.oninput=()=>{adjust();sound(480+dial.value/dial.max*720,.05);render()};
@@ -148,7 +143,7 @@
     if(!drag || drag.moved)return;
     const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
     ray.setFromCamera(new T.Vector2(2*(e.clientX-rect.left)/width-1,1-2*(e.clientY-rect.top)/height),camera);
-    const hits=ray.intersectObject(model.root,true).filter(h=>!h.object.material.transparent);
+    const hits=ray.intersectObject(model.root,true).filter(h=>!h.object.material.transmission);
     if(!hits.length){focus(null);return}
     let node=hits[0].object;
     while(node.parent!==model.root)node=node.parent;

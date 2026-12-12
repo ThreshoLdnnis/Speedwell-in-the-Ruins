@@ -45,7 +45,7 @@
   form.oninput=update;
   form.onsubmit=()=>{
     weights=inputs.map(input=>input.value);
-    $('#weigh').textContent='少丢约 '+sum()+' 克 ↗';
+    $('#weigh').textContent='预计少丢 '+sum()+' 克 · 看清单 →';
     sound(790,.32);
   };
   $('#cancel').onclick=()=>dialog.close();

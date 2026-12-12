@@ -40,36 +40,31 @@ const workshop = (() => {
     return {root,parts,part};
   }
   const brass=material(0xe5af66,.8,.29),ink=material(0x101523,.4,.38);
-  const silver=material(0xc1cbd6,.87,.36),wood=material(0x865038,.04,.64);
-  wood.map=paint(512,256,(c,w,h)=>{
-    c.fillStyle='#ffe2b7';c.fillRect(0,0,w,h);
-    for(let i=0;i<900;i++){
-      const y=Math.random()*h;
-      c.strokeStyle='rgba(59,18,11,'+Math.random()*.23+')';
-      c.beginPath();c.moveTo(0,y);
-      c.bezierCurveTo(200,y+Math.sin(y*.18)*12,300,y-12,w,y+6);c.stroke();
-    }
-  });
-  wood.bumpMap=wood.map;wood.bumpScale=.035;
+  const silver=material(0xc1cbd6,.87,.36),wood=surfaces.walnut();
+  const petals=Array.from({length:4},surfaces.petal);
+  const pollen=material(0xc49d58,0,.86),filament=material(0xd2c196,0,.8);
   function flower(g,x,y,z,scale) {
-    const petals=paint(128,128,(c,w,h)=>{
-      const radial=c.createRadialGradient(64,120,5,64,120,123);
-      radial.addColorStop(0,'#fff5cf');radial.addColorStop(.4,'#a4ddff');radial.addColorStop(1,'#355af3');
-      c.fillStyle=radial;c.fillRect(0,0,w,h);
-      for(let a=-64;a<=64;a+=7){
-        c.strokeStyle='#31429980';c.beginPath();c.moveTo(64,114);c.quadraticCurveTo(64+a,55,64+a*1.3,0);c.stroke();
-      }
-    });
-    const blue=material(0xffffff,0,.8,{map:petals,side:T.DoubleSide,emissive:0x1836ac,emissiveIntensity:.28});
+    const bloom=new T.Group();
+    bloom.position.set(x,y,z);
+    bloom.scale.setScalar(scale);
+    bloom.rotation.z=scale*.87;
+    g.add(bloom);
     for(let i=0;i<4;i++){
-      const a=i*tau/4+.55;
-      const petal=mesh(g,new T.CircleGeometry(.26*scale,30),blue,x-Math.sin(a)*.25*scale,y+Math.cos(a)*.25*scale,z+i*.002);
-      petal.scale.x=.82;petal.rotation.z=a;
+      const a=i*tau/4+[.04,.12,-.03,-.09][i];
+      const length=[.56,.51,.4,.52][i];
+      const shape=new T.PlaneGeometry(length*.83,length,10,12);
+      const p=shape.attributes.position;
+      for(let j=0;j<p.count;j++){
+        p.setZ(j,.006*Math.sin(31*p.getX(j)+4*p.getY(j))+.009*Math.cos(9*p.getY(j)));
+      }
+      shape.computeVertexNormals();
+      const petal=mesh(bloom,shape,petals[i],-Math.sin(a)*length*.45,Math.cos(a)*length*.45,i*.004);
+      petal.rotation.z=a;
     }
-    disc(g,brass,.052*scale,.026,x,y,z+.02);
+    disc(bloom,pollen,.041,.015,0,0,.028);
     for(const sign of [-1,1]){
-      wire(g,silver,[[x,y,z+.02],[x+sign*.05*scale,y+.1*scale,z+.035],[x+sign*.11*scale,y+.13*scale,z+.04]],.009*scale);
-      disc(g,ink,.023*scale,.01,x+sign*.11*scale,y+.13*scale,z+.047);
+      wire(bloom,filament,[[0,0,.029],[sign*.063,.077,.034],[sign*.108,.14,.042]],.006);
+      disc(bloom,pollen,.017,.012,sign*.108,.14,.048);
     }
   }
 
@@ -78,8 +73,8 @@ const workshop = (() => {
     const board=a.part('主板和镜头','露出原来的电路',true,[-1.12,.14,.62],[-1.65,.15,.32]);
     const shell=a.part('电池仓','腾出位置放钟屏',true,[-.56,1.04,-1.4],[1.95,.98,-.05]);
     const face=a.part('时钟模组','显示时间',false,[.7,-.24,1.5],[.15,.04,.4]);
-    const pane=a.part('玻璃和压花','封存婆婆纳',false,[2.85,.62,1.08],[1.69,.29,.58]);
-    const base=a.part('木底座','托住整块玻璃',false,[0,-.78,0],[0,-1.5,0]);
+    const pane=a.part('亚克力和压花','封存婆婆纳',false,[2.85,.62,1.08],[1.69,.29,.58]);
+    const base=a.part('木底座','固定透明夹板',false,[0,-.78,0],[0,-1.5,0]);
     const grain=paint(256,256,(c,w,h)=>{
       for(let i=0;i<h;i++){
         c.fillStyle='hsl(30 8% '+(50+Math.random()*30)+'%)';c.fillRect(0,i,w,1);
@@ -95,23 +90,23 @@ const workshop = (() => {
       disc(shell,brass,.07,.05,x,y,.055);
       box(shell,ink,.085,.012,.015,x,y,.082).rotation.z=.64;
     }
-    const traces=paint(384,512,(c,w,h)=>{
-      c.fillStyle='#0d2024';c.fillRect(0,0,w,h);
-      for(let j=0;j<42;j++){
-        const x=10+j*9,y=Math.random()*h;
-        c.strokeStyle=j%3?'#6d7560':'#c89b52';c.lineWidth=1.7;
-        c.beginPath();c.moveTo(x,0);c.lineTo(x,y);c.lineTo(x+55,y+55);c.lineTo(x+55,h);c.stroke();
-        c.fillStyle='#fbd391';c.fillRect(x,y,6,6);
+    box(board,surfaces.laminate(),1.27,2.12,.08,-1.65,.13,.1,.017);
+    // Stamped shields and etched chip lids stand proud of the solder mask.
+    for(const [x,y,w,h,mark,shield] of [
+      [-1.69,.808,.85,.46,'RF 027',true],
+      [-1.91,.283,.44,.29,'U4',false],
+      [-1.29,.139,.34,.55,'IC 21',false],
+      [-1.286,-.45,.31,.31,'EMI',true]
+    ]){
+      const top=surfaces.packageLid(mark,shield);
+      box(board,shield?silver:ink,w+.026,h+.026,.077,x,y,.18,.017);
+      mesh(board,new T.PlaneGeometry(w,h),top,x,y,.219);
+      for(const side of [-1,1]){
+        const count=Math.floor(w/.052);
+        for(let j=0;j<count;j++){
+          box(board,silver,.022,.057,.021,x+w*((j+.5)/count-.5),y+side*(h*.5+.023),.155,.004);
+        }
       }
-    });
-    box(board,material(0xffffff,.4,.5,{map:traces}),1.27,2.12,.08,-1.65,.13,.1);
-    for(const [x,y,w,h] of [[-1.92,.92,.43,.32],[-1.37,.85,.45,.48],[-1.65,.28,.52,.43],[-1.79,-.57,.72,.42],[-1.24,-.42,.23,.56]]){
-      box(board,silver,w+.04,h+.04,.05,x,y,.16);
-      box(board,ink,w,h,.08,x,y,.197);
-      for(let i=0;i<6;i++)box(board,brass,.028,.065,.032,x-w*.42+w*i/6,y+h*.54,.185,.005);
-    }
-    for(let i=0;i<12;i++)for(const x of [-2.21,-1.06]){
-      box(board,i%4?brass:silver,.064,.036,.049,x,-.7+i*.15,.17,.005);
     }
     for(const [r,m,z] of [[.37,ink,.24],[.327,brass,.26],[.3,silver,.27],[.27,ink,.29],[.207,material(0x123984,.72,.13),.31],[.134,ink,.334],[.07,material(0x415784,.71,.12),.35]])disc(board,m,r,.055,-1.93,-.29,z);
     disc(board,material(0xaccfff),.031,.02,-2,-.18,.366);
@@ -130,18 +125,15 @@ const workshop = (() => {
       display.needsUpdate=true;
       return time;
     };
-    const glass=material(0xb0e7ff,.33,.14,{transparent:true,opacity:.13,depthWrite:false});
-    box(pane,glass,5.57,2.94,.15,0,.13,.5,.071);
-    box(pane,glass,5.57,2.94,.14,0,.13,-.38,.07);
-    const edge=material(0xa5d3da,.56,.19,{transparent:true,opacity:.65});
-    for(const z of [.5,-.38]){
-      for(const x of [-2.76,2.76])box(pane,edge,.032,2.85,.09,x,.13,z);
-      box(pane,edge,5.47,.035,.085,0,1.58,z);
-    }
+    const glass=new MeshPhysicalMaterial({
+      color:0xfffdf8,roughness:.095,ior:1.49,thickness:.14,transmission:.975,
+      clearcoat:.28,clearcoatRoughness:.14,attenuationColor:0xe3eae3,attenuationDistance:2.8
+    });
+    box(pane,glass,5.57,2.94,.15,0,.13,.5,.065);
+    box(pane,glass,5.57,2.94,.14,0,.13,-.38,.061);
     wire(pane,material(0x798440),[[1.56,-1.13,.32],[1.97,-.49,.32],[1.88,.33,.32]],.013);
     flower(pane,1.88,.36,.338,1.1);flower(pane,1.57,-.49,.34,.56);
     box(base,wood,5.9,.43,1.37,0,-1.51,0,.085);
-    box(base,brass,5.7,.055,1.26,0,-1.74,0);
     return a;
   }
 

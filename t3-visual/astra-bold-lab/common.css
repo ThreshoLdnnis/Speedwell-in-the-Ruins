@@ -11,9 +11,9 @@ h1,h2,p,figure{margin:0}
 header{position:relative;z-index:5;height:var(--bar);padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;font-size:14px}
 .brand,nav,.tools,.sound{display:flex;align-items:center}
 .brand{font:600 18px var(--song);letter-spacing:.06em;gap:12px}
-.brand svg{width:32px;fill:var(--accent);transform:rotate(-14deg)}
+.brand svg{width:32px;fill:#5387f6;transform:rotate(-14deg)}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:3vw}
-nav a{white-space:nowrap;opacity:.72;display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid transparent}
+nav a{font:500 14px/1.45 "Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.045em;white-space:nowrap;opacity:.72;display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid transparent}
 nav i{font:italic 20px Georgia,serif}
 nav [aria-current]{opacity:1;border-color:currentColor}
 .tools{gap:22px}

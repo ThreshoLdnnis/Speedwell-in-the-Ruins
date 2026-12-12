@@ -19,13 +19,20 @@ h1{font:500 min(7.3vw,13.5vh)/1.15 var(--song);letter-spacing:-.045em;margin:3vh
 h1 span{display:block}
 #after{position:absolute;inset:0;color:#fff2d4;opacity:0}
 #story{font:clamp(19px,1.65vw,32px)/1.7 var(--song);letter-spacing:.045em;white-space:pre-line}
-footer{display:flex;gap:4vw;align-items:center}
+footer{position:relative;display:flex;gap:4vw;align-items:center;isolation:isolate}
+footer:before{content:"";position:absolute;z-index:-1;inset:-15vh -6.5vw -5.5vh;background:linear-gradient(transparent,#02111688 48%,#021116df 82%,#021116f2);pointer-events:none}
+#anchor{font-size:clamp(14px,1.12vw,20px);letter-spacing:.05em;display:flex;align-items:center;gap:.8em;margin-top:2.6vh}
+#anchor span{color:#dddcd4;transition:color .45s}
+#anchor span[aria-current]{color:var(--accent);font-weight:600}
+#anchor b{font-weight:400;color:var(--accent)}
 #perform{color:var(--paper);display:flex;align-items:center;gap:16px;font-size:19px}
 #perform i{border:1px solid #fffc;border-radius:50%;height:58px;width:58px;display:grid;place-items:center;font:26px Georgia;transition:.35s}
-#perform:hover i{color:#31200b;background:var(--accent);border-color:var(--accent);transform:rotate(20deg)}
+#perform[data-playing=true] i:before{content:"";width:6px;height:15px;border-inline:3px solid currentColor}
+#perform:hover i{color:#31200b;background:var(--accent);border-color:var(--accent)}
+#perform[data-playing=false]:hover i{transform:rotate(20deg)}
 label{flex:1;display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:16px}
 input{flex:1;min-width:0;cursor:ew-resize;appearance:none;background:transparent;height:38px;margin:0}
-input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--progress),#fffa var(--progress))}
+input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--progress),#fffd var(--progress))}
 input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;transform:rotate(45deg);margin-top:-6px;background:var(--accent);box-shadow:0 0 14px #ffae37}
 input::-moz-range-track{background:white;height:2px}
 @media(max-aspect-ratio:1/1){
@@ -44,9 +51,10 @@ input::-moz-range-track{background:white;height:2px}
 <p class="eyebrow">星穹舱　/　旧玩具 → 微景球</p>
 <h1><span id="before">铁皮人，<br>还好吗？</span><span id="after" aria-hidden="true">废墟里，<br>开花了。</span></h1>
 <p id="story">小时候的铁皮机器人，漆都掉了。<br>想再给它一个家。</p>
+<p id="anchor"><span aria-current="step">保留铁皮外壳和旧漆</span><b>→</b><span>变成微景球主角</span></p>
 </section>
 <footer>
-<button id="perform" aria-label="播放或暂停重生动画"><i>↗</i><span>让它开花</span></button>
+<button id="perform" aria-label="播放或暂停重生动画"><i aria-hidden="true">↗</i><span>让它开花</span></button>
 <label>旧玩具<input aria-label="从旧玩具到微景球" type="range" min="0" max="1000" value="0">微景球</label>
 </footer>
 </main>

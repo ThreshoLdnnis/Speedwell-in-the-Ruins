@@ -11,9 +11,9 @@ const lab = (() => {
       <svg viewBox="0 0 36 36">${petals}<circle cx="18" cy="18" r="3" fill="#fff8ce"/></svg>
       <span>废墟里的婆婆纳</span>
     </a>
-    ${active ? '<nav aria-label="切换展台">' + pages.map((url,i) =>
-      `<a href="${url}" aria-label="${labels[i]}" ${+active===i?'aria-current="page"':''}><i>${'ABC'[i]}</i>${labels[i]}</a>`
-    ).join('') + '</nav>' : '<div class="eyebrow">Speedwell in the Ruins</div>'}
+    <nav aria-label="切换展台">${pages.map((url,i) =>
+      `<a href="${url}" aria-label="${labels[i]}" ${active===String(i)?'aria-current="page"':''}><i>${'ABC'[i]}</i>${labels[i]}</a>`
+    ).join('')}</nav>
     <div class="tools">
       <button class="sound" aria-label="机关音效" aria-pressed="true">
         <svg viewBox="0 0 22 22"><path d="M2 1v20 M6.5 1v20 M11 1v20 M15.5 1v20 M20 1v20" stroke-dasharray="5 15" stroke-dashoffset="-7.5"/>
