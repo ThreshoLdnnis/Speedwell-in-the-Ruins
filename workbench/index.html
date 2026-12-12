@@ -38,6 +38,28 @@
   <noscript><p class="wb-fatal">开启 JavaScript 后，即可调整材料数量、比较两款回声岛。</p></noscript>
   <p id="wb-load-error" class="wb-fatal" role="alert" hidden></p>
 
+  <section class="ai-match" aria-labelledby="ai-title">
+    <h2 id="ai-title">用照片清点旧物</h2>
+    <form id="ai-form" class="ai-form">
+      <label for="ai-description">补充描述（选填）</label>
+      <input type="text" id="ai-description" name="description" maxlength="200" autocomplete="off" placeholder="例如：从旧相机上拆下来的镜头…">
+      <button type="button" class="btn btn-primary" id="ai-camera-open">拍一张旧物</button>
+      <button type="button" class="btn btn-ghost" id="ai-upload">上传照片</button>
+      <input type="file" id="ai-file" accept="image/*" aria-label="上传旧物照片" hidden>
+    </form>
+    <p class="micro-note">照片会发送给 AI 模型识别。</p>
+    <p id="ai-status" class="ai-status" role="status"></p>
+    <div id="ai-result" class="ai-result" hidden></div>
+    <dialog id="ai-camera" class="ai-camera" aria-labelledby="ai-camera-title">
+      <h2 id="ai-camera-title">拍一张旧物</h2>
+      <video id="ai-video" autoplay muted playsinline></video>
+      <div class="ai-camera-actions">
+        <button type="button" class="btn btn-ghost" id="ai-camera-cancel">取消</button>
+        <button type="button" class="btn btn-primary" id="ai-shoot" disabled>拍照</button>
+      </div>
+    </dialog>
+  </section>
+
   <div class="case-presets" aria-label="案例情景">
     <span class="wb-overline">试试两种走法</span>
     <button type="button" class="btn btn-ghost btn-sm" data-scenario="initial">恢复初始库存</button>

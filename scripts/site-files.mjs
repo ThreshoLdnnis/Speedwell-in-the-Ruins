@@ -32,6 +32,7 @@ export function isSiteFile(path) {
   const segments = path.replaceAll("\\", "/").split("/");
   const type = extname(path).toLowerCase();
   if (segments.some((segment) => !segment || segment.startsWith("."))) return false;
+  if (segments[0] === "workbench" && segments[1] === "ai-log") return false;
   if (!contentTypes.has(type)) return false;
   return segments.length > 1
     ? sections.includes(segments[0])

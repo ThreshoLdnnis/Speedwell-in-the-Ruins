@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { createReadStream, realpathSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { aiConfig, createMatchHandler, missingConfig } from "./ai-match.mjs";
 import { contentTypes, isSiteFile } from "./site-files.mjs";
 
 const args = process.argv.slice(2);
@@ -35,7 +36,11 @@ try {
   throw new Error("发布目录缺失，请先运行 npm run build，或用 npm run dev 预览源文件");
 }
 
+const ai = aiConfig();
+const handleMatch = createMatchHandler({ config: ai });
+
 createServer((req, res) => {
+  if (req.url === "/api/match") return handleMatch(req, res);
   if (req.method !== "GET" && req.method !== "HEAD") return responseError(res, 405);
   let path;
   try {
@@ -80,6 +85,8 @@ createServer((req, res) => {
   stream.pipe(res);
 }).listen(port, host, () => {
   console.log(`归塑 ReForm · http://${host}:${port}/`);
+  const missing = missingConfig(ai);
+  console.log(missing.length ? `照片识别未开启，缺少环境变量 ${missing.join("、")}` : `照片识别使用 ${ai.model}`);
 }).on("error", (error) => {
   console.error(`预览服务器启动失败 ${error.message}`);
   process.exitCode = 1;

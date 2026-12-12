@@ -7,7 +7,15 @@ const html = readWorkbench('index.html');
 const data = JSON.parse(readWorkbench('data/sample-case.json'));
 const dom = new JSDOM(html, {url:'https://reform.test/workbench/',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window, d=w.document, results=[];
-w.fetch=async()=>({ok:true,json:async()=>data});
+let matchReply=null;
+w.fetch=async(url)=>{
+  if(url!=='/api/match')return {ok:true,json:async()=>data};
+  if(!matchReply)throw new TypeError('offline');
+  return {ok:true,json:async()=>structuredClone(matchReply)};
+};
+w.createImageBitmap=async()=>({width:2000,height:1000});
+w.HTMLCanvasElement.prototype.getContext=()=>({fillRect(){},drawImage(){}});
+w.HTMLCanvasElement.prototype.toDataURL=()=>'data:image/jpeg;base64,AAAA';
 w.HTMLElement.prototype.scrollIntoView=function(){};
 const blobs=[];
 w.URL.createObjectURL=blob=>{blobs.push(blob);return 'blob:reform-test';};
@@ -95,6 +103,46 @@ test('all internal links and image alt text resolve',()=>{
   for(const a of d.querySelectorAll('a[href^="#"]'))assert.ok(d.getElementById(a.hash.slice(1)),a.hash);
   for(const im of d.querySelectorAll('img'))assert.ok(im.alt.trim());
   const ids=[...d.querySelectorAll('[id]')].map(n=>n.id);assert.equal(new Set(ids).size,ids.length);
+});
+
+async function uploadPhoto(){
+  const input=$('#ai-file');
+  Object.defineProperty(input,'files',{configurable:true,value:[{}]});
+  input.dispatchEvent(new w.Event('change'));
+  await new Promise(r=>setTimeout(r,10));
+}
+const stockOf=id=>archive().inventory.find(material=>material.id===id).currentQuantity;
+
+click('[data-scenario="initial"]');
+await uploadPhoto();
+test('failed recognition leaves the stock alone and shows no result',()=>{
+  assert.match($('#ai-status').textContent,/这次没连上/);
+  assert.equal($('#ai-result').hidden,true);
+  assert.equal(fittingStock(),6);assert.equal(stockOf('MAT-C01'),1);
+  assert.equal($('#ai-upload').disabled,false);
+});
+matchReply={recognized:[{materialId:'MAT-C01',why:'圆形玻璃',confidence:.9},{materialId:'MAT-F01',why:'<b>金属件</b>',confidence:.4}],inventory:{'MAT-C01':1,'MAT-F01':3},plans:[{planId:'PLAN-B',why:'用到镜头'}],model:'test-model',durationMs:1234};
+await uploadPhoto();
+test('recognition replaces the stock, refreshes gaps and is recorded in the archive',()=>{
+  assert.equal(stockOf('MAT-C01'),1);assert.equal(fittingStock(),3);assert.equal(stockOf('MAT-P01'),0);
+  assert.match($('[data-plan="PLAN-B"] .plan-state').textContent,/6 件缺口/);
+  assert.match($('.ai-plans').textContent,/缺 6 件/);
+  assert.match($('#ai-result').textContent,/AI 识别，请核对/);
+  assert.equal($('#ai-result b'),null);
+  assert.ok(archive().changeHistory.some(x=>/AI 识别照片（test-model）/.test(x.label)));
+});
+test('recognized items can be removed, plans opened, and the previous stock restored',()=>{
+  click('[aria-label="删除识别结果：旧连接件"]');
+  assert.equal(fittingStock(),0);assert.equal(d.querySelectorAll('.ai-found li').length,1);
+  click('.ai-plans [data-select-plan="PLAN-B"]');
+  assert.equal(archive().selectedPlan.id,'PLAN-B');assert.equal($('#step-3').hidden,false);
+  [...d.querySelectorAll('.ai-found > .btn')].at(-1).click();
+  assert.equal(fittingStock(),6);assert.equal(stockOf('MAT-P01'),1);assert.equal($('#ai-result').hidden,true);
+});
+matchReply={...matchReply,recognized:[],inventory:{},plans:[]};
+await uploadPhoto();
+test('a photo without listed materials changes nothing',()=>{
+  assert.match($('#ai-status').textContent,/没有找到清单上的材料/);assert.equal(fittingStock(),6);
 });
 
 console.log(`${results.length} integration checks passed`);

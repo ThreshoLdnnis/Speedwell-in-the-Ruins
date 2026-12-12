@@ -13,6 +13,8 @@
   var state = null;
   var playTimer = 0;
   var exportedYet = false;
+  var aiMatch = null;      // 最近一次照片识别：返回结果、缩略图、识别前的库存
+  var aiRequest = 0;
 
   /* ---------------- 数据载入 ---------------- */
   function loadCase() {
@@ -649,6 +651,7 @@
     renderAssembly();
     renderCodeAreas();
     refreshArchive();
+    renderAiMatch();
   }
 
   function bindGlobal() {
@@ -670,6 +673,7 @@
       if (e.target.closest("#reset-case")) {
         try { sessionStorage.removeItem(STATE_KEY); } catch (err) { }
         state = defaultState();
+        clearAiMatch();
         stopPlay();
         persist();
         renderAll(true);
@@ -827,6 +831,7 @@
         }
         stopPlay();
         state = defaultState();
+        clearAiMatch();
         recordChange("恢复初始情景：" + material("MAT-F01").name + "回到 " + state.inventory["MAT-F01"] + " 件");
         persist();
         renderAll(true);
@@ -849,6 +854,217 @@
     refreshArchive();
   }
 
+  /* =============================================================
+     照片识别：POST /api/match（scripts/ai-match.mjs）
+     识别失败时不改库存，也不显示任何预置结果
+     ============================================================= */
+  function setAiStatus(text) { byId("ai-status").textContent = text; }
+
+  function clearAiMatch() {
+    aiRequest += 1;
+    aiMatch = null;
+    setAiBusy(false);
+    setAiStatus("");
+    renderAiMatch();
+  }
+
+  function setAiBusy(busy) {
+    byId("ai-camera-open").disabled = busy;
+    byId("ai-upload").disabled = busy;
+  }
+
+  // 缩到长边 1280 像素再发送，现场网络慢时也能尽快返回
+  function photoDataUrl(source, width, height) {
+    var scale = Math.min(1, 1280 / Math.max(width, height));
+    var canvas = el("canvas");
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    var context = canvas.getContext("2d");
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  }
+
+  function requestMatch(image) {
+    var request = ++aiRequest;
+    aiMatch = null;
+    renderAiMatch();
+    setAiBusy(true);
+    setAiStatus("正在识别照片…");
+    return fetch("/api/match", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ image: image, description: byId("ai-description").value })
+    }).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(function (result) {
+      if (request !== aiRequest) return;
+      setAiBusy(false);
+      if (!result.recognized.length) {
+        setAiStatus("照片里没有找到清单上的材料，库存没有改动。");
+        return;
+      }
+      applyMatch(result, image);
+    }).catch(function (error) {
+      if (request !== aiRequest) return;
+      console.warn(error);
+      setAiBusy(false);
+      setAiStatus("这次没连上，库存没有改动。可以重试，或在「修改库存」里手动填写。");
+    });
+  }
+
+  function applyMatch(result, image) {
+    var before = Object.assign({}, state.inventory);
+    // 库存改成照片里的这批旧物，没拍到的按 0 件算
+    caseData.materials.forEach(function (m) { setQty(m.id, result.inventory[m.id] || 0); });
+    recordChange("AI 识别照片（" + result.model + "）：" + result.recognized.map(function (item) {
+      return material(item.materialId).name + " " + result.inventory[item.materialId] + " 件";
+    }).join("、"));
+    persist(); refreshArchive();
+    aiMatch = { result: result, image: image, before: before };
+    setAiStatus("识别完成，库存和方案缺口已更新。");
+    byId("case-feedback").textContent = "";
+    showCaseStep(3);
+    renderAiMatch();
+  }
+
+  function renderAiMatch() {
+    var box = byId("ai-result");
+    box.hidden = !aiMatch;
+    box.textContent = "";
+    if (!aiMatch) return;
+    var result = aiMatch.result;
+
+    var photo = el("img", "ai-photo");
+    photo.src = aiMatch.image;
+    photo.alt = "本次识别的旧物照片";
+    box.appendChild(photo);
+
+    var found = el("div", "ai-found");
+    var title = el("h3", null, "AI 识别，请核对");
+    title.id = "ai-result-title";
+    title.tabIndex = -1;
+    found.appendChild(title);
+    found.appendChild(el("p", "micro-note", result.model + "，用时 " + (result.durationMs / 1000).toFixed(1) + " 秒"));
+    var list = el("ul", "ai-list");
+    result.recognized.forEach(function (item) {
+      var name = material(item.materialId).name;
+      var row = el("li");
+      var text = el("div");
+      var heading = el("p", "ai-name", name + " " + result.inventory[item.materialId] + " 件");
+      if (item.confidence !== null && item.confidence < 0.6) heading.appendChild(el("span", "badge badge-demo", "不太确定"));
+      text.appendChild(heading);
+      text.appendChild(el("p", "ai-why", item.why));
+      row.appendChild(text);
+      var remove = el("button", "btn btn-ghost btn-sm", "删除");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "删除识别结果：" + name);
+      remove.addEventListener("click", function () { removeMatch(item.materialId); });
+      row.appendChild(remove);
+      list.appendChild(row);
+    });
+    found.appendChild(list);
+    found.appendChild(el("p", "micro-note", "没拍到的材料按 0 件计算。"));
+    var undo = el("button", "btn btn-ghost btn-sm", "恢复识别前的库存");
+    undo.type = "button";
+    undo.addEventListener("click", undoMatch);
+    found.appendChild(undo);
+    box.appendChild(found);
+
+    if (!result.plans.length) return;
+    var plans = el("div", "ai-plans");
+    plans.appendChild(el("h3", null, "AI 推荐的方案"));
+    var planList = el("ul", "ai-list");
+    result.plans.forEach(function (item) {
+      var plan = caseData.plans.filter(function (p) { return p.id === item.planId; })[0];
+      var status = computePlanStatus(plan, state.inventory);
+      var row = el("li");
+      var text = el("div");
+      var heading = el("p", "ai-name", plan.name);
+      heading.appendChild(el("span", "plan-state " + (status.feasible ? "state-ok" : "state-gap"),
+        status.feasible ? "数量齐套" : "缺 " + status.gapTotal + " 件"));
+      text.appendChild(heading);
+      text.appendChild(el("p", "ai-why", item.why));
+      row.appendChild(text);
+      var open = el("button", "btn btn-ghost btn-sm", "查看方案");
+      open.type = "button";
+      open.setAttribute("aria-label", "查看方案：" + plan.name);
+      open.addEventListener("click", function () { navigateCaseStep(3); });
+      open.dataset.selectPlan = plan.id;
+      row.appendChild(open);
+      planList.appendChild(row);
+    });
+    plans.appendChild(planList);
+    box.appendChild(plans);
+  }
+
+  function removeMatch(id) {
+    var result = aiMatch.result;
+    result.recognized = result.recognized.filter(function (item) { return item.materialId !== id; });
+    delete result.inventory[id];
+    setQty(id, 0);
+    setAiStatus("已删除「" + material(id).name + "」，库存改为 0 件。");
+    byId("ai-result-title").focus({ preventScroll: true });
+  }
+
+  function undoMatch() {
+    var before = aiMatch.before;
+    clearAiMatch();
+    caseData.materials.forEach(function (m) { setQty(m.id, before[m.id]); });
+    setAiStatus("已恢复识别前的库存。");
+    byId("case-feedback").textContent = "";
+    byId("ai-upload").focus({ preventScroll: true });
+  }
+
+  function wireAiMatch() {
+    var file = byId("ai-file"), dialog = byId("ai-camera"), video = byId("ai-video"), shoot = byId("ai-shoot");
+    var stream = null;
+
+    byId("ai-form").addEventListener("submit", function (event) { event.preventDefault(); });
+    byId("ai-upload").addEventListener("click", function () { file.click(); });
+    file.addEventListener("change", function () {
+      var chosen = file.files[0];
+      file.value = "";
+      if (!chosen) return;
+      createImageBitmap(chosen).then(function (bitmap) {
+        return photoDataUrl(bitmap, bitmap.width, bitmap.height);
+      }).then(requestMatch, function () {
+        setAiStatus("无法打开这张照片，请换一张 JPG 或 PNG。");
+      });
+    });
+
+    function stopCamera() {
+      if (stream) stream.getTracks().forEach(function (track) { track.stop(); });
+      stream = null;
+      video.srcObject = null;
+      shoot.disabled = true;
+    }
+    byId("ai-camera-open").addEventListener("click", function () {
+      var media = navigator.mediaDevices;
+      if (!media) { setAiStatus("无法打开摄像头，请改用「上传照片」。"); return; }
+      setAiStatus("");
+      dialog.showModal();
+      media.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } } }).then(function (opened) {
+        if (!dialog.open) { opened.getTracks().forEach(function (track) { track.stop(); }); return; }
+        stream = opened;
+        video.srcObject = opened;
+      }).catch(function () {
+        dialog.close();
+        setAiStatus("无法打开摄像头，请改用「上传照片」。");
+      });
+    });
+    video.addEventListener("loadeddata", function () { shoot.disabled = false; });
+    byId("ai-camera-cancel").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("close", stopCamera);
+    shoot.addEventListener("click", function () {
+      var image = photoDataUrl(video, video.videoWidth, video.videoHeight);
+      dialog.close();
+      requestMatch(image);
+    });
+  }
+
   function boot() {
     loadCase().then(function (data) {
       caseData = data;
@@ -859,6 +1075,7 @@
       bindGlobal();
       renderAll(true);
       wireCaseSteps();
+      wireAiMatch();
     }).catch(function (err) {
       var error = byId("wb-load-error");
       error.hidden = false;
