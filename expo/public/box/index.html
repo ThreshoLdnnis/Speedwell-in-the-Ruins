@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>百宝箱 · 废墟里的婆婆纳</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="shelf.css">
+  <link rel="stylesheet" href="box-album.css">
+  <link rel="stylesheet" href="box.css">
+  <link rel="stylesheet" href="passport.css">
+  <link rel="author" href="credits.html">
+  <script defer src="vendor/matter.min.js"></script>
+  <link rel="stylesheet" href="/shared/paper.css">
+  <script type="module" src="box.js"></script>
+</head>
+<body>
+  <main class="box-room" aria-label="我的百宝箱">
+    <div class="box-guide">
+      <div class="green-record" aria-live="polite">
+        <svg width="34" height="30" aria-hidden="true" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 27Q16 16 28 9M17 20Q13 6 35 3Q36 24 17 20ZM15 23Q2 25 3 11Q17 12 15 23ZM10 17L16 24M8 29Q17 27 25 29"/>
+        </svg>
+        <span id="sampleCount"></span><span id="recordCount"></span><strong id="reuseCount"></strong>
+      </div>
+      <p id="selectionHint">点开一件旧物，看看它的旧物护照。</p>
+      <div><a id="inspired" href="/gallery/" target="_top">逛逛画廊 ↗</a>
+        <a id="findItems" href="/community/sharing.html" target="_top">去社区找旧物 ↗</a></div>
+    </div>
+    <div class="box-frame">
+      <h1 class="box-name">我的百宝箱</h1>
+      <div id="shelf" class="shelf" aria-label="点击旧物查看护照" aria-busy="true"></div>
+      <svg aria-hidden="true" class="boards-ink" viewBox="0 0 800 440" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.65"></svg>
+    </div>
+    <div class="box-tools">
+      <div id="basket" role="group" aria-label="已选物品，点一下放回去"></div>
+      <div class="box-actions">
+        <button id="order" disabled aria-label="网格视图" title="网格视图" aria-pressed="false">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M4 4.5Q9 4 15 4.5L15.3 15Q10 15.5 4 15ZM21 4Q27 3.5 32 4.1L31.7 15Q26 15.4 21 15ZM4.5 21Q10 20.6 15 21L15 31.5Q9 32 4 31.5ZM21 21L31.7 20.6L32 31.5Q26 32 20.5 31.5Z"/>
+          </svg>
+        </button>
+        <button id="add" disabled aria-label="记录旧物" title="记录旧物" aria-expanded="false" aria-controls="sources">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18.5q8-1.1 26-.7M18 5q-1 11 .2 26M17.6 26q-.7-9 .6-15"/></svg><span>记录旧物</span>
+        </button>
+        <div id="sources" inert>
+          <span class="add-label">从示例相册添加</span>
+          <button disabled aria-label="相机暂未开放" title="相机暂未开放">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 11l5-.3 2.5-5 10-.3 3 4.6 5 .3q2 0 2 3l-.7 14q0 2-3 2l-23 .5q-2 0-2-2L3 14q0-3 3-3M24.5 19.8c.2 8-13 8.6-13-.3 0-8 12.8-8.2 13 .3ZM27 14l1-.1"/></svg>
+          </button>
+          <button id="album-open" aria-label="示例相册" title="从示例相册添加" aria-haspopup="dialog">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 10q-2 .2-2 3l1.3 16q0 2 3 2l19-1q2-.1 2-2l-1-16q-.2-3-3-3L5 10ZM9 6l20-1.7q2 0 2 2l1.3 17M5 27l7-8 4 4 4.5-5 7.2 7M19 14c0 3-4.4 3.4-4.3.2 0-2.7 4.1-3.2 4.3-.2Z"/></svg>
+          </button>
+        </div>
+        <span id="box-label"></span>
+      </div>
+      <a id="proceed" href="../make/?from=box"><span>用示例设计</span>
+        <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20Q12 11 20 4M6 5L20 4L19 18"/></svg>
+      </a>
+      <div id="materials" role="group" aria-label="可以一起带走的材料" hidden>
+        <span>顺手带上</span>
+      </div>
+    </div>
+    <dialog id="passport" aria-labelledby="passName">
+      <div class="passport-sheet">
+        <button id="closePass" aria-label="关闭旧物护照">×</button>
+        <div class="identity">
+          <div class="pass-title"><span>旧物护照</span><small id="serial"></small></div>
+          <img id="passImage" alt="">
+          <h2 id="passName"></h2>
+          <p id="origin"></p>
+        </div>
+        <div class="pass-detail">
+          <label for="myNote">它的故事</label>
+          <textarea id="myNote" rows="3" maxlength="220"></textarea>
+          <small id="savedNote" role="status"></small>
+          <h3>值得留下的部分</h3>
+          <p id="keepParts"></p>
+          <h3 id="plansTitle"></h3>
+          <div id="passPlans"></div>
+          <label class="reuse-check"><input type="checkbox" id="reused" aria-controls="reuseDetails">这件旧物，我已经重新用上了</label>
+          <div id="reuseDetails" hidden>
+            <input id="secondLife" maxlength="60" aria-label="现在用来做什么" placeholder="现在用来做什么？">
+            <label class="weight-row">实际用上的旧料
+              <input id="reuseGrams" type="number" inputmode="decimal" step="any" min="0" placeholder="选填" aria-label="实际用上的旧料重量（克）" aria-describedby="weightHint">克
+            </label>
+            <small id="weightHint" role="status"></small>
+          </div>
+          <div class="pass-actions"><button id="passSelect">选中这件</button><button id="passDesign">用它设计 ↗</button></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="album" aria-label="相册">
+      <button class="album-close" aria-label="关上"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5q6 7 14 14M19 5L5 19"/></svg></button>
+      <span class="album-hint">从相册选一张照片</span><div class="album-grid"></div>
+    </dialog>
+    <div id="live" class="sr" role="status"></div>
+    <a class="credits" href="credits.html">图源</a>
+  </main>
+</body>
+</html>

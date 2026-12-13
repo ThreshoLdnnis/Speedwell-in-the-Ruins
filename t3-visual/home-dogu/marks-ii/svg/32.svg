@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 96" fill="none" stroke-linejoin="round">
+<title>婆婆纳 32 · 接头</title>
+<path stroke="#121315" stroke-width="4.5" stroke-linecap="round" d="M15 69C-4 94 53 102 54 61C55 40 41 33 34 38C23 46 39 65 58 45C93 8 39-11 46 20C50 39 83 63 95 44C106 26 80 17 63 34C39 58 64 84 81 66C91 56 80 39 62 38"/>
+<g transform="rotate(33 21 59)"><path fill="#3159d9" fill-rule="evenodd" d="M14 48H28V64Q28 71 21 71Q14 71 14 64Z"/><path stroke="#121315" stroke-width="5" stroke-linecap="round" d="M21 48V29"/><path stroke="white" stroke-width="1.6" stroke-linecap="butt" d="M17 40H25M17 34H25"/><path stroke="#14265d" stroke-width="1.8" stroke-linecap="round" d="M17 58H25M17 63H25"/></g>
+<circle cx="60" cy="40" r="7" fill="#3159d9"/>
+<circle cx="60" cy="40" r="2.5" fill="white"/>
+</svg>

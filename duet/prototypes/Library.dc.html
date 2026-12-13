@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>L 婆婆纳 Items 和材料库</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.side{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;border-right:1px solid #E4E9EF;padding:28px 12px 20px;display:flex;flex-direction:column;background:#FFFFFF;z-index:5;overflow:hidden;transition:width .18s ease}
+.side:hover{width:244px;box-shadow:8px 0 24px rgba(23,25,28,.06)}
+.main{position:absolute;left:72px;right:0;top:0;bottom:0;overflow-y:auto;background:#FFFFFF}
+.logo{height:56px;display:flex;align-items:center;padding:0 12px}
+.logo .full{display:none;white-space:nowrap}
+.side:hover .logo .full{display:inline}
+.side:hover .logo .mini{display:none}
+.nv{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:16px;height:52px;padding:0 12px;border-radius:12px;font-size:16px;color:#17191C}
+.nv:hover{background:#F3F4F5}
+.nv svg{flex:none}
+.nv.on{font-weight:500}
+.nv.on svg{stroke-width:2.2}
+.lb{display:none;white-space:nowrap}
+.side:hover .lb{display:inline}
+.av{width:26px;height:26px;border-radius:50%;background:#E4E9EF;box-sizing:border-box;flex:none}
+.nv.on .av{border:1px solid #17191C}
+.chip{all:unset;cursor:pointer;box-sizing:border-box;height:36px;line-height:34px;padding:0 16px;border:1px solid #E4E9EF;border-radius:999px;font-size:14px;color:#60666D;white-space:nowrap}
+.chip.on{border-color:#17191C;color:#17191C;font-weight:500}
+.search{flex:1;height:44px;border-radius:999px;background:#F3F4F5;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:15px;color:#60666D}
+.masonry{column-count:4;column-gap:20px}
+.pin{break-inside:avoid;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pfr{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#F3F4F5}
+.pfr img{width:100%;display:block;object-fit:cover}
+.tall{aspect-ratio:3/4}.sq{aspect-ratio:1/1}.wide{aspect-ratio:4/3}
+.save{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;height:36px;line-height:36px;padding:0 16px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:14px;font-weight:500;opacity:0;transition:opacity .15s}
+.pw{position:relative}
+.pw:hover .save{opacity:1}
+.save.saved{opacity:1;background:#FFFFFF;color:#17191C}
+.nm{font-size:15px;font-weight:500;color:#17191C;line-height:1.4}
+.sub{font-size:14px;color:#60666D}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:#17191C}
+.ava{width:24px;height:24px;border-radius:50%;background:#E4E9EF;flex:none}
+.meta{display:flex;align-items:center;gap:8px;font-size:14px;color:#60666D;flex-wrap:wrap}
+.star{font-size:13px;letter-spacing:1px;color:#17191C}
+.star .off{color:#B9BEC4}
+.mats{font-size:14px;color:#60666D}
+.mats .lack{color:#B9BEC4}
+.can{color:#2F55D4}
+.blink{all:unset;cursor:pointer;color:#2F55D4;font-size:14px;font-weight:500;white-space:nowrap}
+.blink:hover{color:#17191C}
+.blue{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;height:48px;line-height:48px;padding:0 28px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500;white-space:nowrap}
+.pill{all:unset;cursor:pointer;box-sizing:border-box;padding:0 18px;height:40px;line-height:38px;border:1px solid #17191C;border-radius:999px;font-size:14px;color:#17191C;text-align:center;white-space:nowrap}
+.pill:hover{background:#F3F4F5}
+.pill.done{border-color:#E4E9EF;color:#60666D;cursor:default}
+.pill.done:hover{background:none}
+.pill.sm{height:32px;line-height:30px;padding:0 14px}
+.inkp{all:unset;cursor:pointer;box-sizing:border-box;padding:0 22px;height:48px;line-height:48px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:16px;font-weight:500;white-space:nowrap}
+.inkp.saved{background:#F3F4F5;color:#17191C}
+.x{all:unset;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.x:hover{background:#F3F4F5}
+.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;margin-top:6px}
+.dot.mine{background:#2F55D4}
+.dot.add{border:1.5px solid #2F55D4}
+.dot.lack{border:1.5px solid #B9BEC4}
+.seg{display:flex;border:1px solid #E4E9EF;border-radius:999px;padding:2px;flex:none}
+.sg{all:unset;cursor:pointer;height:30px;line-height:30px;padding:0 14px;border-radius:999px;font-size:14px;color:#60666D}
+.sg.on{background:#17191C;color:#FFFFFF}
+.tab{all:unset;cursor:pointer;height:44px;line-height:44px;font-size:15px;color:#60666D;border-bottom:2px solid transparent}
+.tab.on{color:#17191C;font-weight:500;border-bottom-color:#17191C}
+.row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #F3F4F5}
+.ptag{font-size:14px;color:#60666D;white-space:nowrap}
+.ptag.give{color:#2F55D4}
+.prj{all:unset;cursor:pointer;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%}
+.prj:hover,.prj.on{background:#F3F4F5}
+.pimg{width:64px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.step{font-size:14px;color:#B9BEC4}
+.step.on{color:#17191C;font-weight:500}
+.step.past{color:#60666D}
+.bub{max-width:340px;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.6}
+.bub.ai{background:#F3F4F5;color:#17191C;align-self:flex-start}
+.bub.me{background:#17191C;color:#FFFFFF;align-self:flex-end}
+.slot{background:#F3F4F5;border-radius:8px;flex:none}
+.pchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E4E9EF;border-radius:12px}
+.rcard{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.rimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px;background:#EFF2F8}
+.dsg{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border:1px solid #E4E9EF;border-radius:999px}
+.dsg:hover{background:#F3F4F5}
+.lcell{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #E4E9EF;border-radius:14px}
+.lcell.hit{border-color:#2F55D4}
+.board{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.coll{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#F3F4F5}
+.coll img{width:100%;height:100%;object-fit:cover;display:block}
+.coll .big{grid-row:1 / 3}
+.coll img.none{visibility:hidden}
+.gimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.dimg{width:100%;height:100%;display:block;object-fit:cover}
+.dimg.fit{object-fit:contain}
+.veil{position:absolute;inset:0;z-index:20;background:rgba(23,25,28,.55);display:flex;align-items:center;justify-content:center}
+.bpick{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;width:100%}
+.bpick:hover{background:#F3F4F5}
+.dock{position:absolute;right:20px;bottom:20px;z-index:30;background:#FFFFFF;border:1px solid #E4E9EF;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(23,25,28,.08)}
+.dock .r{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.dock .k{font-size:14px;color:#60666D;white-space:nowrap}
+.icard{display:flex;gap:28px;padding:20px;border:1px solid #E4E9EF;border-radius:18px}
+.icard img{width:240px;height:240px;object-fit:cover;border-radius:12px;flex:none;background:#EFF2F8}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F3F4F5}
+.pname{font-size:15px;width:120px;flex:none}
+.pstate{flex:1;font-size:14px;color:#60666D}
+.pstate.give{color:#2F55D4}
+.fixed{font-size:14px;color:#60666D;border:1px solid #E4E9EF;border-radius:999px;height:30px;line-height:30px;padding:0 14px}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 16px}
+.mcell{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mph{width:100%;aspect-ratio:1/1;border-radius:12px;background:#EFF2F8;display:block;position:relative}
+.mph .you{position:absolute;left:8px;top:8px;height:24px;line-height:24px;padding:0 10px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:12px}
+.mph .you.hide{display:none}
+.mcell.on .mph{outline:2px solid #2F55D4;outline-offset:2px}
+.cost{font-size:14px;color:#17191C}
+.shelf{display:flex;flex-direction:column;gap:12px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid #F3F4F5}
+.shelf .row6{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:400px;z-index:20;background:#FFFFFF;border-left:1px solid #E4E9EF;box-shadow:-8px 0 24px rgba(23,25,28,.06);padding:24px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}
+.fact .k{color:#60666D}
+.rchip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #E4E9EF;border-radius:999px;font-size:14px}
+.pts{font-size:15px;color:#17191C}
+.pts b{font-weight:500}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#FFFFFF;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px">
+
+<aside class="side" aria-label="主导航">
+  <div class="logo"><span class="hand full" style="font-size:30px">婆婆纳</span><span class="hand mini" style="font-size:28px">婆</span></div>
+  <nav style="margin:auto 0;display:flex;flex-direction:column;gap:4px">
+    <button class="nv" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span class="lb">Home</span></button>
+    <button class="nv" aria-label="Make"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"></path><path d="M12.5 7.5l4 4"></path></svg><span class="lb">Make</span></button>
+    <button class="nv on" aria-label="Items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v9"></path></svg><span class="lb">Items</span></button>
+    <button class="nv" aria-label="Profile"><span class="av"></span><span class="lb">Profile</span></button>
+  </nav>
+  <button class="nv" aria-label="更多"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="lb">更多</span></button>
+</aside>
+
+<main class="main">
+  <div style="padding:28px 40px 0;display:flex;gap:32px;align-items:flex-end;border-bottom:1px solid #E4E9EF">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+    <span style="flex:1"></span>
+    <span class="pts" style="margin-bottom:22px">积分 <b>{{pts}}</b></span>
+    <button class="blue" style="margin-bottom:10px">传旧物</button>
+  </div>
+
+  <sc-if value="{{v.a}}" hint-placeholder-val="{{true}}">
+    <div style="padding:24px 40px 120px;display:flex;flex-direction:column;gap:20px">
+      <span class="sub">{{a.summary}}</span>
+      <sc-for list="{{a.items}}" as="o" hint-placeholder-count="2">
+        <div class="icard">
+          <img src="{{o.img}}" alt="{{o.name}}">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><span style="font-size:18px;font-weight:500">{{o.name}}</span><span class="sub">{{o.when}}</span></div>
+            <sc-for list="{{o.parts}}" as="p" hint-placeholder-count="4">
+              <div class="prow">
+                <span class="pname">{{p.name}}</span>
+                <span class="{{p.stCls}}">{{p.state}}</span>
+                <sc-if value="{{p.canToggle}}" hint-placeholder-val="{{true}}">
+                  <div class="seg"><button class="{{p.keepCls}}" onClick="{{p.keep}}">留着</button><button class="{{p.giveCls}}" onClick="{{p.give}}">送出去</button></div>
+                </sc-if>
+                <sc-if value="{{p.isFixed}}" hint-placeholder-val="{{false}}"><span class="fixed">{{p.fixed}}</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.b}}" hint-placeholder-val="{{false}}">
+    <div style="padding:24px 40px 120px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="seg"><sc-for list="{{b.src}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+        <span style="width:12px"></span>
+        <sc-for list="{{b.chips}}" as="c" hint-placeholder-count="2"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+      </div>
+      <div class="mgrid">
+        <sc-for list="{{b.cells}}" as="m" hint-placeholder-count="10">
+          <button class="{{m.cls}}" onClick="{{m.open}}">
+            <span class="mph" data-picture-slot><span class="{{m.youCls}}">你的</span></span>
+            <span class="nm">{{m.name}}</span>
+            <span class="sub">{{m.from}}</span>
+            <span class="cost">{{m.cost}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.c}}" hint-placeholder-val="{{false}}">
+    <div style="padding:24px 40px 120px">
+      <sc-for list="{{c.shelves}}" as="g" hint-placeholder-count="4">
+        <div class="shelf">
+          <div class="ghead" style="display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:500">{{g.name}}<span class="sub">{{g.count}} 件</span></div>
+          <div class="row6">
+            <sc-for list="{{g.cells}}" as="m" hint-placeholder-count="5">
+              <button class="{{m.cls}}" onClick="{{m.open}}">
+                <span class="mph" data-picture-slot><span class="{{m.youCls}}">你的</span></span>
+                <span class="nm">{{m.name}}</span>
+                <span class="sub">{{m.from}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{d.open}}" hint-placeholder-val="{{false}}">
+    <div class="drawer">
+      <div style="display:flex;align-items:center"><span style="font-size:20px;font-weight:500;flex:1">{{d.name}}</span><button class="x" onClick="{{d.close}}" aria-label="关上"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17191C" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <span class="mph" data-picture-slot style="aspect-ratio:4/3"></span>
+      <div class="fact"><span class="k">哪来的</span><span>{{d.from}}</span><span class="k">{{d.costK}}</span><span>{{d.cost}}</span><span class="k">怎么拿</span><span>{{d.how}}</span></div>
+      <span class="sub">能用在</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{d.recs}}" as="r" hint-placeholder-count="2"><span class="rchip">{{r}}</span></sc-for></div>
+      <span style="flex:1"></span>
+      <sc-if value="{{d.isLib}}" hint-placeholder-val="{{true}}"><button class="{{d.btnCls}}" onClick="{{d.take}}">{{d.btn}}</button></sc-if>
+      <sc-if value="{{d.isMine}}" hint-placeholder-val="{{false}}"><button class="{{d.giveCls}}" onClick="{{d.give}}">{{d.giveLabel}}</button></sc-if>
+    </div>
+  </sc-if>
+</main>
+
+<div class="dock">
+  <div class="r"><span class="k">排法</span><div class="seg"><sc-for list="{{dk.ver}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+</div>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const B = '/_blob/';
+const IMG = { murmurW: B + 'b023544d5cb6ad3c67327f4fc7c4eb3d', amberW: B + '774892259e0e5d1b1acd06d7ebf8cba5', wovenA: B + 'aa062df5bed6524318a209888a5f4612' };
+// 我的旧物：整件上传，拆成零件
+const MINE = [
+  { id: 'headphone', name: '旧耳机', img: IMG.murmurW, when: '12 月 3 日传的', parts: [
+    { id: 'cup', name: '耳罩', use: '旧耳机床头灯', kind: 'light', def: 'keep' },
+    { id: 'beam', name: '金属头梁', use: '旧耳机床头灯', kind: 'frame', def: 'keep' },
+    { id: 'knob', name: '音量旋钮', use: '旧耳机床头灯', kind: 'small', def: 'keep' },
+    { id: 'cord', name: '耳机线', kind: 'small', def: 'give', taken: '阿梨拿走了' }
+  ] },
+  { id: 'phone', name: '旧手机', img: IMG.amberW, when: '12 月 8 日传的', parts: [
+    { id: 'board', name: '主板和镜头', use: '旧手机桌面钟', kind: 'small', def: 'keep' },
+    { id: 'bay', name: '电池仓', use: '旧手机桌面钟', kind: 'frame', def: 'keep' },
+    { id: 'screen', name: '屏幕', kind: 'light', def: 'give' },
+    { id: 'shell', name: '外壳', kind: 'frame', def: 'give' },
+    { id: 'battery', name: '电池', fixed: '交给回收点' }
+  ] },
+  { id: 'jeans', name: '旧牛仔裤', img: IMG.wovenA, when: '11 月 30 日传的', parts: [
+    { id: 'pocket', name: '后袋', use: '牛仔裤小夜灯', kind: 'soft', def: 'keep' },
+    { id: 'leg', name: '裤腿的布', use: '牛仔裤小夜灯', kind: 'soft', def: 'keep' },
+    { id: 'waist', name: '腰头和扣子', kind: 'soft', def: 'give', taken: '小满拿走了' }
+  ] }
+];
+// 材料库：别人送的、品牌余料、3D 打印（都是占位）
+const LIB = [
+  { id: 'jeans2', name: '旧牛仔裤', from: '阿梨送的 · 同城', src: 'give', kind: 'soft', pts: 30, recs: ['牛仔裤小夜灯'] },
+  { id: 'robot', name: '铁皮玩具', from: '老周送的 · 同城', src: 'give', kind: 'small', pts: 40, recs: ['旧玩具微景球'] },
+  { id: 'base', name: '水磨石底座', from: '小林用瓶盖压的', src: 'give', kind: 'frame', pts: 20, recs: ['旧耳机床头灯', '旧玩具微景球'] },
+  { id: 'screen2', name: '手机屏幕', from: '小满拆旧手机剩的', src: 'give', kind: 'light', pts: 10, recs: ['手机屏相框'] },
+  { id: 'band', name: '耳机头梁', from: '桃子拆旧耳机剩的', src: 'give', kind: 'frame', pts: 10, recs: ['旧耳机床头灯'] },
+  { id: 'flower', name: '婆婆纳压花', from: '花店的余料', src: 'brand', kind: 'small', pts: 10, recs: ['旧手机桌面钟'] },
+  { id: 'glass', name: '玻璃罩', from: '回收药瓶做的', src: 'brand', kind: 'glass', pts: 15, recs: ['旧玩具微景球'] },
+  { id: 'wood', name: '胡桃木边角', from: '家具厂的余料', src: 'brand', kind: 'frame', pts: 15, recs: ['旧手机桌面钟'] },
+  { id: 'canvas', name: '帆布边角', from: '包袋厂的余料', src: 'brand', kind: 'soft', pts: 10, recs: ['牛仔裤小夜灯'] },
+  { id: 'frame', name: '伞骨灯架', from: '3 天寄到', src: 'print', kind: 'light', rmb: 12, recs: ['牛仔裤小夜灯'] },
+  { id: 'clip', name: '灯头卡扣', from: '3 天寄到', src: 'print', kind: 'light', rmb: 6, recs: ['旧耳机床头灯'] },
+  { id: 'stand', name: '手机支架转接件', from: '3 天寄到', src: 'print', kind: 'frame', rmb: 8, recs: ['旧手机桌面钟'] }
+];
+const NEED = { base: 1, clip: 1, flower: 1, wood: 1, frame: 1 }; // 在做的项目还差的
+const KINDS = [['light', '灯和屏'], ['frame', '底座和框'], ['soft', '布和软的'], ['glass', '玻璃和罩'], ['small', '小零件']];
+const costOf = (x) => (x.rmb ? '¥' + x.rmb : x.pts + ' 积分');
+
+class Component extends DCLogic {
+  state = { ver: 'a', tab: 'mine', src: 'give', onlyNeed: false, sel: '', keep: {}, got: {}, pts: 120 };
+  partMode(p) { return this.state.keep[p.id] || p.def; }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => () => this.setState(o);
+    const tabs = [['mine', '我的旧物'], ['lib', '材料库']].map(([k, label]) => ({ label, cls: s.tab === k ? 'tab on' : 'tab', pick: set({ tab: k, ver: k === 'mine' ? 'a' : (s.ver === 'a' ? 'b' : s.ver) }) }));
+    let given = 0, taken = 0;
+    const a = {
+      items: MINE.map((o) => ({
+        name: o.name, img: o.img, when: o.when,
+        parts: o.parts.map((p) => {
+          if (p.fixed) return { name: p.name, state: '有鼓包的风险', stCls: 'pstate', canToggle: false, isFixed: true, fixed: p.fixed, keepCls: '', giveCls: '', keep: () => {}, give: () => {} };
+          const m = this.partMode(p);
+          if (m === 'give') { given++; if (p.taken) taken++; }
+          const state = m === 'keep' ? (p.use ? '用在' + p.use : '先留着') : (p.taken ? p.taken + ' · +10 积分' : '在材料库里等人拿 · 拿走 +10 积分');
+          const keep = Object.assign({}, s.keep);
+          return {
+            name: p.name, state, stCls: m === 'give' ? 'pstate give' : 'pstate', canToggle: true, isFixed: false, fixed: '',
+            keepCls: m === 'keep' ? 'sg on' : 'sg', giveCls: m === 'give' ? 'sg on' : 'sg',
+            keep: () => this.setState({ keep: Object.assign({}, keep, { [p.id]: 'keep' }) }),
+            give: () => this.setState({ keep: Object.assign({}, keep, { [p.id]: 'give' }) })
+          };
+        })
+      }))
+    };
+    a.summary = '送出去 ' + given + ' 件，' + taken + ' 件已经有人拿走';
+    // 材料库单元
+    const libCell = (x) => ({ id: x.id, name: x.name, from: x.from, cost: s.got[x.id] ? '已经要了' : costOf(x), cls: s.sel === x.id ? 'mcell on' : 'mcell', youCls: 'you hide', open: set({ sel: x.id }) });
+    const mineCells = [];
+    MINE.forEach((o) => o.parts.forEach((p) => { if (!p.fixed && this.partMode(p) === 'keep') mineCells.push({ id: o.id + ':' + p.id, kind: p.kind, name: p.name, from: '来自你的' + o.name, cls: s.sel === o.id + ':' + p.id ? 'mcell on' : 'mcell', youCls: 'you', open: set({ sel: o.id + ':' + p.id }) }); }));
+    const b = {
+      src: [['give', '别人送的'], ['brand', '品牌余料'], ['print', '3D 打印']].map(([k, label]) => ({ label, cls: s.src === k ? 'sg on' : 'sg', pick: set({ src: k }) })),
+      chips: [[false, '全部'], [true, '在做的还差的']].map(([k, label]) => ({ label, cls: s.onlyNeed === k ? 'chip on' : 'chip', pick: set({ onlyNeed: k }) })),
+      cells: LIB.filter((x) => x.src === s.src && (!s.onlyNeed || NEED[x.id])).map(libCell)
+    };
+    const c = {
+      shelves: KINDS.map(([k, name]) => {
+        const cells = [...mineCells.filter((m) => m.kind === k), ...LIB.filter((x) => x.kind === k).map(libCell)];
+        return { name, count: String(cells.length), cells };
+      })
+    };
+    // 抽屉
+    let d = { open: false, recs: [] };
+    if (s.sel) {
+      const x = LIB.find((y) => y.id === s.sel);
+      if (x) {
+        const got = !!s.got[x.id];
+        const short = !x.rmb && s.pts < x.pts;
+        d = {
+          open: true, name: x.name, from: x.from, costK: x.rmb ? '价格' : '积分', cost: costOf(x),
+          how: x.src === 'print' ? '打印好寄给你' : x.from.indexOf('同城') >= 0 ? '同城自取，或者寄给你' : '寄给你',
+          recs: x.recs, isLib: true, isMine: false, giveCls: '', giveLabel: '', give: () => {},
+          btn: got ? '已经要了' : short ? '积分不够' : '要这件', btnCls: got || short ? 'pill done' : 'blue',
+          take: () => { if (got || short) return; this.setState({ got: Object.assign({}, s.got, { [x.id]: true }), pts: x.rmb ? s.pts : s.pts - x.pts }); },
+          close: set({ sel: '' })
+        };
+      } else {
+        const [oid, pid] = s.sel.split(':');
+        const o = MINE.find((y) => y.id === oid);
+        const p = o.parts.find((y) => y.id === pid);
+        d = {
+          open: true, name: p.name, from: '你的' + o.name + '拆下来的', costK: '现在', cost: p.use ? '用在' + p.use : '先留着', how: '在你家',
+          recs: p.use ? [p.use] : [], isLib: false, isMine: true, btn: '', btnCls: '', take: () => {},
+          giveCls: 'pill', giveLabel: '送出去', give: () => this.setState({ keep: Object.assign({}, s.keep, { [pid]: 'give' }), sel: '' }),
+          close: set({ sel: '' })
+        };
+      }
+    }
+    const v = { a: s.ver === 'a', b: s.ver === 'b', c: s.ver === 'c' };
+    const dk = { ver: [['a', 'A 按旧物'], ['b', 'B 按来源'], ['c', 'C 按用途']].map(([k, label]) => ({ label, cls: s.ver === k ? 'sg on' : 'sg', pick: set({ ver: k, tab: k === 'a' ? 'mine' : 'lib', sel: '' }) })) };
+    return { tabs, pts: String(s.pts), v, a, b, c, d, dk };
+  }
+}
+</script>
+</body>
+</html>

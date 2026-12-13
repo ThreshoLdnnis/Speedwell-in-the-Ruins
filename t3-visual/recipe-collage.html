@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配方图鉴 · 白底拼贴 · 废墟里的婆婆纳</title>
+<style>
+  :root {
+    --ink: #1F1D1D;
+    --ink-2: #5A5554;
+    --ink-3: #9A9594;
+    --sw-blue: #2C55BB;
+    --sw-blue-2: #4B64C1;
+    --hand: "Liansheng Lingguangti", "莲生灵光体", "LXGW WenKai", "Kaiti SC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; color: var(--ink); font: 14px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; padding: 56px 24px 96px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--sw-blue); outline-offset: 4px; border-radius: 6px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 30px; }
+  h1 { font-family: var(--hand); font-size: 52px; line-height: 1.05; font-weight: 400; letter-spacing: .02em; }
+  .head p { margin-top: 10px; color: var(--ink-2); }
+  .tally { display: flex; gap: 8px; }
+  .tally span { padding: 5px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 13px; }
+  .tally span.on { background: var(--ink); color: #fff; }
+
+  /* 手画框：四条线在角上出头 */
+  .sketch { position: relative; }
+  .sketch::before, .sketch::after { content: ""; position: absolute; pointer-events: none; }
+  .sketch::before { left: -12px; right: -12px; top: 0; bottom: 0; border-top: 1.6px solid var(--ink); border-bottom: 1.6px solid var(--ink); transform: rotate(-.25deg); }
+  .sketch::after { top: -12px; bottom: -12px; left: 0; right: 0; border-left: 1.6px solid var(--ink); border-right: 1.6px solid var(--ink); transform: rotate(.2deg); }
+
+  .row { padding: 30px 36px 26px; margin-bottom: 44px; display: grid; grid-template-columns: 170px auto 1fr 210px; gap: 24px; align-items: center; }
+  .label .name { font-family: var(--hand); font-size: 36px; line-height: 1.1; display: inline-block; padding-bottom: 4px; background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 3px no-repeat; }
+  .label .kind { margin-top: 8px; color: var(--ink-2); font-size: 13px; }
+  .label .count { font-family: var(--hand); font-size: 18px; margin-top: 4px; }
+  .label .count b { font-weight: 400; color: var(--sw-blue); }
+
+  .mats { display: grid; grid-template-columns: repeat(3, 128px); gap: 18px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .tile .pic { position: relative; width: 128px; height: 128px; display: grid; place-items: center; }
+  .tile .pic img { width: 100%; height: 100%; object-fit: contain; transition: transform .2s; }
+  .tile.on:hover .pic img { transform: rotate(-3deg) scale(1.05); }
+  .tile .check { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .tile.off .pic { border: 1.6px dashed var(--ink-3); border-radius: 4px; }
+  .tile.off .pic img { filter: grayscale(1); opacity: .28; }
+  .tile .lens { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); }
+  .tile .lens svg { width: 30px; height: 30px; padding: 8px; box-sizing: content-box; background: #fff; border: 1.6px solid var(--ink); border-radius: 50%; transition: background .15s, color .15s; }
+  .tile.off:hover .lens svg { background: var(--ink); color: #fff; }
+  .tile .nm { font-size: 13px; }
+  .tile.off .nm { color: var(--ink-2); }
+  .tile .find { font-size: 12px; padding: 2px 12px; border-radius: 999px; background: var(--ink); color: #fff; margin-top: 2px; }
+
+  .arrow { position: relative; height: 0; border-top: 1.6px dashed var(--ink-3); margin: 0 6px 24px; }
+  .arrow::after { content: ""; position: absolute; right: -1px; top: -7px; width: 12px; height: 12px; border: solid var(--ink-3); border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+  .row.ready .arrow { border-top-style: solid; border-color: var(--ink); }
+  .row.ready .arrow::after { border-color: var(--ink); }
+
+  /* 成品像一张贴上去的照片 */
+  .product { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .product .photo { background: #fff; padding: 8px 8px 10px; box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 8px 22px rgb(0 0 0 / .12); transform: rotate(2.5deg); transition: transform .25s; }
+  .product:hover .photo { transform: rotate(0) scale(1.03); }
+  .product img { display: block; width: 190px; aspect-ratio: 4 / 3; object-fit: cover; }
+  .product.locked img { filter: saturate(.2); }
+  .product .tag { font-family: var(--hand); font-size: 18px; }
+  .product .tag.ready { color: var(--sw-blue); }
+
+  .tip { position: fixed; z-index: 10; width: 280px; background: #fff; padding: 16px 18px; pointer-events: none; opacity: 0; transition: opacity .12s; box-shadow: 0 10px 30px rgb(0 0 0 / .1); }
+  .tip.show { opacity: 1; }
+  .tip h4 { font-family: var(--hand); font-size: 22px; font-weight: 400; line-height: 1.25; }
+  .tip .cat { font-size: 12px; color: var(--ink-2); }
+  .tip .spec { font-size: 12px; color: var(--ink-2); margin-top: 10px; padding-top: 8px; border-top: 1.4px dashed var(--ink-3); }
+  .tip .from { margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+  .tip .from span { display: inline-block; margin: 4px 4px 0 0; padding: 1px 10px; border: 1.4px solid var(--ink); border-radius: 999px; color: var(--ink); }
+  .tip .state { margin-top: 10px; font-family: var(--hand); font-size: 17px; }
+  .tip .state.have { color: var(--sw-blue); }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .25s; z-index: 20; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lens" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g></symbol>
+</svg>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>配方图鉴</h1>
+      <p>集齐一个配方的旧物，就能把它做出来。</p>
+    </div>
+    <div class="tally tnum" id="tally"></div>
+  </div>
+  <div id="rows"></div>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const M = {
+  KB01: { nm: '键盘定位板', full: '机械键盘铝合金定位板', cat: '消费电子旧件', spec: '96 × 96 × 24 mm · 235 g', from: ['坏机械键盘'] },
+  SW01: { nm: '旧键帽', full: '磨损旧键帽与蓝玻璃主键', cat: '触觉交互旧件', spec: '1U 键帽 × 6 · 42 g', from: ['旧键帽', '社区回收'] },
+  KN01: { nm: '收音机旋钮', full: '老收音机滚花金属旋钮', cat: '音频控制旧件', spec: 'Φ26 × 18 mm · 98 g', from: ['老收音机', '调音台'] },
+  ST01: { nm: '机箱冲孔钢板', full: '旧电脑机箱冲孔钢板', cat: '大宗钣金旧件', spec: '190 × 125 × 72 mm · 640 g', from: ['旧台式机机箱侧板'] },
+  LC01: { nm: '液晶屏光学膜', full: '报废液晶屏多层光学膜', cat: '光学回收薄膜', spec: '6 层切片，最大 160 × 55 mm', from: ['碎屏显示器', '旧笔记本屏幕'] },
+  AU01: { nm: '扬声器和功放板', full: '拆机扬声器与蓝牙功放板', cat: '声学电子旧件', spec: '扬声器 Φ52 mm × 2 · 210 g', from: ['旧蓝牙音箱', '条形音箱'] },
+};
+const MINE = { KB01: '坏机械键盘', SW01: '坏机械键盘', KN01: '老收音机', ST01: '旧台式机', LC01: '旧笔记本' };
+const R = [
+  { name: '印痕', kind: '盲文声景盒', img: '07-palimpsest-soundbox.jpg', mats: ['KB01', 'SW01', 'KN01'] },
+  { name: '星屑', kind: '折光音箱', img: '05-shard-prism-audio.jpg', mats: ['ST01', 'LC01', 'AU01'] },
+];
+const $ = s => document.querySelector(s);
+const has = id => id in MINE;
+const check = '<span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+
+function render() {
+  const rows = R.map(r => ({ r, n: r.mats.filter(has).length }));
+  const ready = rows.filter(x => x.n === 3).length;
+  $('#tally').innerHTML = `<span class="on">可以做 ${ready}</span><span>差 1 件 ${rows.filter(x => x.n === 2).length}</span><span>全部 ${R.length}</span>`;
+  $('#rows').innerHTML = rows.map(({ r, n }) => {
+    const miss = 3 - n;
+    return `<div class="row sketch ${miss ? '' : 'ready'}">
+      <div class="label"><div class="name">${r.name}</div><div class="kind">${r.kind}</div><div class="count tnum"><b>${n}</b> / 3 件</div></div>
+      <div class="mats">${r.mats.map(id => has(id)
+        ? `<button class="tile on" data-m="${id}"><span class="pic"><img src="mat-gpt/web/${id}.jpg" alt="">${check}</span><span class="nm">${M[id].nm}</span></button>`
+        : `<button class="tile off" data-m="${id}" aria-label="去找${M[id].nm}"><span class="pic"><img src="mat-gpt/web/${id}.jpg" alt=""><span class="lens"><svg><use href="#lens"/></svg></span></span><span class="nm">${M[id].nm}</span></button>`).join('')}
+      </div>
+      <span class="arrow"></span>
+      <button class="product ${miss ? 'locked' : ''}" data-p="${r.name}">
+        <span class="photo"><img src="../assets/cases/${r.img}" alt="${r.name}成品效果图"></span>
+        <span class="tag ${miss ? '' : 'ready'}">${miss ? `还差 ${miss} 件` : '可以做了 →'}</span>
+      </button>
+    </div>`;
+  }).join('');
+}
+
+const tip = $('#tip');
+function showTip(el) {
+  const id = el.dataset.m, m = M[id], own = has(id);
+  tip.innerHTML = `<h4>${m.full}</h4><div class="cat">${m.cat}</div><div class="spec tnum">${m.spec}</div>
+    <div class="from">可能来自<br>${m.from.map(f => `<span>${f}</span>`).join('')}</div>
+    <div class="state ${own ? 'have' : ''}">${own ? `你有 · 拆自${MINE[id]}` : '还没有，点一下去找'}</div>`;
+  const b = el.querySelector('.pic').getBoundingClientRect();
+  let x = b.right + 14; if (x + 290 > innerWidth) x = b.left - 294;
+  tip.style.left = x + 'px';
+  tip.style.top = Math.max(8, Math.min(b.top, innerHeight - tip.offsetHeight - 8)) + 'px';
+  tip.classList.add('show');
+}
+const hideTip = () => tip.classList.remove('show');
+document.addEventListener('mouseover', e => { const t = e.target.closest('.tile'); t ? showTip(t) : hideTip(); });
+document.addEventListener('focusin', e => { const t = e.target.closest('.tile'); t ? showTip(t) : hideTip(); });
+addEventListener('scroll', hideTip, { passive: true });
+let tt;
+function toast(s) { const el = $('#toast'); el.textContent = s; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1800); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.matches('.tile.off')) return toast(`去材料库找「${M[t.dataset.m].nm}」· 材料库还没做`);
+  if (t.dataset.p) return location.href = `recipe-object.html#${{ '印痕': 'imprint', '星屑': 'star' }[t.dataset.p]}-explode`;
+});
+render();
+</script>
+</body>
+</html>

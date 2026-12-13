@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婆婆纳 · 好想留下它</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#222723;background:#f8f8f6;--blue:#184ecd}
+body{margin:0}button,a{color:inherit;font:inherit;text-decoration:none}button{border:0;cursor:pointer;background:none;padding:0}button:hover,a:hover{color:var(--blue)}button:focus-visible,a:focus-visible{outline:2px solid var(--blue)}button:disabled{opacity:.45;cursor:default}
+header,footer,nav,.line,.tags{display:flex;align-items:center;justify-content:center;gap:12px}
+header,footer{height:74px;justify-content:space-between;padding:0 3.2vw}header b{font-size:16px;letter-spacing:.06em}small,footer,.source{color:#69716d;font-size:12px}nav{gap:18px}nav button[aria-pressed=true]{box-shadow:0 1px; color:var(--blue)}
+main{display:grid;grid-template-columns:18% 1fr 18%;height:calc(100svh - 148px);min-height:560px;margin:0 3.2vw}
+.rail{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:14px 10px;align-items:center;justify-items:center}
+.tile{position:relative;display:grid;place-items:center;height:100%;width:100%;min-height:0;transition:transform .2s}
+.tile:hover{transform:scale(1.09)}.tile img{position:absolute;max-width:95%;max-height:96%;object-fit:contain;mix-blend-mode:multiply}
+.tile span{position:absolute;bottom:0;right:1px;font-size:11px;background:#f8f8f6e6;padding:0 3px}.picked{color:var(--blue)}
+article{text-align:center;align-self:center;min-width:0;padding:0 16px}
+.hero{height:clamp(250px,45svh,555px);display:flex;justify-content:center;align-items:center;gap:2vw;margin-bottom:20px}
+.hero a{display:flex;width:min(34vw,490px);height:100%;align-items:center;justify-content:center}
+.hero img{max-width:100%;max-height:100%;object-fit:contain}
+.round{font-size:22px;border-radius:50%;width:40px;height:40px}
+.round:hover,.pill{background:white;box-shadow:0 1px 5px #0001}
+h1{font-weight:500;font-size:clamp(23px,2.25vw,36px);margin:3px 0 4px}
+p{margin:0 0 18px;color:#555e58}
+.pill{border:1px solid #e1e4e0;border-radius:50px;padding:9px 18px}.pill[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.source{margin-top:18px;display:flex;justify-content:center;gap:16px}.source a{text-decoration:underline;text-underline-offset:3px}
+#grid{padding:8px 4vw 50px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:34px 24px}#grid:not([hidden]){display:grid}#grid img{display:block;height:170px;max-width:100%;object-fit:contain;margin:auto auto 10px}#grid span{font-size:13px}
+[hidden]{display:none!important}#msg{max-width:50vw;overflow-wrap:anywhere}
+@media(max-width:800px){header{height:auto;padding:18px 12px;flex-wrap:wrap;gap:12px}header b{font-size:14px}nav{gap:12px;font-size:13px}main{grid-template-columns:14% 1fr 14%;margin:0 1vw;min-height:490px;height:calc(100svh - 186px)}.rail{grid-template-columns:1fr;gap:10px}.rail button:nth-child(even){display:none}article{padding:0 7px}.hero{height:32svh;gap:0}.hero a{width:calc(100% - 52px)}.round{width:26px}.pill{padding:8px 12px}.line{gap:6px}.source{gap:8px}footer{font-size:11px;flex-wrap:wrap;height:auto;padding:16px}#grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}#grid img{height:125px}}
+.ours .hero img,.ours #grid img{mix-blend-mode:multiply}
+.ours .rail img{max-height:78%;max-width:80%}
+.ours .tile:not(:hover):not(:focus-visible):not(.picked) span{visibility:hidden}
+.ours .source{display:none}
+.ours .hero{margin-bottom:10px}
+.ours .hero img{max-width:95%;max-height:95%}
+@media(max-width:560px){nav{width:100%;justify-content:space-between;gap:4px}nav .pill{padding:6px 10px}}
+</style>
+<header><b>废墟里的婆婆纳　<small>选物</small></b><nav><a href="?pins" id="switch">Pinterest 参考</a><button id="all">看全部</button><button id="chosen">已选 0</button><button class="pill" id="copy" disabled>复制编号</button></nav></header>
+<main><div class="rail" id="left"></div>
+<article>
+<div class="hero"><button class="round" id="prev" aria-label="上一件">‹</button><a id="zoom" target="_blank" rel="noreferrer"><img id="obj" src="items/D1.png" alt="滑板收音机"></a><button class="round" id="next" aria-label="下一件">›</button></div>
+<div aria-live="polite"><small id="count"></small><h1></h1><p id="note"></p></div>
+<div class="line"><button class="pill" id="use">＋ 想用</button><button class="pill" id="love">♡ 想收藏</button></div>
+<div class="source"><a id="board" target="_blank" rel="noreferrer">Pinterest 画板</a><a id="origin" target="_blank" rel="noreferrer">来源网站</a><a id="original" target="_blank" rel="noreferrer">原图 ↗</a></div>
+</article><div class="rail" id="right"></div></main>
+<section hidden id="grid"></section>
+<footer><span>他人作品与概念图 · 仅作选图参考</span><span id="msg" role="status"></span><button id="play">▷ 自动轮播</button></footer>
+<script type="module">
+const $=s=>document.querySelector(s);
+const pins=location.search==='?pins'||/^#\d{2}$/.test(location.hash);
+document.body.classList.toggle('ours',!pins);
+if(pins){$('#switch').textContent='婆婆纳收藏品';$('#switch').href='./'}
+else{$('header small').textContent='收藏品';$('footer span').textContent='AI 概念图 · 制作方式尚未验证'}
+const items=await fetch(pins?'sources.json':'items.json').then(r=>r.json());
+const key=pins?'speedwell-pinterest-1213':'speedwell-objects-1213', saved=JSON.parse(localStorage.getItem(key)||'{}');
+const first=pins?['07','13','18','27','01']:[];
+const start=items.findIndex(r=>r.no===location.hash.slice(1));
+let i=start<0?(pins?60:0):start, mode='focus', timer;
+const index=n=>(n+items.length)%items.length;
+function choose(n){pause();i=index(n);mode='focus';draw();scrollTo(0,0)}
+function tile(n,full=false){
+ const item=items[n], btn=document.createElement('button'), photo=new Image(), label=document.createElement('span');
+ photo.src=item.file;photo.alt=item.name;btn.title=item.name;
+ const mark=saved[item.no]||0;
+ label.textContent=(first.includes(item.no)?'★ ':'')+(mark&1?'＋':'')+(mark&2?'♥ ':'')+item.no+(full?'　'+item.name:'');
+ btn.className=(full?'':'tile ')+(mark?'picked':'');
+ btn.append(photo,label);btn.onclick=()=>choose(n);return btn
+}
+function draw(){
+ const item=items[i],show=mode==='focus', selected=new Set([...first,...Object.keys(saved)]).size;
+ $('main').hidden=!show;$('#grid').hidden=show;$('#play').hidden=!show;
+ $('#all').textContent=mode==='all'?'回到单件':'看全部 '+items.length;
+ $('#chosen').textContent=mode==='chosen'?'回到单件':'已选 '+selected;
+ $('#copy').disabled=!selected;$('#chosen').disabled=!selected;
+ $('#msg').textContent='';
+ if(!show){$('#grid').replaceChildren(...items.flatMap((r,n)=>mode==='all'||first.includes(r.no)||saved[r.no]?[tile(n,true)]:[]));return}
+ for(const [s,start] of [['#left',-12],['#right',1]])$(s).replaceChildren(...Array.from({length:12},(_,j)=>tile(index(i+start+j))));
+ $('#obj').src=$('#zoom').href=item.file;$('#obj').alt=item.name;
+ $('#count').textContent=(first.includes(item.no)?'★ 第一轮选中　':'')+item.no+(pins?'　/　'+items.length:'');$('h1').textContent=item.name;$('#note').textContent=item.note;
+ if(pins){$('#board').href=item.board;$('#origin').hidden=!item.link;$('#origin').href=item.link||'';$('#original').href=item.image}
+ for(const [b,flag] of [['#use',1],['#love',2]])$(b).setAttribute('aria-pressed',!!(saved[item.no]&flag))
+}
+function pause(){clearInterval(timer);timer=null;$('#play').textContent='▷ 自动轮播'}
+$('#play').onclick=()=>{if(timer)return pause();timer=setInterval(()=>{i=index(i+1);draw()},3200);$('#play').textContent='Ⅱ 暂停'};
+for(const [b,flag] of [['#use',1],['#love',2]])$(b).onclick=()=>{pause();const id=items[i].no;saved[id]=(saved[id]||0)^flag;if(!saved[id])delete saved[id];localStorage.setItem(key,JSON.stringify(saved));draw()};
+for(const target of ['all','chosen'])$('#'+target).onclick=()=>{pause();mode=mode===target?'focus':target;draw();scrollTo(0,0)};
+$('#copy').onclick=async()=>{pause();let list=[pins?'第一轮 '+first.join('、'):'婆婆纳收藏品',...['想用','想收藏'].flatMap((t,n)=>{const ids=items.filter(r=>saved[r.no]&(1<<n)).map(r=>r.no);return ids.length?[t+' '+ids.join('、')]:[]})].join('　');try{await navigator.clipboard.writeText(list);$('#msg').textContent='已复制，可以贴回聊天'}catch{$('#msg').textContent=list}};
+$('#prev').onclick=()=>choose(i-1);$('#next').onclick=()=>choose(i+1);
+document.addEventListener('keydown',e=>{if(mode==='focus'&&['ArrowLeft','ArrowRight'].includes(e.key))choose(i+(e.key==='ArrowLeft'?-1:1))});
+draw()
+</script>
+</html>

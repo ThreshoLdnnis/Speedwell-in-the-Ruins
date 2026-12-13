@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引线标注 · 作品展示原型</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+  .work { padding: 20px 22px 22px; gap: 0; }
+  .frame { position: relative; width: 100%; flex: 1 1 auto; min-height: 160px; max-height: 75%; background: var(--block); overflow: hidden; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.02); transition: opacity .6s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .frame img.in { opacity: 1; transform: none; }
+
+  .labels { flex: none; display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 14px; padding-top: 38px; }
+  .lab { position: relative; padding-left: 16px; opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1), color .15s; cursor: default; }
+  .lab.in { opacity: 1; transform: none; }
+  .lab::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); transition: background .15s; }
+  .lab b { display: block; font-size: 16px; line-height: 1.35; font-weight: 700; }
+  .lab span { display: block; color: var(--sub); font-size: 13px; line-height: 1.45; margin-top: 2px; }
+  .lab span.g { display: inline; margin-right: 6px; }
+  .lab .g { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lab.new::before { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .lab .now { color: var(--ink); }
+  .lab .tag { margin-top: 4px; font-size: 12px; color: var(--blue); }
+  .lab.new .tag { color: var(--faint); }
+  .lab.hot::before { background: var(--blue); }
+  .lab.hot b { color: var(--blue); }
+
+  svg.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  svg.leaders line { stroke: var(--ink); stroke-width: 1; transition: stroke .15s; }
+  svg.leaders circle { fill: #fff; stroke: var(--ink); stroke-width: 1.5; opacity: 0; transition: opacity .3s, fill .15s, stroke .15s; }
+  svg.leaders circle.in { opacity: 1; }
+  svg.leaders g.hot line, svg.leaders g.hot circle { stroke: var(--blue); }
+  svg.leaders g.hot circle { fill: var(--blue); }
+
+  .foot { flex: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; opacity: 0; transition: opacity .5s ease; }
+  .foot.in { opacity: 1; }
+  .foot h2 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; }
+  .foot p { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
+  .saved { text-align: right; }
+  .saved b { display: block; font-size: 28px; line-height: 1.1; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .saved span { color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<script>
+// 引线标注：照海报 S1 的细引线，把每件旧物从作品里指出来，回答「我的东西在哪」
+let run = 0;
+window.renderWork = (c, panel) => {
+  const me = ++run;
+  // 标签从左到右的顺序按引线落点的横坐标排，避免线交叉
+  const mats = [...c.mats].sort((a, b) => a.pin[0] - b.pin[0]);
+  panel.innerHTML = `
+    <div class="frame"><img alt="${c.name}，${c.to}的效果图" src="${IMG(c.img)}"></div>
+    <div class="labels" style="--n:${mats.length}">${mats.map((m, i) => `
+      <div class="lab${m.old ? "" : " new"}" data-i="${i}">
+        <b>${m.short}</b>
+        ${m.was ? `<span>原来${m.was}</span>` : ""}<span class="now">${m.was ? "现在" : ""}${m.now}</span>
+        <span class="tag">${m.old ? `你的${c.item}` : "补料"}</span>
+      </div>`).join("")}</div>
+    <div class="foot">
+      <div><h2>${c.name}</h2><p>一个${c.to}</p></div>
+      <div class="saved"><b>${keptCount(c)} 处</b><span>来自你的${c.item}</span></div>
+    </div>
+    <svg class="leaders" aria-hidden="true"></svg>`;
+  const frame = panel.querySelector(".frame");
+  const img = panel.querySelector("img");
+  const svg = panel.querySelector("svg");
+  const labs = [...panel.querySelectorAll(".lab")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function layout() {
+    const pr = panel.getBoundingClientRect();
+    const fr = frame.getBoundingClientRect();
+    const m = coverMap(fr.width, fr.height);
+    svg.innerHTML = mats.map((mat, i) => {
+      const [px, py] = m.pt(mat.pin);
+      const x2 = fr.left - pr.left + px, y2 = fr.top - pr.top + py;
+      const lr = labs[i].getBoundingClientRect();
+      const x1 = lr.left - pr.left + 4, y1 = lr.top - pr.top + 11;
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      return `<g data-i="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-dasharray="${len}" stroke-dashoffset="${len}"/><circle cx="${x2}" cy="${y2}" r="4.5"/></g>`;
+    }).join("");
+  }
+
+  const go = () => {
+    if (me !== run) return;
+    layout();
+    const gs = [...svg.querySelectorAll("g")];
+    img.classList.add("in");
+    const step = reduce ? 0 : 520;
+    gs.forEach((g, i) => {
+      const line = g.querySelector("line");
+      const len = Number(line.getAttribute("stroke-dasharray"));
+      setTimeout(() => {
+        if (me !== run) return;
+        labs[i].classList.add("in");
+        line.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: reduce ? 1 : 600, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+        setTimeout(() => g.querySelector("circle").classList.add("in"), reduce ? 0 : 520);
+      }, 500 + i * step);
+    });
+    setTimeout(() => { if (me === run) panel.querySelector(".foot").classList.add("in"); }, 500 + gs.length * step + 200);
+
+    labs.forEach((l, i) => {
+      l.addEventListener("mouseenter", () => { l.classList.add("hot"); gs[i].classList.add("hot"); });
+      l.addEventListener("mouseleave", () => { l.classList.remove("hot"); gs[i].classList.remove("hot"); });
+    });
+  };
+  if (img.complete && img.naturalWidth) requestAnimationFrame(go); else img.addEventListener("load", go, { once: true });
+
+  window.onresize = () => {
+    if (me !== run) return;
+    layout();
+    svg.querySelectorAll("line").forEach((l) => l.setAttribute("stroke-dashoffset", "0"));
+    svg.querySelectorAll("circle").forEach((cEl) => cEl.classList.add("in"));
+  };
+};
+</script>
+<script src="shell.js"></script>
+</body>
+</html>

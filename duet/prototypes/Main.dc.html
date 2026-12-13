@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>A 画廊 配方图鉴</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:20px;border:1px solid transparent}
+.card:hover{background:#FFFFFF}
+.card.sel{background:#FFFFFF;border-color:#2F55D4}
+.ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
+.ph.gray{filter:grayscale(1);opacity:.78}
+.pill{all:unset;cursor:pointer;padding:8px 16px;border:1px solid #17191C;border-radius:999px;font-size:14px;color:#17191C}
+.pill:hover{background:#E4E9EF}
+a{color:#17191C}a:hover{color:#2F55D4}
+.mt{flex:1;color:#17191C}.mt.dim{color:#60666D}
+</style>
+</helmet>
+<div style="width:1440px;height:1280px;box-sizing:border-box;background:#F3F4F5;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px;display:flex;flex-direction:column">
+  <header style="height:72px;padding:0 64px;display:flex;align-items:center;gap:40px;border-bottom:1px solid #E4E9EF">
+    <span class="hand" style="font-size:28px">婆婆纳</span>
+    <nav style="display:flex;gap:32px;font-size:15px;flex:1">
+      <a href="#" style="text-decoration:none;color:#17191C;border-bottom:1px solid #17191C;padding-bottom:4px">配方图鉴</a>
+      <a href="#" style="text-decoration:none;color:#60666D">回收广场</a>
+      <a href="#" style="text-decoration:none;color:#60666D">我的</a>
+    </nav>
+    <button class="pill" style="font-size:15px">扫描旧物</button>
+  </header>
+  <div style="flex:1;display:flex;gap:40px;padding:40px 64px 64px;min-height:0">
+    <main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:40px">
+      <h1 class="hand" style="margin:0;font-size:40px;line-height:1">配方图鉴</h1>
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="margin:0;font-size:14px;font-weight:400;color:#60666D">{{g.title}}</h2>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+            <sc-for list="{{g.items}}" as="r" hint-placeholder-count="2">
+              <button class="{{r.cls}}" onClick="{{r.pick}}">
+                <img class="{{r.phCls}}" src="{{r.img}}" alt="{{r.name}}">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <span class="hand" style="font-size:22px;line-height:28px;color:#17191C">{{r.name}}</span>
+                  <span style="display:flex;gap:4px">
+                    <sc-for list="{{r.mats}}" as="m" hint-placeholder-count="3">
+                      <img src="{{m.src}}" alt="{{m.name}}" style="width:32px;height:32px;object-fit:contain">
+                    </sc-for>
+                  </span>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </main>
+    <aside style="width:400px;flex:none;align-self:flex-start;background:#FFFFFF;border-radius:24px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+      <img class="{{sel.phCls}}" src="{{sel.img}}" alt="{{sel.name}}">
+      <h3 class="hand" style="margin:0;font-size:30px;font-weight:400;line-height:1.1">{{sel.name}}</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{sel.mats}}" as="m" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:12px;min-height:48px">
+            <img src="{{m.src}}" alt="{{m.name}}" style="width:48px;height:48px;object-fit:contain">
+            <span class="{{m.txt}}">{{m.name}}</span>
+            <sc-if value="{{m.missing}}" hint-placeholder-val="{{false}}">
+              <a href="#" style="font-size:14px">去回收广场找</a>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border-top:1px solid #E4E9EF;padding-top:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div data-picture-slot style="width:40px;height:40px;border-radius:50%;background:#E4E9EF;font-size:11px;color:#60666D;display:flex;align-items:center;justify-content:center">形象</div>
+          <span style="font-size:14px;color:#60666D">设计师</span>
+        </div>
+        <p style="margin:0;line-height:1.6">{{sel.tip}}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="pill">就这样</button><button class="pill">换个做法</button><button class="pill">和设计师聊</button>
+        </div>
+      </div>
+      <sc-if value="{{sel.canMake}}" hint-placeholder-val="{{true}}">
+        <button style="all:unset;cursor:pointer;text-align:center;height:52px;line-height:52px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500">开始做</button>
+      </sc-if>
+      <sc-if value="{{sel.notYet}}" hint-placeholder-val="{{false}}">
+        <button style="all:unset;cursor:pointer;text-align:center;height:52px;line-height:52px;border-radius:999px;border:1px solid #17191C;font-size:16px;font-weight:500">先去找齐</button>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+const B = '/_blob/';
+const M = {
+  record: { n: '黑胶唱片', c: B + '70c41402eb26717ec3df74e44d5a9983', g: B + 'a20e62f3eca44215c0f86b0d947fe97b', own: true },
+  lens: { n: '旧镜头', c: B + '2e8e760b9f045a6b1eba00d7f98e7e7e', g: B + 'f0fe856e0d1f1f1b6f75b0567928fc25', own: true },
+  towel: { n: '旧毛巾', c: B + '024adab32bba8268a6e9d9b73bc817db', g: B + 'c15279e4c9ecf4a6ecbe61a369ee8f8b', own: true },
+  nut: { n: '黄铜螺母', c: B + '36a4209a0a84f2932982326a0ed0c6d5', g: B + '41ac3d02bea55fd4656492ff261dd312', own: false },
+  grille: { n: '音箱网罩', c: B + '78b86913732c479f6365c1a55353a91a', g: B + '7d3e11261b27e299a0d8e35d931ede25', own: false }
+};
+const R = [
+  { id: 'xg', name: '隙光·缝生灯', img: B + '7e6139a5aadf86f2a58265222500ded0', mats: ['record', 'lens'], tip: '唱片的纹路刚好能透光，镜头放在底座当聚光。可以先做一盏小的试试亮度。' },
+  { id: 'lx', name: '露息·声波雾皿', img: B + 'c874b818512dd7dce70efd0fb5aaaea6', mats: ['lens', 'towel'], tip: '毛巾剪成细条吸水，镜头盖住雾口，水汽会顺着弧面散开。' },
+  { id: 'xx', name: '星屑·折光音箱', img: B + '4652c3269cea550530ef2d1a46b82198', mats: ['record', 'lens', 'grille'], tip: '只差一块音箱网罩。回收广场上这类网罩很常见，找到后折光面就齐了。' },
+  { id: 'tz', name: '苔钟·机芯标本', img: B + '83996bfe1fd27bf6864b64595554f466', mats: ['lens', 'nut'], tip: '螺母用来固定镜头的边，换成别的金属小件也可以，要不要看看替代？' },
+  { id: 'fx', name: '风信·织网香器', img: B + 'd4a40977372a64ab0a942cf230714daf', mats: ['towel', 'nut', 'grille'], tip: '毛巾你已经有了，网罩和螺母可以一起在回收广场找。' },
+  { id: 'yh', name: '印痕·盲文声景盒', img: B + '5ea8341c9e459cc6f0e17e518072c32e', mats: ['record', 'grille', 'nut'], tip: '唱片做盒面，网罩当出声孔。还差两件，不着急，先收着。' }
+];
+class Component extends DCLogic {
+  state = { sel: 'xx' };
+  renderVals() {
+    const sel = this.state.sel;
+    const view = (r) => {
+      const miss = r.mats.filter((k) => !M[k].own).length;
+      return {
+        ...r, miss,
+        cls: r.id === sel ? 'card sel' : 'card',
+        phCls: miss ? 'ph gray' : 'ph',
+        mats: r.mats.map((k) => ({ name: M[k].n, src: M[k].own ? M[k].c : M[k].g, missing: !M[k].own, txt: M[k].own ? 'mt' : 'mt dim' })),
+        pick: () => this.setState({ sel: r.id })
+      };
+    };
+    const all = R.map(view);
+    const s = all.find((r) => r.id === sel);
+    return {
+      groups: [
+        { title: '现在能做', items: all.filter((r) => r.miss === 0) },
+        { title: '差一件', items: all.filter((r) => r.miss === 1) },
+        { title: '还差几件', items: all.filter((r) => r.miss > 1) }
+      ],
+      sel: { ...s, canMake: s.miss === 0, notYet: s.miss > 0 }
+    };
+  }
+}
+</script>
+</body>
+</html>

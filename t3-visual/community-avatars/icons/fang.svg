@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #active:target .signal { animation: tune 2.6s linear infinite }
+      @keyframes tune { to { transform: translateX(100px) } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #active:target { opacity: .8 }
+    }
+  </style>
+  <clipPath id="disc"><circle cx="50" cy="50" r="46"/></clipPath>
+  <g id="active" clip-path="url(#disc)">
+    <path fill="#2a467f" d="M0 0h100v100H0z"/>
+    <g fill="none" stroke="#e0e8ee" stroke-width="7" transform="rotate(-14 50 50)">
+      <g class="signal">
+        <path id="wave" d="M-108 33H-78C-59 33 -62 62 -46 62C-31 62 -35 33 -16 33H22C41 33 38 62 54 62C69 62 65 33 84 33H109"/>
+        <use href="#wave" y="-16"/>
+        <use href="#wave" y="16"/>
+        <use href="#wave" y="32"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus 品味实验 · 废墟里的婆婆纳</title>
+<style>
+:root{--paper:#F3F4F5;--ink:#17191C;--mute:#60666D;--faint:#9AA0A7;--hair:#D3D8DE;--blue:#2F55D4;
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --num:"Iowan Old Style","Baskerville","Palatino",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:1200px;margin:0 auto;padding:72px 64px}
+.head{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:14px;font-size:18px;color:var(--mute)}
+.head b{font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:.12em;font-weight:400}
+h1{font-family:var(--serif);font-size:56px;margin:56px 0 12px;letter-spacing:.02em}
+.lede{font-size:22px;color:var(--mute);margin:0 0 48px;line-height:1.6}
+a.ed{display:grid;grid-template-columns:120px 1fr auto;gap:28px;align-items:baseline;padding:28px 0;border-top:1px solid var(--hair);color:inherit;text-decoration:none}
+a.ed:last-of-type{border-bottom:1px solid var(--hair)}
+a.ed .n{font-family:var(--num);font-size:64px;line-height:1}
+a.ed h2{font-family:var(--serif);font-size:36px;margin:0 0 8px}
+a.ed p{margin:0;font-size:20px;color:var(--mute);line-height:1.6}
+a.ed .k{font-size:17px;color:var(--faint);white-space:nowrap}
+a.ed:hover .n,a.ed:focus-visible .n{color:var(--blue)}
+a.ed:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.foot{margin-top:40px;font-size:17px;color:var(--faint);line-height:1.8}
+.foot a{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><b>废墟里的婆婆纳</b><span>Opus 品味实验 · 12/13 浦客松用</span></div>
+  <h1>两套原型</h1>
+  <p class="lede">用同一组 4 件案例。按 1 或 2 打开。</p>
+
+  <a class="ed" href="edition-1-atelier.html">
+    <span class="n">1</span>
+    <div><h2>旧物重生档案</h2><p>一件一页：先看旧物原来的线稿，再看留下的几处零件，最后看新生的作品。适合放进产品里当「作品页 / 个人档案」，也适合桌边让评委自己翻。</p></div>
+    <span class="k">← → 翻阶段　1–4 换一件</span>
+  </a>
+  <a class="ed" href="edition-2-live-pitch.html">
+    <span class="n">2</span>
+    <div><h2>两分钟桌边演示</h2><p>评委站在电脑前的 120 秒：一句话开场 → 挑一件旧物 → 看它显影、拉出零件 → 一眼分清旧物和补料 → 影响数字。右上角计时，超过该翻页的时间会变蓝。</p></div>
+    <span class="k">→ 下一幕　N 讲稿　R 重来　F 全屏</span>
+  </a>
+
+  <p class="foot">评审意见与选型建议：<a href="critique-and-pitch.md">critique-and-pitch.md</a><br>
+  纯静态文件，双击即可打开，不需要联网和本地服务。图片引用 <code>../showcase/cases/</code>。</p>
+</main>
+<script>
+addEventListener("keydown", (e) => {
+  if (e.key === "1") location.href = "edition-1-atelier.html";
+  if (e.key === "2") location.href = "edition-2-live-pitch.html";
+});
+</script>
+</body>
+</html>

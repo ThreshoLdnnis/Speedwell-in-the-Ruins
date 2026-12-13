@@ -1,0 +1,42 @@
+/* 三个原型共用：仿 simple.html 的左对话 + 右作品栏，作品栏内部各原型自己画 */
+:root {
+  --bg: #ffffff;
+  --panel: #f2f4f9;
+  --block: #e1e6f0;
+  --ink: #141414;
+  --sub: #5c5c5a;
+  --faint: #8a8d94;
+  --line: rgba(20, 20, 20, .16);
+  --blue: #2448d8;
+  --ai-fill: #f4f3f0;
+  --user-fill: #dbe3fb;
+  --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* 原型控制条：不是产品界面 */
+.proto-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #e4e7ee; background: #fafbfd; font-size: 13px; color: var(--sub); }
+.proto-bar .cases { display: flex; gap: 6px; }
+.proto-bar .cases button { width: 52px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 4px; overflow: hidden; background: var(--block); opacity: .55; transition: opacity .15s, border-color .15s; }
+.proto-bar .cases button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proto-bar .cases button[aria-pressed="true"] { opacity: 1; border-color: var(--ink); }
+.proto-bar .cases button:hover { opacity: 1; }
+.proto-bar .replay { margin-left: auto; border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 4px 10px; font-size: 13px; }
+
+.stage { flex: 1; min-height: 0; display: flex; }
+.chat { flex: 1; min-width: 0; padding: 32px clamp(16px, 4vw, 56px); display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.chat .b { max-width: 78%; padding: 10px 14px; border-radius: 12px; font-size: 15px; }
+.chat .b.me { align-self: flex-end; background: var(--user-fill); }
+.chat .b.ai { align-self: flex-start; background: var(--ai-fill); }
+.chat .ghost { height: 14px; border-radius: 4px; background: #eef0f4; }
+
+.work { flex: none; width: min(46vw, 640px); background: var(--panel); border-left: 1px solid #e4e7ee; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

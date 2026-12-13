@@ -1,0 +1,126 @@
+/* 只有当前画布没有参数稿且已载入纸条时，才让出底部工具栏的空间。 */
+#workspace:has(#empty:not([hidden]) > .inspiration) .modes { display:none }
+#workspace #field:has(#empty:not([hidden]) > .inspiration) {
+  bottom:5px;
+  cursor:auto;
+  touch-action:pan-y pinch-zoom;
+}
+#workspace #field:has(#empty:not([hidden]) > .inspiration)::before { opacity:.18 }
+#field #empty:has(> .inspiration) {
+  inset:0;
+  display:block;
+  container:note / size;
+  overflow:auto;
+  overscroll-behavior:contain;
+  text-align:left;
+  scrollbar-width:thin;
+  pointer-events:auto;
+  touch-action:pan-y pinch-zoom;
+}
+#empty .inspiration {
+  display:grid;
+  grid-template-columns:minmax(0, .94fr) minmax(0, 1fr);
+  align-content:center;
+  align-items:center;
+  column-gap:clamp(30px,6cqw,84px);
+  row-gap:clamp(14px,4cqh,34px);
+  min-height:100%;
+  margin:auto;
+  width:min(89%,1100px);
+  padding-block:4cqh 6cqh;
+  color:var(--ink);
+}
+#empty .ip-image {
+  margin:0;
+  grid-row:1 / 4;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:clamp(12px,3cqh,24px);
+  height:min(80cqh,42cqw,464px);
+  justify-items:center;
+}
+#empty .ip-image img { object-fit:contain; min-height:0; width:100%; height:100% }
+#empty .ip-image .ip-scene { rotate:-2deg; height:96%; align-self:center }
+#empty .ip-image .ip-object { width:80%; height:82%; place-self:center; rotate:5deg }
+#empty .ip-image .ip-material { filter:brightness(1.073) }
+#empty .ip-image figcaption {
+  color:var(--muted);
+  font-size:clamp(13px,1.3cqw,16px);
+  text-align:center;
+  letter-spacing:.035em;
+}
+#empty .ip-intro { display:block }
+#empty .ip-intro h2 { font:400 clamp(33px,4.3cqw,59px)/1.18 var(--pen); text-wrap:balance }
+#empty .ip-intro p {
+  font-size:clamp(16px,1.65cqw,21px);
+  line-height:1.65;
+  text-wrap:pretty;
+  max-width:24em;
+  margin-top:.65em;
+}
+#empty .ip-facts {
+  display:grid;
+  grid-template-columns:max-content 1fr;
+  gap:.65em 1.05em;
+  align-items:baseline;
+  font-size:clamp(15px,1.38cqw,18px);
+  margin:0;
+  line-height:1.5;
+}
+#empty .ip-facts dt { font:400 1.24em/1.15 var(--pen); color:var(--blue) }
+#empty .ip-facts dd { margin:0 }
+#empty .ip-actions {
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,1.8cqw,27px);
+  font-size:clamp(14px,1.4cqw,17px);
+  white-space:nowrap;
+  color:var(--blue);
+}
+#empty .ip-actions button, #empty .ip-actions a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  min-height:44px;
+  line-height:1.25;
+  cursor:pointer;
+  pointer-events:auto;
+  color:var(--blue);
+}
+#empty .ip-actions > button { font:400 1.26em/1.25 var(--pen) }
+#empty .ip-actions > a { color:var(--muted); font-size:.94em }
+#empty .ip-pager { margin-left:-.65em; display:flex; align-items:center; gap:3px }
+#empty .ip-pager span { font:400 .92em/1.2 "Helvetica Neue",sans-serif; font-variant-numeric:tabular-nums }
+#empty .ip-pager button { font-size:1.4em; width:40px; transition:translate .18s ease }
+@media(hover:hover){
+  #empty .ip-pager button:first-child:hover { translate:-3px 0 }
+  #empty .ip-pager button:last-child:hover { translate:3px 0 }
+  #empty .ip-actions>:is(a,button):hover { color:var(--blue); text-decoration:underline; text-underline-offset:.25em }
+}
+@container note (max-width:800px) {
+  #empty .inspiration { column-gap:4cqw; width:92%; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) }
+  #empty .ip-actions { gap:10px; font-size:14px }
+  #empty .ip-pager button { width:34px }
+  #empty .ip-actions>button { font-size:17px }
+}
+@container (max-width:600px) or (max-height:290px) {
+  #empty .inspiration {
+    width:min(91%,610px);
+    padding:2px 0;
+    grid-template-columns:minmax(0,31%) 1fr;
+    gap:clamp(5px,2cqh,12px) 4cqw;
+  }
+  #empty .ip-image { grid-row:1; height:clamp(82px,39cqh,154px); gap:5px }
+  #empty .ip-image figcaption { font-size:11px; line-height:1.3; letter-spacing:0 }
+  #empty .ip-intro h2 { font-size:clamp(22px,6.4cqw,32px) }
+  #empty .ip-intro p { font-size:clamp(13px,3.6cqw,16px); line-height:1.45; margin-top:4px }
+  #empty .ip-facts, #empty .ip-actions { grid-column:1 / -1 }
+  #empty .ip-facts { gap:3px .65em; line-height:1.42; font-size:clamp(13px,3.6cqw,15px) }
+  #empty .ip-actions { justify-content:space-between; gap:4px; font-size:14px }
+  #empty .ip-actions a, #empty .ip-actions button { min-height:40px }
+  #empty .ip-pager button { width:40px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #empty .ip-pager button { transition:none }
+}

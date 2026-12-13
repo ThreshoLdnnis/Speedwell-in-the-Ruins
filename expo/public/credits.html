@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>产品概念 · 废墟里的婆婆纳</title>
+<link rel="icon" href="/objects/mark-29d.svg">
+<link rel="stylesheet" href="/shared/paper.css">
+<style>
+*{box-sizing:border-box}
+body{background:#fafbfc;font:17px/1.85 "PingFang SC",system-ui,sans-serif;color:#1c1f26;margin:0}
+a{color:var(--ink-blue);text-underline-offset:5px;text-decoration-thickness:1px}
+nav,nav a:first-child{display:flex;align-items:center;gap:1.4em}
+nav a:first-child{margin-right:auto;gap:.7em}
+nav img+img{width:clamp(150px,17vw,245px)}
+main,footer{width:min(86%,730px);margin:auto}
+main{border-top:1px solid #c5cad4;padding-top:2em}
+h1,h2,summary{font:400 26px/1.55 var(--pen)}
+h1{font-size:min(4.15vw,7.7svh,73px);line-height:1.36;margin:0;letter-spacing:-.04em}
+h1 span{color:var(--ink-blue)}
+h2{margin:1.65em 0 .35em}
+p{margin:.45em 0 .95em}p+p{margin-top:.7em}
+header{padding:5svh 6vw 6svh;max-width:1780px;margin:auto;min-height:100svh;display:flex;flex-direction:column}
+.concept{display:grid;grid-template-columns:51% 49%;align-items:center;flex:1}
+.promise{font-size:clamp(17px,1.62vw,27px);margin:1.25em 0 1.6em}
+.start{font-size:clamp(18px,1.5vw,26px)}
+figure{margin:0;text-align:center}
+.pair{position:relative;display:block;mix-blend-mode:multiply}
+.lamp{display:block;margin-left:auto;width:min(83%,62svh)}
+.old{position:absolute;left:1%;top:37%;width:21%;rotate:-9deg}
+.pair svg{position:absolute;left:12%;top:72%;width:25%;color:var(--ink-blue)}
+figcaption{font:400 clamp(18px,1.88vw,32px)/1.6 var(--pen);color:var(--ink-blue);rotate:-3deg}
+summary{cursor:pointer;font-size:20px;margin-top:2.4em;color:#1f3f8f}
+details{font-size:14px}
+ul{list-style:none;margin:1em 0;padding:0}
+li{display:grid;grid-template-columns:1fr 2fr 1fr;gap:1em;padding:.65em 0;border-block-end:1px solid #30302126}
+footer{margin:3em auto 5em;color:#606460;font-size:13px}
+@media screen and (max-width:760px),screen and (orientation:portrait){
+header{padding:4svh 7vw 6svh}
+nav{font-size:14px;gap:1em}
+nav a:first-child{gap:.45em}
+nav img:first-child{width:26px}
+nav img+img{width:36vw}
+.concept{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2svh;margin-top:5svh}
+h1{font-size:7.9vw}
+.promise{font-size:clamp(16px,4.3vw,22px);margin:.9em 0}
+.start{font-size:16px}
+figure{width:min(100%,51svh);margin:auto}
+.lamp{width:81%}
+figcaption{font-size:clamp(16px,4.25vw,24px)}
+}
+@media(max-width:570px){li{grid-template-columns:1fr 1fr}li span:nth-child(2){grid-column:1/3;grid-row:2;color:#666}li span:last-child{text-align:right}li{gap:.2em}body{font-size:15px}}
+@media(max-width:365px){nav a:nth-child(2){display:none}.promise{font-size:15px}}
+@media print{main,footer,nav a:not(:first-child),.start{display:none}header{min-height:99vh}body{background:white}}
+</style>
+<link rel="stylesheet" href="/slides/deck.css">
+<header id="opening">
+<nav><a href="/" aria-label="废墟里的婆婆纳，回到入口"><img width="38" src="/objects/mark-29d.svg" alt=""><img src="/objects/wordmark.svg" alt="废墟里的婆婆纳"></a><a href="/gallery/">找灵感</a><a href="#story">关于我们 ↓</a></nav>
+<div class="concept">
+  <div>
+    <p class="topic">科技向善　/　旧物再利用</p>
+    <h1>让旧物再设计，<br><span>像回收一样普及。</span></h1>
+    <p class="promise">在一件旧物被拆成原料之前，<br>能不能先给它一次被重新设计的机会？</p>
+    <p class="purpose">从家里积灰的旧物，到工厂剩下的边角料，<br>让 AI 帮人发现哪些部件还能接着用，<br>再围绕它们设计一件值得收藏的作品。</p>
+    <a class="start" href="#change">看看再利用的两条路 ↓</a>
+  </div>
+  <figure class="examples">
+    <a href="/work/?kind=clock&amp;from=cabinet" aria-label="旧手机变成桌面钟"><img src="/box/objects/phone.webp" alt=""><svg viewBox="0 0 100 38" aria-hidden="true"><path d="M3 14 Q44 30 93 16 M77 6 L94 16 L80 29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="/work/images/clock-thumb.webp" alt="旧手机变成桌面钟"></a>
+    <a href="/work/?kind=lamp&amp;from=cabinet" aria-label="旧耳机变成耳语灯"><img src="/box/objects/headphone.webp" alt=""><svg viewBox="0 0 100 38" aria-hidden="true"><path d="M3 14 Q44 30 93 16 M77 6 L94 16 L80 29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="/work/images/lamp-thumb.webp" alt="旧耳机变成耳语灯"></a>
+    <a href="/work/?kind=denim&amp;from=cabinet" aria-label="旧牛仔裤变成织光匣"><img src="/box/objects/denim.webp" alt=""><svg viewBox="0 0 100 38" aria-hidden="true"><path d="M3 14 Q44 30 93 16 M77 6 L94 16 L80 29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="/work/images/denim-thumb.webp" alt="旧牛仔裤变成织光匣"></a>
+    <figcaption>旧物再设计 · 作品示意</figcaption>
+  </figure>
+</div>
+</header>
+<section class="page" id="change" aria-label="资源再利用">
+  <div class="kicker">资源再利用<a href="#idea" aria-label="下一页">02 / 14　↓</a></div>
+  <div class="diagram">
+    <h2>材料回收前，<span>多问一句。</span></h2>
+    <p>这副耳机已经不适合维修或转手了，哪些部件还能接着用？用不上的部分，再分类回收。</p>
+    <div class="route paths">
+      <div class="origin"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#headset"/></svg><strong>一副坏耳机</strong><small>听不了歌了</small></div>
+      <div class="upper"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#shop"/></svg><strong>拆解、分选</strong><small>按材质分类</small></div>
+      <div class="upper"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#stock"/></svg><strong>回收材料</strong><small>金属、塑料等</small></div>
+      <div class="lower"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#check"/></svg><strong>评估部件</strong><small>头梁还能不能承重？</small></div>
+      <div class="lower"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#sketch"/></svg><strong>部件再利用</strong><small>让头梁做灯臂</small></div>
+      <svg class="arrows" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M251 158 C326 160 326 52 431 52m-18 -11 18 11 -16 11 M301 143 Q346 265 433 263m-19 -10 19 10 -17 12 M629 53q95 17 174 -3m-14 -10 15 10 -13 13 M631 267q86 -14 170 -1m-16 -12 17 12 -17 9"/></svg>
+    </div>
+  </div>
+</section>
+<section class="page" id="idea" aria-label="产品愿景">
+  <div class="kicker">产品愿景<a href="#box" aria-label="下一页">03 / 14　↓</a></div>
+  <div class="diagram">
+    <h2>扫一扫家里积灰的旧物，<span>说一句话。</span></h2>
+    <p>让 AI 帮忙画草图、理清做法。我们希望，没学过设计和工艺的人，也能做出充满设计感和美感的收藏品。</p>
+    <div class="route create">
+      <div><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#headset"/></svg><strong>挑一件旧物</strong><small>从百宝箱里选</small></div>
+      <div><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#voice"/></svg><strong>说说想纪念什么</strong><small>「想留着那颗旋钮。」</small></div>
+      <div><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#sketch"/></svg><strong>和 AI 设计师改稿</strong><small>选中喜欢的设计</small></div>
+      <div class="branch upper"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#cut"/></svg><strong>自己动手</strong><small>跟着 DIY 秘方做纸样</small></div>
+      <div class="branch lower"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#shop"/></svg><strong>请工坊定制</strong><small>带上用料清单去询样</small></div>
+      <svg class="arrows" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M230 158q70 -13 134 1m-15 -12 16 12 -18 9 M530 156q72 12 138 -4m-17 -9 18 9 -15 13 M819 158 C897 162 894 48 973 53m-14 -11 15 11 -16 10 M861 141 Q907 262 969 261m-16 -10 17 10 -17 11"/></svg>
+    </div>
+  </div>
+</section>
+<section class="page" id="box" aria-label="百宝箱　/　示例旧物">
+  <div class="kicker">百宝箱　/　示例旧物<a href="#memory" aria-label="下一页">04 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>总有些东西，<br><span>闲着也舍不得扔。</span></h2><p>把手边的旧物放在一起。哪怕还不知道想做什么，也可以先挑几件，问问设计师。</p><p>这次选了旧耳机，顺手带上水磨石、苔藓和木盒。</p></div>
+    <a class="shot" href="/box/"><img width="1280" height="800" src="/slides/box.jpg" alt="百宝箱里自然堆放着耳机、旧衣物和其他闲置物品"></a>
+  </div>
+</section>
+<section class="page" id="memory" aria-label="一起设计　/　示例对话">
+  <div class="kicker">一起设计　/　示例对话<a href="#drafts" aria-label="下一页">05 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>耳机没声了，<br><span>手还会去找旋钮。</span></h2><p>「第一份兼职发了工资，我给自己买了这副耳机。咖啡店一打烊，我就戴着它去等末班车。」</p><p>物主最想留下的，是那颗已经拧到掉漆的音量旋钮。</p></div>
+    <a class="shot" href="/make/"><img width="1280" height="800" src="/slides/talk.jpg" alt="与 Nora 讨论要保留的部件和使用场景"></a>
+  </div>
+</section>
+<section class="page" id="drafts" aria-label="一起设计　/　方案选择">
+  <div class="kicker">一起设计　/　方案选择<a href="#compare" aria-label="下一页">06 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>同一副耳机，<br><span>三种新用法。</span></h2><p>把耳罩翻过来，可以种苔藓。配上木盒，还能试试做小音箱。</p><p>「我现在睡前爱看几页书。那就选床头灯吧。」</p></div>
+    <a class="shot" href="/make/"><img width="1280" height="800" src="/slides/options.jpg" alt="工作台展示耳语灯、耳罩苔藓盆和耳罩小音箱三张草图"></a>
+  </div>
+</section>
+<section class="page" id="compare" aria-label="一起设计　/　修改草图">
+  <div class="kicker">一起设计　/　修改草图<a href="#parts" aria-label="下一页">07 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>晚上摸黑找，<br><span>旋钮能大一点吗？</span></h2><p>物主只需要说出睡前的习惯。看第二稿，灯座上的旋钮大了一圈。</p><p>原型按本地规则修改草图。旋钮大小也会同步到预先建好的三维模型。</p></div>
+    <a class="shot" href="/make/"><img width="1280" height="800" src="/slides/compare.jpg" alt="耳语灯两稿并排，第二稿放大了底部旋钮"></a>
+  </div>
+</section>
+<section class="page" id="parts" aria-label="耳语灯　/　3D 拆解">
+  <div class="kicker">耳语灯　/　3D 拆解<a href="#diy" aria-label="下一页">08 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>计划保留 <span>4 件</span>，<br>还要另配 <span>5 项。</span></h2><p>一只耳罩做灯头，另一只托住旋钮。原来架在头上的金属头梁，正好是灯臂的弧度。</p><p>水磨石底座已经选好。灯芯、调光模块等四项还要另找。</p></div>
+    <a class="shot" href="/work/?kind=lamp&amp;from=cabinet"><img width="1280" height="800" src="/slides/parts.jpg" alt="耳语灯拆解图标注双耳罩、头梁和旋钮的去向"></a>
+  </div>
+</section>
+<section class="page" id="diy" aria-label="DIY 秘方　/　自己试做">
+  <div class="kicker">DIY 秘方　/　自己试做<a href="#makers" aria-label="下一页">09 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>先别拆耳机。<br><span>剪两个纸圆试试。</span></h2><p>照耳罩的大小剪两张纸。一张举到书页上方，另一张放在床头，试试伸手够不够得着旋钮。</p><p>秘方可以扫码带走。接电和结构固定需要请专业人员核对。</p></div>
+    <a class="shot" href="/work/?kind=lamp&amp;from=cabinet#recipe"><img width="1280" height="800" src="/slides/recipe.jpg" alt="DIY 秘方页面展示纸样步骤和用料清单"></a>
+  </div>
+</section>
+<section class="page" id="makers" aria-label="生产端　/　工坊定制设想">
+  <div class="kicker">生产端　/　工坊定制设想<a href="#workshop" aria-label="下一页">10 / 14　↓</a></div>
+  <div class="diagram">
+    <h2>先看手上有什么，<span>再决定做什么。</span></h2>
+    <p>把「先画图，再找材料」的顺序倒过来。我们希望让 AI 从照片中初步识材，再由设计师和工坊核实。</p>
+    <div class="route join">
+      <div class="branch upper"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#headset"/></svg><strong>物主带来的旧物</strong><small>保留原来的耳罩和头梁</small></div>
+      <div class="branch lower"><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#stock"/></svg><strong>社区闲置和厂商余料</strong><small>找一块合适的底座</small></div>
+      <div><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#check"/></svg><strong>设计师核料</strong><small>查尺寸、损耗和缺件</small></div>
+      <div><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#shop"/></svg><strong>工坊打样</strong><small>试承重、散热和调光</small></div>
+      <div><svg aria-hidden="true" viewBox="0 0 120 100"><use href="/slides/ink.svg#book"/></svg><strong>记录再利用</strong><small>称重并登记新用途</small></div>
+      <svg class="arrows" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M222 54 C308 62 277 160 369 161m-16 -10 17 10 -16 10 M230 263 Q280 259 315 140 M532 160q68 12 136 -5m-14 -9 15 9 -12 14 M829 157q68 -14 140 4m-13 -11 14 11 -16 9"/></svg>
+    </div>
+  </div>
+</section>
+<section class="page" id="workshop" aria-label="工坊询样　/　定制">
+  <div class="kicker">工坊询样　/　定制<a href="#record" aria-label="下一页">11 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>从设计稿，<br><span>到一张询样单。</span></h2><p>把要留下的旧件、缺的材料和待确认的问题写在一起，交给手作者或工厂评估。</p><p>原型可以导出询样单。工艺、报价和交期要等工坊看过实物再定。</p></div>
+    <a class="shot" href="/work/?kind=lamp&amp;from=cabinet#recipe"><img width="1280" height="800" src="/slides/workshop.jpg" alt="耳语灯工坊询样单，草稿未发送"></a>
+  </div>
+</section>
+<section class="page" id="record" aria-label="旧物护照　/　如何衡量">
+  <div class="kicker">旧物护照　/　如何衡量<a href="#practice" aria-label="下一页">12 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>做成以后，<br><span>它真的用上了吗？</span></h2><p>先称一称成品里实际用上的旧料，记下重量和新用途。再回访物主，这盏灯还在用吗？有没有少买一盏新灯？</p><p>耳语灯目前是设计示例。评估环境收益，还得算上新增用料、加工和运输。</p></div>
+    <a class="shot" href="/box/?passport=headphone"><img width="1280" height="800" src="/slides/passport.jpg" alt="旧物护照中记录一件旧物的经历和再用情况"></a>
+  </div>
+</section>
+<section class="page closing" id="practice" aria-label="团队过往实践　/　北京 · 2025">
+  <div class="kicker">团队过往实践　/　北京 · 2025<a href="#light" aria-label="下一页">13 / 14　↓</a></div>
+  <div class="spread">
+    <div><h2>有人收藏的，<br>恰恰是<span>手作的痕迹。</span></h2>
+    <p>这个想法来自一位清华美院的研究生。团队成员曾和同学挑旧料、做作品，经导师介绍认识了收藏者，卖出了三四件。</p>
+    <p>那时，要给做好的作品找买家。现在，我们想让物主从第一笔草图就参与进来。</p></div>
+    <figure><img class="bloom" src="/objects/press.jpg" alt="一朵蓝色的婆婆纳"><figcaption>废墟里，也能绽放出蓝色的野花。</figcaption></figure>
+  </div>
+</section>
+<section class="page" id="light" aria-label="废墟里的婆婆纳　/　耳语灯设计示例">
+  <div class="kicker">废墟里的婆婆纳　/　耳语灯设计示例<a href="#opening" aria-label="回到开头">14 / 14　↑</a></div>
+  <div class="spread">
+    <div><h2>以前拧它调音量，<br><span>现在拧它调灯光。</span></h2>
+    <p>头梁的弧度、耳罩的形状，还有拧了无数次旋钮的习惯，都有了留下来的理由。</p>
+    <a class="start" href="/work/?kind=lamp#structure">亲手拧一拧 ↗</a></div>
+    <a class="shot" href="/work/?kind=lamp#structure"><img src="/work/images/murmur-lamp.jpg" width="1200" height="670" alt="耳语灯设计效果图"></a>
+  </div>
+</section>
+<main>
+<h2 id="story">为什么叫「废墟里的婆婆纳」？</h2>
+<p>我们想象过这样一幅画面。荒原上，废墟的缝隙里，绽放出一朵蓝色的野花。我们希望，那些被认为已经失去利用价值的东西，也能像婆婆纳一样，换一种方式生长。</p>
+<h2>耳机坏了，你最想留下什么？</h2>
+<p>在<a href="/impact/">耳语灯的故事</a>里，物主想留下那颗拧到掉漆的音量旋钮。于是我们把旋钮放到床头灯上。睡前看完书，伸手一拧，灯就暗了。</p>
+<p>你也可以从<a href="/box/">百宝箱</a>挑几件旧物，跟 AI 设计师聊聊想纪念什么。选一张草图，告诉它哪里想改。再转一转三维模型，拆开看看原来的零件都用在了哪儿。</p>
+<h2>喜欢这一稿，怎么做出来？</h2>
+<p>缺了材料，先去<a href="/community/sharing.html">社区</a>找找闲置的。想自己动手，可以照着 DIY 秘方做纸样。想请人定制，就把图和用料清单带给手艺人或工厂，问问怎么打样。</p>
+<p>我们也和回收厂商一起挑旧料。以后，我们希望用 AI 从照片里初步辨认材料，再由设计师和你一起决定怎么用。</p>
+<h2>这次能试到哪一步？</h2>
+<p>这次可以用示例旧物改稿，拆开预先建好的三维模型，带走秘方或询样单。耳语灯还要打样，才能确认灯臂撑不撑得稳、旋钮能不能调光。涉及电池和接电的部分，交给专业人员。</p>
+<p>草稿和收藏都留在这个浏览器里。</p>
+<details><summary>素材与鸣谢</summary>
+<p>旧物照片来自 Wikimedia Commons，已去底、裁切、缩放并转换为 WebP。下列为开场使用的图像，点击名称可看原图及授权。另见<a href="/box/credits.html">百宝箱图源</a>。</p>
+<ul><li><a href="https://commons.wikimedia.org/wiki/File:Nokia-5125-Cobalt-Front-Upright.jpg">旧手机</a><span>Evan-Amos</span><span>Public domain</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Bombo,_tin_toy_monkey_in_tree,_pic_3.JPG">铁皮小猴</a><span>Alf van Beem</span><span><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:A_type_of_tennis_ball.jpg">网球</a><span>Bertoka</span><span><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Scissors_-_PD.jpg">绿柄剪刀</a><span>n.raveender</span><span>Public domain</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Teddy_hugs_toy.jpg">毛绒熊</a><span>Fiona Storey</span><span>Public domain</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Unlabelled_audio_cassette.jpg">白磁带</a><span>Ubcule</span><span><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Blue_knit_fleece_hat.jpg">毛线帽</a><span>John Harvey</span><span>Public domain</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:My_new_favorite_coffee_mug_(6177000733).jpg">马克杯</a><span>William Neuheisel</span><span><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Small_Roll_of_White_Adhesive_Tape_Owned_by_Joseph_S._Jaroszewski_-_DPLA_-_1e76fdbf8cfcadbde230ae66450d8970_(page_1).jpg">胶带卷</a><span>Missouri Historical Society</span><span>Public domain</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Speedcube_MoYu_3.jpg">魔方</a><span>多多123</span><span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Master_link_pliers.png">蓝柄钳</a><span>Tiia Monto</span><span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:OMRON_10SR_electronic_calculator_(1976).jpg">计算器</a><span>Cyzen</span><span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Spectacles_(AM_1968.51-9).jpg">圆眼镜</a><span>Auckland Museum</span><span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Thermosfles_van_het_merk_Thermos_-_INDUS_V09699.JPG">保温壶</a><span>Industriemuseum Gent</span><span><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Fire_Watch_-_Flickr_-_olavXO.jpg">旧挂钟</a><span>olavXO</span><span><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Floppy_disk_(back).jpg">软盘</a><span>Ivan Radic</span><span><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Table_tennis_racket_(51465161213).jpg">乒乓球拍</a><span>Jonas Perkuhn</span><span><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></li></ul>
+<p>部分手写字使用霞鹜文楷的字形子集，见<a href="/shared/OFL.txt">字体许可</a>。交互使用 <a href="/box/vendor/matter-license.txt">Matter.js</a> 和 <a href="/shared/three-license.txt">Three.js</a>。</p>
+</details>
+</main>
+<footer>废墟里的婆婆纳　·　2026 浦客松</footer>
+</html>

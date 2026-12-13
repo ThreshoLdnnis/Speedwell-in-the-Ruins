@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>设计室 · 废墟里的婆婆纳</title>
+  <link rel="icon" href="/objects/mark-29d.svg">
+  <link rel="stylesheet" href="/shared/paper.css">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="inspiration.css">
+  <link rel="stylesheet" href="/designers/picker.css">
+  <link rel="stylesheet" href="canvas.css">
+  <script type="module" src="/shared/stem.js"></script>
+  <script type="module" src="desk.js"></script>
+  <script type="module" src="/shared/mount.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12q7-1 16 0m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5Q11 12 19 19M19 5Q12 13 5 19"/></symbol>
+    <symbol id="pageIcon" viewBox="0 0 24 24"><path d="M5 2Q9 1 14 2L20 8L19.7 21.5Q12 22 4.5 21.6Z M14 2v6.2Q17 8 20 8 M8 12h8m-8 4h6"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M2 9h20m-19 0 2 11h14l2-11M6 9l4-6m8 6-4-6M9 13v3m6-3v3"/></symbol>
+    <symbol id="sendIcon" viewBox="0 0 24 24"><path d="M12 20Q12 14 12 3L5 10M12 3l7 7"/></symbol>
+    <symbol id="backIcon" viewBox="0 0 24 24"><path d="M5 11l5-6M5 11l5 5M5 11C19 8 23 12 19 20"/></symbol>
+    <symbol id="noteShape" viewBox="0 0 420 128" preserveAspectRatio="none"><path d="M24 28Q23 5 47 5Q200 0 398 6Q416 7 416 33L415 95Q416 121 394 122Q168 126 43 121Q22 119 24 96L24 83Q15 86 2 82Q18 75 24 61Z" vector-effect="non-scaling-stroke"/></symbol>
+  </defs></svg>
+  <header class="top">
+    <div class="desk-links">
+      <a href="/" class="word" data-places="make" target="_top" aria-label="返回入口"><img src="/objects/mark-29d.svg" alt="" width="32" height="32"></a>
+      <a id="backBox" href="/box/" target="_top">← 我的百宝箱</a>
+      <a href="/mine/" target="_top">我的作品 ↗</a>
+    </div>
+    <sw-stem step="2" hidden></sw-stem>
+    <nav>
+      <button id="returnCounter" hidden><svg><use href="#backIcon"/></svg>回到构思</button>
+      <button id="bagOpen"><svg><use href="#bag"/></svg><span>选物</span></button>
+      <button id="pick" hidden></button>
+    </nav>
+  </header>
+  <main>
+    <section id="brief" aria-label="和设计师见面">
+      <div class="desk">
+        <div class="welcome">
+          <button id="host" aria-label="换一位设计师"><img id="face" alt=""><span id="signature"></span><small id="craft"></small></button>
+          <div id="told"></div>
+          <div class="speech">
+            <svg viewBox="0 0 420 128" preserveAspectRatio="none"><use href="#noteShape"/></svg>
+            <div id="greet" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="people" role="group" aria-label="选择设计师"></div>
+        <div class="tray">
+          <div id="goods"></div>
+          <svg class="rim" preserveAspectRatio="none" viewBox="0 0 900 28"><path d="M2 5 Q444 1 898 7 L888 19 Q449 24 13 19Z" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <div class="brief-compose">
+          <div class="ask" role="group" aria-labelledby="askBrief">
+            <div class="ask-head"><strong id="askBrief"></strong><button type="button" class="ask-close" aria-label="关闭选项"><svg><use href="#cross"/></svg></button></div>
+            <div id="directions" role="group" aria-label="你想怎么用"></div>
+          <div class="under">
+            <button type="button" class="network"></button>
+            <button id="switchEntry" hidden>切换排版</button><button id="begin">先看几张草图 ↗</button>
+          </div>
+          </div>
+          <form id="briefForm">
+            <textarea rows="1" maxlength="400" id="idea" placeholder="我想……" aria-label="和设计师说说想法"></textarea>
+            <button type="button" id="templates" aria-expanded="false">看例子</button>
+            <button class="send" type="submit" aria-label="发送想法"><svg><use href="#sendIcon"/></svg></button>
+          </form>
+          <div id="samples" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="split" role="separator" aria-orientation="vertical" aria-label="调整对话区宽度" tabindex="0" title="拖动调整宽度，双击还原"></div>
+    <section id="studio" hidden aria-label="设计画布">
+      <div id="workspace">
+        <div class="board-head">
+          <button id="materials" aria-label="查看带来的材料"></button>
+        </div>
+        <div id="field" tabindex="0" aria-label="画稿">
+          <div id="plane"></div>
+          <div id="empty" hidden></div>
+          <div id="marquee" hidden></div>
+        </div>
+        <div id="tools">
+          <div class="dock" role="toolbar" aria-label="画布工具">
+            <button id="move" aria-label="选择" title="选择  V"><svg viewBox="0 0 16 16"><path d="M3.2 2.2 12.8 8l-4.2 1.1-2 4.3-3.4-11.2Z"/></svg></button>
+            <button id="hand" aria-label="移动画布" title="移动画布  H"><svg viewBox="0 0 16 16"><path d="M6 7.5V3.2a1 1 0 0 1 2 0v3.8m0-3.2a1 1 0 0 1 2 0v3.2m0-2.2a1 1 0 0 1 2 0v4.7a4.5 4.5 0 0 1-4.5 4.5H6.8a4.5 4.5 0 0 1-3.8-2.1L1.8 9.8a1 1 0 0 1 1.6-1.1L5 10.5V4.5a1 1 0 0 1 1-1"/></svg></button>
+            <button id="mark" aria-label="批注" title="批注  C"><svg viewBox="0 0 16 16"><path d="M8 2.2a5.3 5.3 0 0 1 5.3 5.3c0 2.9-2.4 5.3-5.3 5.3H3.2v-4.8C3.2 4.6 5.3 2.2 8 2.2ZM8 5.5v4M6 7.5h4"/></svg></button>
+            <i></i>
+            <button id="compare" aria-label="对比" title="对比两稿" hidden><svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM8 3v10"/></svg></button>
+          </div>
+          <div class="dock zoom" role="toolbar" aria-label="缩放">
+            <button id="out" aria-label="缩小">−</button>
+            <button id="percent" aria-label="还原缩放">100%</button>
+            <button id="in" aria-label="放大">+</button>
+            <button id="fitAll" aria-label="全部" title="显示全部  ⇧1"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+          </div>
+        </div>
+        <form id="remark" hidden><label for="remarkText">这处想怎么改？</label><textarea id="remarkText" rows="2" maxlength="200"></textarea><div><button type="button" id="remarkOff">取消</button><button type="submit">发给设计师</button></div></form>
+        <div id="compareBar" hidden>
+          <button id="doneCompare">← 画布</button>
+          <label>左<select id="leftDraft" aria-label="左侧设计"></select></label>
+          <label>右<select id="rightDraft" aria-label="右侧设计"></select></label>
+        </div>
+        <div id="compareArea" hidden></div>
+        <div id="cursor" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M4 3Q12 7 21 10.5Q15.5 11.5 13 13Q11.5 16.5 10 21Q7 12 4 3Z"/></svg><span></span></div>
+        <div id="useDraft" role="toolbar" aria-label="对选中的画稿" hidden></div>
+      </div>
+      <aside id="chat" aria-label="和设计师沟通">
+        <header>
+          <img id="avatar" alt="" width="42" height="42">
+          <div><h2></h2><small></small></div><span id="doing" role="status"></span>
+          <button id="past" aria-expanded="false" aria-controls="log">前面的对话</button>
+          <button id="new" title="另起一份设计">重新开始</button>
+        </header>
+        <div id="log" role="log" aria-label="设计对话" aria-live="polite"></div>
+        <div class="composer">
+          <div id="selection" hidden>
+            <button id="reference"></button>
+            <button id="paperclip" title="材料与做法" aria-label="查看此稿材料与做法"><svg><use href="#pageIcon"/></svg><span>用料</span></button>
+            <button id="clear" aria-label="取消选稿"><svg><use href="#cross"/></svg></button>
+          </div>
+          <div class="ask" role="group" aria-labelledby="askDraft">
+            <div class="ask-head"><strong id="askDraft"></strong><button type="button" class="ask-close" aria-label="关闭选项"><svg><use href="#cross"/></svg></button></div>
+            <div id="prompts"></div>
+          </div>
+          <form id="chatForm">
+            <textarea rows="1" maxlength="500" id="words" aria-label="和设计师说" placeholder="想试试什么？"></textarea>
+            <button type="submit" class="send" aria-label="发送"><svg><use href="#sendIcon"/></svg></button>
+          </form>
+          <div class="under"><button class="network"></button><button id="switchStyle">换个排版</button></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <dialog id="draftPicker" aria-labelledby="draftTitle">
+    <div class="dialog-head"><h2 id="draftTitle">选一稿，带走秘方</h2><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div id="draftChoices"></div>
+  </dialog>
+  <dialog id="spec" aria-labelledby="specTitle">
+    <div class="dialog-head"><h2 id="specTitle"></h2><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div id="specBody"></div>
+    <footer><button id="useSpec">回到这稿</button><button id="scrollSpec" hidden>往下看 ↓</button><button id="saveSpec">保存材料单 ↓</button></footer>
+  </dialog>
+  <dialog id="bagView" aria-labelledby="bagTitle">
+    <div class="dialog-head"><h2 id="bagTitle">选择材料</h2><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div id="stock"></div>
+    <footer><a href="/box/" target="_top">回百宝箱</a><button id="apply"></button></footer>
+  </dialog>
+  <dialog id="staffView" aria-labelledby="staffTitle">
+    <div class="dialog-head"><h2 id="staffTitle">选一位设计师</h2><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div id="studioList"></div>
+    <footer><small id="staffHint"></small><button id="confirmStaff" type="button" disabled>确认选择</button></footer>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><h2 id="settingsTitle">对话方式</h2><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <p id="network-detail">选中一稿，就能试着改颜色、外形或零件。输入的文字只留在这个浏览器里。</p>
+    <div id="net-options"></div>
+  </dialog>
+  <dialog id="restart" aria-labelledby="restartTitle">
+    <div class="dialog-head"><h2 id="restartTitle">重新开一张画布？</h2><button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <p>清空这次的聊天和草图，带着原来的材料回柜台。</p>
+    <footer><button class="close">继续画</button><button id="startOver">重新开始</button></footer>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

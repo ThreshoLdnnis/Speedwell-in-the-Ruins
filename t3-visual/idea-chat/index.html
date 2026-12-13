@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>构思 · 废墟里的婆婆纳</title>
+<link rel="icon" href="/objects/mark-29d.svg">
+<link rel="stylesheet" href="/shared/paper.css">
+<link rel="stylesheet" href="talk.css">
+<link rel="stylesheet" href="workspace.css">
+<script type="module" src="/shared/stem.js"></script>
+<link rel="stylesheet" href="story.css">
+<script type="module">
+const view=new URLSearchParams(location.search).get('v');
+if(view==='a'||view==='b')await import('./talk.js');
+else await import('./story.js');
+</script>
+</head>
+<body>
+<header>
+  <button id="bag" aria-label="查看带来的物品"><img src="/objects/mark-29d.svg" width="34" alt=""><span>百宝箱 · 4</span></button>
+  <sw-stem step="2"></sw-stem>
+  <nav aria-label="对照排版">
+    <button id="a">A <span>对话</span></button><button id="b">B <span>对话与实物</span></button>
+    <button id="c">C <span>设计画布</span></button>
+  </nav>
+</header>
+<main>
+  <section id="visual" aria-label="旧物和构思">
+    <div id="collage">
+      <img class="headphones" src="/box/objects/headphone.webp" alt="旧耳机">
+      <svg class="notes" viewBox="0 0 560 570" aria-hidden="true">
+        <g class="band">
+          <path d="M94 117C94 65 169 28 224 65M95 110Q113 40 211 59"/>
+          <path d="M333 53Q282 31 248 66l13-2m-13 2 5-11"/>
+          <text x="342" y="52" transform="rotate(5 342 52)" id="topNote"></text>
+        </g>
+        <g class="ear">
+          <path d="M253 239C224 196 285 157 316 192S286 287 248 233M273 178Q222 196 253 239"/>
+          <path d="M310 245Q381 255 392 167l-8 10m8-10 5 13"/>
+          <text x="351" y="149" transform="rotate(-6 351 149)" id="sideNote"></text>
+        </g>
+        <path class="swoop" d="M150 302Q165 359 236 352q35-3 25-21c-11-16-38 21 14 37l-9-10m9 10-13 3"/>
+      </svg>
+      <div id="pile"></div>
+      <button id="bigSketch" aria-label="放大构思草图"><img alt=""></button>
+      <span id="caption"></span>
+    </div>
+  </section>
+  <div class="conversation">
+    <div class="desk-head"><img id="who" alt=""><strong id="role"></strong><button id="again">重新聊</button></div>
+    <div id="history" role="log" aria-label="之前的对话" tabindex="0" aria-live="polite"></div>
+    <footer>
+      <div id="ideas" aria-label="快捷回复"></div>
+      <form>
+        <svg class="outline" viewBox="0 0 700 76" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M16 2Q183 4 286 2T677 3Q698 3 697 20L698 55Q698 74 680 73Q465 71 360 73T24 73Q2 73 3 56L2 17Q2 3 19 2Z"/>
+          <path d="M4 44Q-2 3 16 2L131 3M548 72L676 74Q700 76 697 53" fill="none"/>
+        </svg>
+        <button type="button" id="context"></button>
+        <textarea rows="1" maxlength="300" aria-label="你的回复" placeholder="说说你的想法…"></textarea>
+        <button id="send" aria-label="发送"><svg viewBox="0 0 46 46"><path fill="currentColor" d="M24 1C51 2 53 44 24 45S-8 3 24 1"/><path fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M22 34Q24 20 23 12m-9 10 9-10 9 10"/></svg></button>
+      </form>
+      <div class="bottom"><button id="reset">重新聊</button><small>本地预设对话</small><button id="draw">看草图 <svg viewBox="0 0 24 24"><path d="M3 21Q11 12 21 4L11 5M21 4l-1 10"/></svg></button></div>
+    </footer>
+  </div>
+  <section id="workspace" aria-label="设计画布">
+    <div class="board-bar">
+      <strong id="board-title"></strong>
+      <div id="filters" aria-label="显示内容">
+        <button data-filter="all">全部</button>
+        <button data-filter="images"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>图片</button>
+        <button data-filter="model"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>3D</button>
+      </div>
+      <button id="align"><svg viewBox="0 0 24 24"><path d="M3 3v18M21 3v18M7 7h10v4H7zm0 8h7v3H7z"/></svg>整理</button>
+    </div>
+    <div id="viewport">
+      <div id="sheet">
+        <div class="frame" data-id="sketch">
+          <button class="frame-name"><svg viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zm11-15 4 4"/></svg>草图</button>
+          <button class="art" aria-label="选中草图"><img alt="草图"></button>
+        </div>
+        <div class="frame" data-id="photo">
+          <button class="frame-name"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>效果参考</button>
+          <button class="art" aria-label="选中效果参考"><img alt="效果参考"></button>
+        </div>
+        <div class="frame" data-id="model">
+          <button class="frame-name"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>3D 模型</button>
+          <div class="art" id="orbit">
+            <canvas aria-label="拖动旋转耳语灯"></canvas>
+            <div id="loading">正在载入模型…</div>
+            <div class="model-tools"><span>拖动旋转</span><button id="home-view" title="恢复视角">复位</button><button id="explode">拆开</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-tools">
+        <div><button id="pointer" title="选择与移动" aria-label="选择与移动" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m4 3 16 10-7 1-3 7Z"/></svg></button><button id="hand" title="平移画布" aria-label="平移画布" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 14V6a1.6 1.6 0 0 1 3.2 0v5-7a1.6 1.6 0 0 1 3.2 0v7-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v7a7 7 0 0 1-7 7q-4 0-6-3l-4-6q0-3 2-1z"/></svg></button></div>
+        <div><button id="minus" aria-label="缩小">−</button><button id="zoom" title="实际大小">100%</button><button id="plus" aria-label="放大">+</button><button id="fit" title="适应画布" aria-label="适应画布"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="8" height="8"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog><button class="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
+</body>
+</html>

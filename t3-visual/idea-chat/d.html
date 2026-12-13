@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工作台 · 废墟里的婆婆纳</title>
+<link rel="icon" href="/objects/mark-29d.svg">
+<link rel="stylesheet" href="/shared/paper.css">
+<link rel="stylesheet" href="d.css">
+<script type="module" src="/shared/stem.js"></script>
+<script type="module" src="d.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="回首页"><img src="/objects/mark-29d.svg" width="33" height="33" alt=""></a>
+  <a class="tag" href="/box/">百宝箱</a>
+  <sw-stem step="2"></sw-stem>
+  <button id="past">前面的对话</button>
+</header>
+<main>
+  <div id="table">
+    <button class="piece" data-id="old" aria-label="旧耳机"><img src="/box/objects/headphone.webp" alt="旧耳机" draggable="false"><span>旧耳机</span></button>
+    <button class="piece" data-id="sketch"><img alt="草图" draggable="false"><span>草图</span></button>
+    <button class="piece" data-id="photo"><img alt="效果图" draggable="false"><span>效果图</span></button>
+    <div class="piece" data-id="model"><canvas aria-label="拖动旋转耳语灯"></canvas><button class="call" aria-label="把 3D 放到中间"></button><span>3D</span></div>
+  </div>
+  <section class="caption">
+    <div class="name"><h1></h1><button id="next"></button></div>
+    <div class="story">
+      <img id="face" alt="">
+      <div class="bubble">
+        <svg aria-hidden="true" viewBox="0 0 360 100" preserveAspectRatio="none">
+          <path class="fill" d="M28 5 Q70 2 125 4 T248 3 Q290 2 328 5 C352 6 356 14 355 41 C354 70 361 93 329 95 Q270 98 222 96 T117 96 Q72 98 39 96 C17 95 14 91 13 77 Q12 72 13 66 Q6 66 1 70 Q8 61 13 51 C13 25 10 6 28 5Z"/>
+          <path d="M26 6 Q44 2 74 3 M274 97 Q310 98 329 94" opacity=".45"/>
+        </svg>
+        <p id="note" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="ideas" role="group" aria-label="快捷回复"></div>
+    <form>
+      <textarea rows="1" maxlength="300" aria-label="和设计师说" placeholder="说说你的想法…"></textarea>
+      <button id="send" aria-label="发送"><svg viewBox="0 0 24 24"><path d="M4 20Q12 11 20 4M6 5L20 4L19 18"/></svg></button>
+    </form>
+  </section>
+  <p id="mine" aria-label="你刚才说的"></p>
+  <div id="pile" role="group" aria-label="带来的旧物"></div>
+</main>
+<dialog aria-label="前面的对话"><button class="close" aria-label="关上"><svg viewBox="0 0 24 24"><path d="M5 5q6 7 14 14M19 5L5 19"/></svg></button><div id="log"></div><button id="again">重新聊</button></dialog>
+</body>
+</html>

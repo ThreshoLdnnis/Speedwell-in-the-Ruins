@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婆婆纳 · 信息层级原型</title>
+<style>
+/* VOICE 安静的设计评审板 · IDEA 一张钉着四组小样的墙 · PICTURE 原型截图本身 · COLOUR 白底黑字，婆婆纳蓝只做编号 · LAYOUT 单列，图占满宽 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141416);--ink:light-dark(#1c1b1f,#f1f1f3);--mute:light-dark(#6a696c,#a3a2a8);--line:light-dark(#e6e6e9,#2b2b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 24px;font-size:15px}
+section{padding:24px 0;border-top:1px solid var(--line)}
+h2{font-size:19px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+h2 b{color:#3557d0;font-variant-numeric:tabular-nums}
+p{margin:0 0 12px;color:var(--mute);font-size:15px}
+img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+<main>
+  <h1>婆婆纳 · 信息放在哪</h1>
+  <p class="lede">四组原型，每组两三种做法。手机上可以双指放大看细节。</p>
+  <section>
+    <h2><b>1</b>配方图鉴</h2>
+    <p>左 A：一行一行，照你画的排法。右 B：卡片，成品图为主，越难做越小。灰格子上的黑色提示，是鼠标放上去才出现的缺料提示。</p>
+    <img src="1-配方图鉴.jpg" alt="配方图鉴两种做法：行和卡片，按现在能做、差一件、还差几件分组">
+  </section>
+  <section>
+    <h2><b>2</b>合成完成</h2>
+    <p>上面一排是合成前，下面一排是合成后。左 A：三件变一件。右 B：收藏卡，背面写这件从哪来，最后一行才是克重。</p>
+    <img src="2-合成完成-前后.jpg" alt="合成完成两种做法的前后对比">
+  </section>
+  <section>
+    <h2><b>3</b>个人档案</h2>
+    <p>上 A：收藏架，克重和收藏数、拆过的旧物数并排。下 B：按时间记下每次合成，总数只在顶上出现一次。</p>
+    <img src="3-个人档案.jpg" alt="个人档案两种做法：收藏架和合成记录">
+  </section>
+  <section>
+    <h2><b>4</b>设计师 Agent 出现在哪</h2>
+    <p>① 配方详情里一句建议；② 对话页里它是对话的另一方；③ 每页右下角常驻。黑圆圈是占位，形象由你定。</p>
+    <img src="4-Agent位置.jpg" alt="设计师 Agent 的三种位置">
+  </section>
+</main>
+</body>
+</html>

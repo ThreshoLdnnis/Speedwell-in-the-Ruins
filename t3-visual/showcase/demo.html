@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示版 · 显影接引线标注</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+  .work { padding: 20px 22px 22px; }
+  .frame { position: relative; width: 100%; flex: 1 1 auto; min-height: 150px; background: var(--block); overflow: hidden; }
+  .frame canvas, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .frame img { object-fit: cover; -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 70px), transparent var(--r)); mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 70px), transparent var(--r)); }
+  .seed { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--blue); opacity: 0; }
+  .seed.on { opacity: 1; animation: ping 1.1s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(36,72,216,.45); } 100% { box-shadow: 0 0 0 18px rgba(36,72,216,0); } }
+
+  .making { position: absolute; left: 0; top: 14px; margin: 0; color: var(--sub); font-size: 15px; transition: opacity .3s; }
+  .making b { color: var(--ink); font-weight: 600; }
+  .work.is-done .making { opacity: 0; }
+
+  .labels { position: relative; flex: none; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; padding-top: 34px; }
+  .lab { position: relative; padding-left: 15px; opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .lab.in { opacity: 1; transform: none; }
+  .lab::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .lab.new::before { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .lab b { display: block; font-size: 16px; line-height: 1.35; font-weight: 700; }
+  .lab span { display: block; color: var(--sub); font-size: 13px; line-height: 1.45; margin-top: 2px; }
+  .lab .now { color: var(--ink); }
+  .lab .tag { margin-top: 4px; font-size: 12px; color: var(--blue); }
+  .lab.new .tag { color: var(--faint); }
+
+  svg.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  svg.leaders line { stroke: var(--ink); stroke-width: 1; }
+  svg.leaders circle { fill: #fff; stroke: var(--ink); stroke-width: 1.5; opacity: 0; transition: opacity .3s; }
+  svg.leaders g.old circle { fill: var(--blue); stroke: #fff; }
+  svg.leaders circle.in { opacity: 1; }
+
+  .foot { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); opacity: 0; transition: opacity .5s ease; }
+  .foot.in { opacity: 1; }
+  .foot h2 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; }
+  .foot p { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
+  .kept { text-align: right; }
+  .kept b { display: block; font-size: 28px; line-height: 1.1; font-weight: 700; color: var(--blue); }
+  .kept span { color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<script src="stipple.js"></script>
+<script>
+// 演示版：颗粒点描（还没成形）→ 从婆婆纳蓝的那一点长成照片 → 引线依次指出「你的旧物留在了哪、变成了什么」
+const HOLD_DUST = new URLSearchParams(location.search).get("hold") === "dust";
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+let run = 0;
+
+window.renderWork = (c, panel) => {
+  const me = ++run;
+  panel.classList.remove("is-done");
+  // 标签按引线落点从左到右排，减少交叉；补料用空心点区分
+  const mats = [...c.mats].sort((a, b) => a.pin[0] - b.pin[0]);
+  panel.innerHTML = `
+    <div class="frame"><canvas></canvas><img alt="${c.name}，${c.to}的效果图" src="${IMG(c.img)}"><i class="seed"></i></div>
+    <div class="labels" style="--n:${mats.length}"><p class="making">设计师正在把你的<b>${c.item}</b>变成${c.to}…</p>${mats.map((m) => `
+      <div class="lab${m.old ? "" : " new"}"><b>${m.short}</b>${m.was ? `<span>原来${m.was}</span>` : ""}<span class="now">${m.was ? "现在" : ""}${m.now}</span><span class="tag">${m.old ? `你的${c.item}` : "补料"}</span></div>`).join("")}</div>
+    <div class="foot">
+      <div><h2>${c.name}</h2><p>一个${c.to}</p></div>
+      <div class="kept"><b>${keptCount(c)} 处</b><span>来自你的${c.item}</span></div>
+    </div>
+    <svg class="leaders" aria-hidden="true"></svg>`;
+  const frame = panel.querySelector(".frame");
+  const canvas = panel.querySelector("canvas");
+  const photo = panel.querySelector("img");
+  const seed = panel.querySelector(".seed");
+  const svg = panel.querySelector("svg");
+  const labs = [...panel.querySelectorAll(".lab")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  photo.style.setProperty("--r", "0px");
+
+  function drawLeaders(instant) {
+    const pr = panel.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+    const m = coverMap(fr.width, fr.height);
+    svg.innerHTML = mats.map((mat, i) => {
+      const [px, py] = m.pt(mat.pin);
+      const x2 = fr.left - pr.left + px, y2 = fr.top - pr.top + py;
+      const lr = labs[i].getBoundingClientRect();
+      const x1 = lr.left - pr.left + 4, y1 = lr.top - pr.top + 11;
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      return `<g class="${mat.old ? "old" : ""}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-dasharray="${len}" stroke-dashoffset="${instant ? 0 : len}"/><circle class="${instant ? "in" : ""}" cx="${x2}" cy="${y2}" r="4.5"/></g>`;
+    }).join("");
+    return [...svg.querySelectorAll("g")];
+  }
+
+  function annotate() {
+    panel.classList.add("is-done");
+    const gs = drawLeaders(reduce);
+    const step = reduce ? 0 : 480;
+    gs.forEach((g, i) => {
+      const line = g.querySelector("line");
+      const len = Number(line.getAttribute("stroke-dasharray"));
+      const t = () => {
+        if (me !== run) return;
+        labs[i].classList.add("in");
+        if (reduce) return;
+        line.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+        setTimeout(() => g.querySelector("circle").classList.add("in"), 480);
+      };
+      reduce ? t() : setTimeout(t, 200 + i * step);
+    });
+    const showFoot = () => { if (me === run) panel.querySelector(".foot").classList.add("in"); };
+    reduce ? showFoot() : setTimeout(showFoot, 200 + gs.length * step + 300);
+  }
+
+  const go = () => {
+    if (me !== run) return;
+    const w = frame.clientWidth, h = frame.clientHeight, dpr = devicePixelRatio || 1;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    const [bx, by] = coverMap(w, h).pt(c.bloom);
+    photo.style.setProperty("--x", `${bx}px`); photo.style.setProperty("--y", `${by}px`);
+    seed.style.left = `${bx}px`; seed.style.top = `${by}px`;
+    const rMax = Math.hypot(Math.max(bx, w - bx), Math.max(by, h - by)) + 80;
+    if (reduce) { photo.style.setProperty("--r", `${rMax}px`); annotate(); return; }
+
+    const dots = stipple(photo, w, h, dpr);
+    const rad = 0.85 * Math.max(1, dpr);
+    const dot = ([x, y, blue]) => { ctx.fillStyle = blue ? "#2448d8" : "#141414"; ctx.beginPath(); ctx.arc(x, y, blue ? rad * 1.3 : rad, 0, 6.283); ctx.fill(); };
+    if (HOLD_DUST) { dots.forEach(dot); seed.classList.add("on"); return; }
+
+    let drawn = 0;
+    const T_DUST = 1100, T_HOLD = 350, T_BLOOM = 1500;
+    const t0 = performance.now();
+    const tick = (now) => {
+      if (me !== run) return;
+      const t = Math.max(0, now - t0);
+      const want = Math.round(dots.length * ease(Math.min(1, t / T_DUST)));
+      for (; drawn < want; drawn++) dot(dots[drawn]);
+      if (t > T_DUST * 0.6 && t < T_DUST + T_HOLD) seed.classList.add("on");
+      const tb = (t - T_DUST - T_HOLD) / T_BLOOM;
+      if (tb > 0) { seed.classList.remove("on"); photo.style.setProperty("--r", `${ease(Math.min(1, tb)) * rMax}px`); }
+      if (tb >= 1) { annotate(); return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (photo.complete && photo.naturalWidth) requestAnimationFrame(go); else photo.addEventListener("load", go, { once: true });
+
+  window.onresize = () => { if (me === run && panel.classList.contains("is-done")) drawLeaders(true); };
+};
+</script>
+<script src="shell.js"></script>
+</body>
+</html>

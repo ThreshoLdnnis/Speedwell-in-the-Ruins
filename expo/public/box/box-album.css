@@ -1,0 +1,86 @@
+.box-actions {
+  position:relative; display:flex; justify-content:center; align-items:center;
+  gap:18px; margin:14px auto 0; min-height:48px;
+}
+.box-actions button,.album-close {
+  display:grid; place-items:center; width:46px; height:46px; padding:6px;
+  color:var(--ink); transition:transform .2s;
+}
+.box-actions button:is(:hover,:focus-visible):enabled,.album-close:hover { color:var(--blue) }
+#sources button:enabled:hover,.album-close:hover { transform:rotate(-4deg) scale(1.05) }
+.box-actions button[aria-pressed=true],#add { color:var(--blue) }
+.box-actions button:disabled { color:#bec3cb; cursor:default }
+.box-actions svg,.album-close svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:2.05; stroke-linecap:round; stroke-linejoin:round }
+#add svg { transition:rotate .2s cubic-bezier(.22,.72,.3,1) }
+#add[aria-expanded=true] svg { rotate:45deg }
+/* 第二行独立定位，开合不会重新分配上排按钮的空间。 */
+#sources {
+  position:absolute; top:calc(100% + 4px); left:0; display:flex; gap:inherit;
+  transition:opacity .16s ease-out, transform .22s cubic-bezier(.2,.75,.25,1), visibility 0s;
+}
+#sources[inert] {
+  opacity:0; visibility:hidden; transform:translateY(-7px);
+  transition:opacity .13s ease-in, transform .16s ease-in, visibility 0s .16s;
+}
+@media (max-height:560px) {
+  .box-room { padding:30px 0 60px }
+  .box-room #shelf { height:min(355px,calc(100svh - 152px)) }
+}
+#box-label { position:absolute; left:100%; padding-left:22px; white-space:nowrap; pointer-events:none }
+.album {
+  padding:0; width:min(580px,89vw,105svh); max-height:94svh;
+  border:0; color:var(--ink); background:transparent; overflow:visible;
+}
+.album::backdrop { background:rgba(250,251,252,.72) }
+.album[open] { animation:paper-in .22s steps(4) both }
+@keyframes paper-in { from { opacity:0; transform:translateY(12px) scale(.94) rotate(-2deg) } }
+.album-close { position:absolute; top:3px; right:7px; width:43px; height:43px; z-index:2; padding:10px }
+.album-grid { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,2.1vw,18px); padding:46px 6% 6% }
+.album-grid button { position:relative; aspect-ratio:1; padding:5px; transform:rotate(var(--tilt)); transition:transform .18s steps(3); min-width:0 }
+.album-grid button:is(:hover,:focus-visible) { transform:translateY(-4px) rotate(0) scale(1.045); z-index:1; color:var(--blue) }
+.album-grid img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; border-radius:9%; padding:4px }
+.album-grid [data-photo="headphone"] img { object-fit:contain; padding:9px }
+.ink-edge { width:100%; height:100%; position:absolute; inset:0; pointer-events:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; fill:none }
+.ink-edge path { vector-effect:non-scaling-stroke; stroke-width:2 }
+.album>.ink-edge path:first-child { fill:#fff; stroke-width:2.4 }
+.ink-edge path+path { stroke-width:1; opacity:.68 }
+#shelf.dropping { overflow:visible; clip-path:inset(-45vh 0 0 round 0 0 24px 24px) }
+.impact {
+  position:absolute; z-index:8; pointer-events:none; color:var(--blue);
+  overflow:visible; fill:none; stroke:currentColor; stroke-width:2.5;
+  stroke-linecap:round; stroke-linejoin:round; transform:translate(-50%,-50%);
+}
+.impact .rays { animation:pop-lines .54s steps(5) forwards; transform-origin:center }
+.impact .gleam { animation:gleam .76s steps(6) forwards; transform-box:fill-box; transform-origin:center }
+@keyframes pop-lines {
+  0% { transform:scale(.58); opacity:0 } 18% { opacity:1 } 45% { transform:scale(.97) rotate(4deg); opacity:1 }
+  100% { transform:scale(1.32) rotate(-5deg); opacity:0 }
+}
+@keyframes gleam {
+  0% { transform:scale(.2) } 35% { transform:scale(1.15) rotate(8deg) } 70% { opacity:1 }
+  100% { opacity:0; transform:scale(.56) rotate(-12deg) translateY(-15px) }
+}
+@media(max-width:540px) and (orientation:portrait) {
+  .album { width:min(86vw,50svh) }
+  .album-grid { grid-template-columns:repeat(2,1fr) }
+  #box-label { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .box-actions *, .album[open], #sources, #sources[inert], #add svg, .album-grid button { animation:none; transition:none }
+}
+.grips { position:absolute; inset:0; pointer-events:none; z-index:6 }
+.grip { position:absolute; display:grid; place-items:center; pointer-events:auto; cursor:grab; touch-action:none }
+.grip:is(.top,.bottom) { left:-8px; right:-8px; height:26px }
+.grip:is(.left,.right) { top:17px; bottom:17px; width:26px }
+.grip.top { top:-9px }
+.grip.bottom { bottom:-9px; rotate:180deg }
+.grip.left { left:-9px }
+.grip.right { right:-9px }
+.grip svg { width:38px; height:16px; opacity:0; pointer-events:none; fill:none; stroke:var(--blue); stroke-width:1.8; stroke-linecap:round; transform:translateY(-14px) }
+.grip:is(.left,.right) svg { position:absolute }
+.grip.left svg { rotate:-90deg }
+.grip.right svg { rotate:90deg }
+.grip:hover svg { opacity:1 }
+.shaking .grips,.shaking .grip { cursor:grabbing; pointer-events:auto }
+.shaking .grip svg,.tidy .grips,.box-frame:has(.dropping) .grips { display:none }
+@media(prefers-reduced-motion:reduce){.grips { display:none }}

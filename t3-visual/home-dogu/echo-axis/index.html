@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回声 29　/　废墟里的婆婆纳</title>
+<link rel="icon" href="svg/29F-ink.svg">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#3158de;--rule:1px solid #d5d6d9;--ink:#101115}
+body{margin:auto;max-width:1540px;padding:0 4vw;color:var(--ink);font:15px/1.4 "Helvetica Neue","PingFang SC",sans-serif}
+button,a{font:inherit;background:none;border:0;color:inherit;padding:0;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+header,footer,.row,.tools,.compare,.options{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:26px 0;border-bottom:1px solid}
+header img{width:clamp(160px,18vw,280px)}
+header span{font-size:17px}
+em{font:inherit;border:1px solid #aaa;display:inline-block;padding:2px 13px;border-radius:50px;margin-left:10px;rotate:4deg}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 0}
+article{padding:0 2vw;min-width:0}
+article+article{border-left:var(--rule)}
+.row{font-weight:450;font-size:17px;letter-spacing:.04em}
+.row b{font:400 24px 'Helvetica Neue',sans-serif;letter-spacing:-.045em}
+.hero{width:100%;height:clamp(214px,29vh,332px);display:grid;place-items:center}
+.hero img{width:clamp(162px,15.8vw,255px)}
+.samples{display:flex;justify-content:center;align-items:center;gap:2.55vw;height:78px;border-block:var(--rule)}
+.samples img{display:block}
+.crop{margin:18px auto 6px;width:min(100%,299px);position:relative;overflow:hidden;aspect-ratio:299/249;container-type:inline-size}
+iframe{display:block;border:0;pointer-events:none}
+.crop iframe{position:absolute;left:-38px;top:-17px;width:1200px;height:765px;transform-origin:top left}
+.tools button,.options button,.compare{border:1px solid #aaa;border-radius:40px;padding:6px 14px}
+.tools a,footer a{text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid;padding:18px 0 28px}
+footer img{display:block;width:40px}
+footer span{display:inline-block}
+.compare{padding:2px 14px;gap:6px}
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;margin:0;padding:0;overflow:hidden;overscroll-behavior:contain}
+dialog iframe{width:100%;height:100%}
+body:has(dialog[open]){overflow:hidden}
+.options{position:absolute;right:2%;top:3%;gap:4px;background:white;padding:6px;border:var(--rule)}
+.options button{border:0;padding:6px 11px;border-radius:0}
+.options [aria-pressed=true]{background:#dcdf20;rotate:-3deg}
+@media(hover:hover){button:hover,a:hover{color:var(--blue)}.tools button:hover,.compare:hover{border-color:currentColor}}
+@media(prefers-reduced-motion:no-preference){button{transition:scale .15s ease-out}button:active{scale:.96}}
+@media(max-width:1020px){.tools{font-size:13px}.samples{gap:1.65vw}.tools button{padding:5px 8px}.hero{height:182px}.hero img{width:148px}}
+@media(max-width:760px){
+ body{padding:0 5vw}header{padding:18px 0}header span{font-size:13px}em{padding:2px 7px;margin-left:5px}
+ main{grid-template-columns:1fr;padding:0}article{display:grid;grid-template-columns:44% 56%;align-items:center;padding:15px 0}
+ article+article{border:0;border-top:var(--rule)}.row,.tools{grid-column:span 2}.row b{font-size:20px}.row{font-size:15px}
+ .crop{grid-column:2;grid-row:2/4;margin:10px auto}.hero{height:auto;padding:8px 0}.hero img{width:min(30vw,160px)}
+ .samples{height:45px;border:0;gap:3vw}.samples img:last-child{display:none}footer{font-size:13px;flex-wrap:wrap}
+ footer span{order:3;font-size:12px;gap:3px}footer span i{display:none}.hero:focus-visible{outline-offset:-2px}.options{top:auto;bottom:13%;left:50%;right:auto;translate:-50%;width:max-content}
+}
+
+.hero{height:clamp(215px,30vh,310px)}
+.hero img{width:clamp(152px,15vw,232px)}
+.samples{height:88px}
+.options #color[aria-pressed=true]{background:#3059e6;color:white;rotate:0deg}
+@media(max-width:760px){.hero{height:auto}.hero img{width:min(28vw,140px)}.samples{height:51px}.samples img:first-child{width:38px}.samples img:last-child{display:block}.options button{padding:5px}.options{font-size:13px}}
+</style>
+<header><img src="../objects/wordmark.svg" alt="废墟里的婆婆纳"><span>29　回声 <em> D — F </em></span></header>
+<main></main>
+<footer>
+ <button class="compare" data-id="O"><img src="../marks-ii/svg/29.svg" alt="">初稿 29 ↗</button>
+ <span>单色蓝　/　黑与蓝</span>
+ <a download href="Echo-DEF.zip">下载全部 SVG ↓</a>
+</footer>
+<dialog aria-label="在新版导航中看图标">
+ <iframe title="新版进入页" inert></iframe>
+ <div class="options">
+  <button data-id="O">原稿</button><button data-id="D">29D</button><button data-id="E">29E</button><button data-id="F">29F</button>
+  <button id="color" aria-pressed="false">单色蓝</button><button id="close" aria-label="收起">收起 ×</button>
+ </div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s)
+const names={D:'重影',E:'开瓣',F:'放射'}
+const src=(id,mode='ink')=>id==='O'?'../marks-ii/svg/29.svg':'svg/29'+id+'-'+mode+'.svg'
+const dialog=$('dialog'), screenFrame=$('dialog iframe')
+const sections=[]
+for(const [id,name] of Object.entries(names)){
+ const article=document.createElement('article')
+ article.innerHTML='<div class="row"><b>29'+id+'</b>'+name+'</div>'+
+ '<button data-id="'+id+'" class="hero"><img alt="整屏预览 '+name+'" src="'+src(id,'blue')+'"></button>'+
+ '<div class="samples"><img width="52" alt="双色标志" src="'+src(id)+'"><img width="36" alt="导航尺寸" src="'+src(id)+'"><img width="24" alt="小尺寸" src="'+src(id)+'"></div>'+
+ '<div class="crop"><iframe inert title="'+name+'的导航预览"></iframe></div>'+
+ '<div class="tools"><button data-id="'+id+'">整屏试放 ↗</button><a download href="'+src(id)+'">双色 SVG ↓</a></div>'
+ $('main').append(article)
+ const frame=article.querySelector('iframe')
+ const resize=()=>{
+  const scale=frame.parentElement.clientWidth/299
+  frame.style.transform='scale('+scale+')'
+  frame.style.left=-38*scale+'px'
+  frame.style.top=-17*scale+'px'
+ }
+ new ResizeObserver(resize).observe(frame.parentElement)
+ resize()
+ sections.push([id,frame])
+}
+// 小窗只取当前页面里的导航和样式，不重复加载整页的动画和图片堆。
+async function renderNav(){
+ const response=await fetch('../index.html')
+ const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+ const nav=doc.querySelector('nav')
+ nav.querySelector('.study')?.remove()
+ for(const [id,frame] of sections){
+  nav.querySelector('.mark').src=src(id)
+  frame.srcdoc='<!doctype html><html lang="zh-CN"><link rel="stylesheet" href="../home.css"><link rel="stylesheet" href="../studio.css"><body data-layout="3">'+nav.outerHTML+'</body></html>'
+ }
+}
+renderNav()
+let current='F'
+function update(){
+ const doc=screenFrame.contentDocument
+ const mark=doc?.querySelector('.mark')
+ if(!mark)return
+ doc.querySelector('.variants').hidden=true
+ const next=new URL(src(current,document.querySelector("#color").getAttribute("aria-pressed")==="true"?"blue":"ink"),location.href).href
+ if(mark.src!==next)mark.src=next
+}
+screenFrame.onload=update
+new ResizeObserver(update).observe(screenFrame)
+function openPreview(id){
+ current=id
+ document.querySelectorAll('.options [data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))
+ if(!dialog.open)dialog.showModal()
+ if(!screenFrame.hasAttribute('src'))screenFrame.src='../#3'
+ update()
+}
+document.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>openPreview(btn.dataset.id))
+$('#color').onclick=e=>{e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!=='true'); update()}
+$('#close').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ const ids='ODEF'
+ openPreview(ids[(ids.indexOf(current)+(e.key==='ArrowRight'?1:3))%4])
+}
+</script>
+</html>

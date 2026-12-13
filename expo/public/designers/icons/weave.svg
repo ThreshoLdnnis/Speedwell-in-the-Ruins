@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #active:target .warp { animation: warp 2.6s ease-in-out infinite }
+      #active:target .weft { animation: weft 2.6s ease-in-out infinite }
+      @keyframes warp { 25%, 50% { transform: translateX(12px) } 75% { transform: translateX(0) } }
+      @keyframes weft { 25% { transform: translateY(0) } 50%, 75% { transform: translateY(-12px) } }
+    }
+  </style>
+  <clipPath id="disc"><circle cx="50" cy="50" r="46"/></clipPath>
+  <defs>
+    <path id="ribbons" d="M-18 -50V150M12 -50V150M42 -50V150M72 -50V150M102 -50V150" stroke-width="16"/>
+    <clipPath id="over">
+      <path d="M-26 -50H-10V150H-26ZM34 -50H50V150H34ZM94 -50H110V150H94Z"/>
+    </clipPath>
+  </defs>
+  <g id="active" clip-path="url(#disc)">
+    <path fill="#fae0cd" d="M0 0H100V100H0Z"/>
+    <g transform="rotate(-23 50 50)">
+      <g class="warp"><use href="#ribbons" stroke="#902744"/></g>
+      <g class="weft">
+        <path stroke="#df6376" stroke-width="16" d="M-50 0H150M-50 30H150M-50 60H150M-50 90H150M-50 120H150"/>
+        <path stroke="#ffe6cd" stroke-width="2.5" stroke-dasharray="7 4" d="M-50 0H150M-50 30H150M-50 60H150M-50 90H150M-50 120H150"/>
+        <g class="warp">
+          <path stroke="#902744" stroke-width="16" clip-path="url(#over)" d="M-50 0H150M-50 60H150M-50 120H150"/>
+          <path fill="#902744" d="M4 22H20V38H4ZM64 22H80V38H64ZM4 82H20V98H4ZM64 82H80V98H64Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

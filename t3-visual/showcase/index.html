@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品效果图怎么展示 · 原型对比</title>
+<style>
+  :root { --ink: #141414; --sub: #5c5c5a; --blue: #2448d8; --panel: #f2f4f9; --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font: 14px/1.55 var(--sans); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  header { flex: none; display: flex; align-items: stretch; gap: 0; border-bottom: 1px solid #e4e7ee; padding: 0 16px; }
+  header h1 { margin: 0; font-size: 14px; font-weight: 600; align-self: center; margin-right: 24px; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { font: inherit; border: 0; background: none; padding: 12px 12px 10px; border-bottom: 2px solid transparent; color: var(--sub); cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+  .note { flex: none; padding: 10px 16px; background: var(--panel); color: var(--sub); font-size: 13px; }
+  .note b { color: var(--ink); font-weight: 600; }
+  iframe { flex: 1; border: 0; width: 100%; }
+  @media (max-width: 760px) {
+    header { overflow-x: auto; white-space: nowrap; padding: 0 4px; }
+    header h1 { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>作品效果图怎么展示</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-k="demo">演示版</button>
+    <button role="tab" data-k="explode">拆开看</button>
+    <button role="tab" data-k="murmur">3D 拆解</button>
+    <button role="tab" data-k="develop">显影</button>
+    <button role="tab" data-k="annotate">引线标注</button>
+    <button role="tab" data-k="label">展签</button>
+  </div>
+</header>
+<p class="note" id="note"></p>
+<iframe id="view" title="原型"></iframe>
+<script>
+const NOTES = {
+  murmur: "<b>耳语灯 · 3D 拆解</b>　拖动模型换个角度，点选零件查看用途。试着左右拖动旧耳机的音量旋钮。　<a href='murmur.html' target='_blank' rel='noopener'>独立查看 ↗</a>",
+  demo: "<b>演示版（推荐比赛用）</b>：显影接引线标注。作品先以颗粒点描出现，从婆婆纳蓝的那一点长成照片，再用引线指出你的旧物留在了哪、变成了什么（音量旋钮：原来调音量，现在调亮度）。补料用空心点分开。全程约 5 秒。",
+  explode: "<b>拆开看</b>：先看组装好的作品，约 1 秒后像爆炸图一样拆开，引线逐个点名零件：原来做什么、现在做什么。右下角可以随时合上 / 拆开，评委可以自己点。目前只有耳语灯有爆炸图。",
+  develop: "<b>显影</b>：只做颗粒长成照片这一下。成就感来自「亲眼看它变出来」。任何渲染图都能直接用；代价是约 3 秒等待，看不出旧物用在哪。",
+  annotate: "<b>引线标注</b>：照海报 S1 的细引线，把留下来的旧物部分指出来，写「原来 / 现在」。成就感来自「认得出我的东西」。代价是每张图要知道零件位置：这 4 张手标，引擎新出的图要 VLM 定位或不标。",
+  label: "<b>展签</b>：像美术馆展签，作者写「你和婆婆纳设计师」，星号脚注写保留了几处。成就感来自「这是我的作品」。适合个人档案；图变小，第一眼冲击最弱。",
+};
+const tabs = [...document.querySelectorAll(".tabs button")];
+const view = document.getElementById("view");
+function pick(k) {
+  tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === k)));
+  document.getElementById("note").innerHTML = NOTES[k];
+  let caseId;
+  try {
+    caseId = new URLSearchParams(view.contentWindow?.location.search).get("case");
+  } catch {
+    // A local file may have an opaque origin. Keep navigation working offline.
+    caseId = new URL(view.src || location.href).searchParams.get("case");
+  }
+  view.src = `${k}.html${caseId ? `?case=${caseId}` : ""}`;
+  history.replaceState(null, "", `#${k}`);
+}
+tabs.forEach((b) => b.addEventListener("click", () => pick(b.dataset.k)));
+pick(location.hash.slice(1) in NOTES ? location.hash.slice(1) : "demo");
+</script>
+</body>
+</html>

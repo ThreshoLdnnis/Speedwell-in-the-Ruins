@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>H 婆婆纳 社区 / 做 / 我的 + 传旧物</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.side{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;border-right:1px solid #E4E9EF;padding:28px 12px 20px;display:flex;flex-direction:column;background:#FFFFFF;z-index:5;overflow:hidden;transition:width .18s ease}
+.side:hover{width:244px;box-shadow:8px 0 24px rgba(23,25,28,.06)}
+.main{position:absolute;left:72px;right:0;top:0;bottom:0;overflow-y:auto;background:#FFFFFF}
+.logo{height:56px;display:flex;align-items:center;padding:0 12px}
+.logo .full{display:none;white-space:nowrap}
+.side:hover .logo .full{display:inline}
+.side:hover .logo .mini{display:none}
+.nv{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:16px;height:52px;padding:0 12px;border-radius:12px;font-size:16px;color:#17191C}
+.nv:hover{background:#F3F4F5}
+.nv svg{flex:none}
+.nv.on{font-weight:500}
+.nv.on svg{stroke-width:2.2}
+.lb{display:none;white-space:nowrap}
+.side:hover .lb{display:inline}
+.up{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:16px;height:48px;padding:0 12px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500;width:48px;overflow:hidden;transition:width .18s ease}
+.up svg{flex:none}
+.side:hover .up{width:100%}
+.av{width:26px;height:26px;border-radius:50%;background:#E4E9EF;box-sizing:border-box;flex:none}
+.nv.on .av{border:1px solid #17191C}
+.chip{all:unset;cursor:pointer;box-sizing:border-box;height:36px;line-height:34px;padding:0 16px;border:1px solid #E4E9EF;border-radius:999px;font-size:14px;color:#60666D}
+.chip.on{border-color:#17191C;color:#17191C;font-weight:500}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.cimg{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:8px;background:#F3F4F5}
+.card:hover .cimg{opacity:.92}
+.nm{font-size:16px;font-weight:500;color:#17191C}
+.sub{font-size:14px;color:#60666D}
+.st{font-size:14px;color:#60666D}
+.st.can{color:#2F55D4}
+.blink{all:unset;cursor:pointer;color:#2F55D4;font-size:14px;font-weight:500;white-space:nowrap}
+.blink:hover{color:#17191C}
+.blue{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;height:48px;line-height:48px;padding:0 28px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500}
+.pill{all:unset;cursor:pointer;box-sizing:border-box;padding:0 18px;height:40px;line-height:38px;border:1px solid #17191C;border-radius:999px;font-size:14px;color:#17191C;text-align:center;white-space:nowrap}
+.pill:hover{background:#F3F4F5}
+.pill.done{border-color:#E4E9EF;color:#60666D;cursor:default}
+.pill.done:hover{background:none}
+.pill.sm{height:32px;line-height:30px;padding:0 14px}
+.x{all:unset;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.x:hover{background:#F3F4F5}
+.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;margin-top:5px}
+.dot.mine{background:#2F55D4}
+.dot.add{border:1.5px solid #2F55D4}
+.dot.lack{border:1.5px solid #B9BEC4}
+.seg{display:flex;border:1px solid #E4E9EF;border-radius:999px;padding:2px;flex:none}
+.sg{all:unset;cursor:pointer;height:30px;line-height:30px;padding:0 14px;border-radius:999px;font-size:14px;color:#60666D}
+.sg.on{background:#17191C;color:#FFFFFF}
+.tab{all:unset;cursor:pointer;height:44px;line-height:44px;font-size:14px;color:#60666D;border-top:1px solid transparent;margin-top:-1px}
+.tab.on{color:#17191C;font-weight:500;border-top-color:#17191C}
+.ltab{all:unset;cursor:pointer;height:40px;line-height:40px;font-size:14px;color:#60666D;border-bottom:1px solid transparent}
+.ltab.on{color:#17191C;font-weight:500;border-bottom-color:#17191C}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F3F4F5}
+.lrow{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px}
+.lrow.hit{background:#F3F4F5}
+.prj{all:unset;cursor:pointer;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%}
+.prj:hover{background:#F3F4F5}
+.prj.on{background:#F3F4F5}
+.pimg{width:64px;height:40px;object-fit:cover;border-radius:6px;flex:none}
+.step{font-size:14px;color:#B9BEC4}
+.step.on{color:#17191C;font-weight:500}
+.step.past{color:#60666D}
+.bub{max-width:340px;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.6}
+.bub.ai{background:#F3F4F5;color:#17191C;align-self:flex-start}
+.bub.me{background:#17191C;color:#FFFFFF;align-self:flex-end}
+.slot{background:#F3F4F5;border-radius:8px;flex:none}
+.pchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E4E9EF;border-radius:12px}
+.ptag{font-size:14px;color:#60666D}
+.ptag.give{color:#2F55D4}
+.gimg{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:8px}
+.dimg{width:100%;height:100%;display:block;object-fit:cover}
+.dimg.fit{object-fit:contain}
+.veil{position:absolute;inset:0;z-index:20;background:rgba(23,25,28,.55);display:flex;align-items:center;justify-content:center}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:440px;background:#FFFFFF;z-index:30;border-left:1px solid #E4E9EF;box-shadow:-12px 0 32px rgba(23,25,28,.08);display:flex;flex-direction:column}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#FFFFFF;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px">
+
+<aside class="side" aria-label="主导航">
+  <div class="logo"><span class="hand full" style="font-size:30px">婆婆纳</span><span class="hand mini" style="font-size:28px">婆</span></div>
+  <nav style="margin:auto 0;display:flex;flex-direction:column;gap:4px">
+    <button class="{{n.feed}}" onClick="{{go.feed}}" aria-label="社区"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span class="lb">社区</span></button>
+    <button class="{{n.make}}" onClick="{{go.make}}" aria-label="做"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"></path><path d="M12.5 7.5l4 4"></path></svg><span class="lb">做</span></button>
+    <button class="{{n.me}}" onClick="{{go.me}}" aria-label="我的"><span class="av"></span><span class="lb">我的</span></button>
+    <div style="height:16px"></div>
+    <button class="up" onClick="{{go.up}}" aria-label="传旧物"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg><span class="lb">传旧物</span></button>
+  </nav>
+  <button class="nv" aria-label="更多"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="lb">更多</span></button>
+</aside>
+
+<main class="main">
+
+  <sc-if value="{{v.feed}}" hint-placeholder-val="{{true}}">
+    <div style="width:1080px;margin:0 auto;padding:32px 0 80px">
+      <div style="display:flex;gap:8px;margin-bottom:28px">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+          <button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px">
+        <sc-for list="{{feed}}" as="p" hint-placeholder-count="6">
+          <button class="card" onClick="{{p.open}}">
+            <img class="cimg" src="{{p.img}}" alt="{{p.name}}">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span class="nm">{{p.name}}</span>
+              <span class="sub">{{p.by}} · {{p.ago}}</span>
+              <span class="{{p.stCls}}">{{p.status}}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.make}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;height:900px">
+      <div style="width:300px;flex:none;border-right:1px solid #E4E9EF;padding:32px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:16px;font-weight:500;padding:0 10px 16px">在做的</div>
+        <sc-for list="{{projs}}" as="r" hint-placeholder-count="3">
+          <button class="{{r.cls}}" onClick="{{r.pick}}">
+            <img class="pimg" src="{{r.img}}" alt="{{r.name}}">
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+              <span style="font-size:14px;font-weight:500">{{r.name}}</span>
+              <span class="{{r.stCls}}">{{r.stage}}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex:1;display:flex;gap:32px;padding:32px 40px;box-sizing:border-box;min-width:0">
+        <div style="width:560px;flex:none;display:flex;flex-direction:column;gap:16px">
+          <img class="gimg" src="{{pj.img}}" alt="{{pj.name}}">
+          <div style="display:flex;gap:20px">
+            <sc-for list="{{pj.steps}}" as="s" hint-placeholder-count="4">
+              <span class="{{s.cls}}">{{s.label}}</span>
+            </sc-for>
+          </div>
+          <div style="font-size:20px;font-weight:500">{{pj.name}}</div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{pj.parts}}" as="m" hint-placeholder-count="4">
+              <div class="row" style="padding:8px 0">
+                <span class="{{m.dot}}"></span>
+                <span style="font-size:14px;flex:1">{{m.short}}<span class="sub">　{{m.line}}</span></span>
+                <span class="{{m.tagCls}}">{{m.tag}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;min-width:0;border:1px solid #E4E9EF;border-radius:16px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #E4E9EF">
+            <div data-picture-slot style="width:32px;height:32px;border-radius:50%;background:#E4E9EF;flex:none"></div>
+            <span style="font-size:14px;font-weight:500">婆婆纳设计师</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto">
+            <sc-for list="{{pj.chat}}" as="b" hint-placeholder-count="3">
+              <div class="{{b.cls}}">{{b.text}}</div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap">
+            <sc-for list="{{pj.quick}}" as="q" hint-placeholder-count="3">
+              <button class="pill sm" onClick="{{q.say}}">{{q.label}}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid #E4E9EF">
+            <sc-if value="{{pj.isDone}}" hint-placeholder-val="{{false}}">
+              <button class="{{pj.postCls}}" onClick="{{pj.post}}">{{pj.postLabel}}</button>
+            </sc-if>
+            <sc-if value="{{pj.needFill}}" hint-placeholder-val="{{true}}">
+              <button class="blue" onClick="{{pj.fill}}">{{pj.fillLabel}}</button>
+              <span class="sub">材料齐了再动手</span>
+            </sc-if>
+            <sc-if value="{{pj.ready}}" hint-placeholder-val="{{false}}">
+              <button class="blue">自己做 · 看步骤</button>
+              <button class="pill">工坊代做 · ¥68</button>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.me}}" hint-placeholder-val="{{false}}">
+    <div style="width:935px;margin:0 auto;padding:40px 0 80px">
+      <div style="display:flex;gap:56px;align-items:center;padding:0 40px 40px">
+        <div data-picture-slot style="width:120px;height:120px;border-radius:50%;background:#E4E9EF;flex:none"></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:16px;align-items:center"><span style="font-size:20px">[昵称]</span><button class="pill sm" onClick="{{lib.openGive}}">用积分换</button></div>
+          <div style="display:flex;gap:32px;font-size:16px"><span><b style="font-weight:500">{{me.points}}</b> 积分</span><span><b style="font-weight:500">{{me.given}}</b> 件送出去了</span><span><b style="font-weight:500">{{me.made}}</b> 件做好了</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:56px;justify-content:center;border-top:1px solid #E4E9EF">
+        <button class="{{me.tItems}}" onClick="{{me.toItems}}">我的旧物</button>
+        <button class="{{me.tMade}}" onClick="{{me.toMade}}">做过的</button>
+      </div>
+      <sc-if value="{{me.showItems}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;flex-direction:column;gap:32px;padding-top:28px">
+          <sc-for list="{{me.items}}" as="it" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:16px;font-weight:500">{{it.name}}</span><span class="sub">{{it.when}}</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+                <sc-for list="{{it.parts}}" as="pt" hint-placeholder-count="5">
+                  <div class="pchip">
+                    <div class="slot" data-picture-slot style="width:40px;height:40px"></div>
+                    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                      <span style="font-size:14px">{{pt.name}}</span>
+                      <span class="{{pt.cls}}">{{pt.state}}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <button class="pill" style="align-self:flex-start" onClick="{{go.up}}">再传一件</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{me.showMade}}" hint-placeholder-val="{{false}}">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:28px">
+          <sc-for list="{{me.madeGrid}}" as="g" hint-placeholder-count="1">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <img class="gimg" src="{{g.img}}" alt="{{g.name}}">
+              <span class="nm">{{g.name}}</span>
+              <button class="{{g.postCls}}" style="align-self:flex-start" onClick="{{g.post}}">{{g.postLabel}}</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+</main>
+
+<sc-if value="{{v.det}}" hint-placeholder-val="{{false}}">
+  <div class="veil">
+    <div style="width:1120px;height:680px;background:#FFFFFF;border-radius:16px;display:flex;overflow:hidden;position:relative">
+      <div style="width:640px;flex:none;position:relative;background:#EFF2F8">
+        <img class="{{det.imgCls}}" src="{{det.img}}" alt="{{det.name}}">
+        <sc-if value="{{det.hasApart}}" hint-placeholder-val="{{true}}">
+          <div class="seg" style="position:absolute;right:20px;bottom:20px;background:#FFFFFF">
+            <button class="{{det.wCls}}" onClick="{{det.toWhole}}">合上</button>
+            <button class="{{det.aCls}}" onClick="{{det.toApart}}">拆开</button>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;padding:28px 32px;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:22px;font-weight:500">{{det.name}}</span>
+            <span class="sub">{{det.by}}</span>
+          </div>
+          <button class="x" onClick="{{det.close}}" aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191C" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:22px">
+          <span class="sub">用来</span><span style="font-size:15px">{{det.use}}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px">
+          <span class="sub">样子</span><span style="font-size:15px">{{det.look}}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:22px">
+          <span class="sub">用到的</span><span class="sub">{{det.keep}}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;flex:1">
+          <sc-for list="{{det.parts}}" as="m" hint-placeholder-count="4">
+            <div class="row">
+              <span class="{{m.dot}}"></span>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span style="font-size:15px">{{m.short}}</span>
+                <span class="sub">{{m.line}}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+                <span class="{{m.tagCls}}">{{m.tag}}</span>
+                <sc-if value="{{m.canGet}}" hint-placeholder-val="{{false}}"><button class="blink" onClick="{{m.get}}">{{m.getLabel}}</button></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;padding-top:16px">
+          <sc-if value="{{det.canMake}}" hint-placeholder-val="{{true}}"><button class="blue" onClick="{{det.start}}">开始做</button></sc-if>
+          <sc-if value="{{det.notYet}}" hint-placeholder-val="{{false}}"><button class="blue" onClick="{{det.find}}">{{det.findLabel}}</button></sc-if>
+          <button class="pill" onClick="{{det.tweak}}">按我的旧物改</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{v.up}}" hint-placeholder-val="{{false}}">
+  <div class="veil">
+    <div style="width:880px;background:#FFFFFF;border-radius:16px;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:20px;font-weight:500">传旧物</span>
+        <button class="x" onClick="{{up.close}}" aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191C" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <sc-if value="{{up.pick}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:360px;border:1px dashed #B9BEC4;border-radius:16px">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#60666D" stroke-width="1.4" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+          <span style="font-size:16px">拍一张整件旧物，或者选一张照片</span>
+          <span class="sub">旧手机、旧耳机、穿不下的衣服、小时候的玩具都行</span>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="pill" onClick="{{up.phone}}">试试：旧手机</button>
+            <button class="pill" onClick="{{up.jeans}}">试试：旧牛仔裤</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{up.parts}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:28px">
+          <div class="slot" data-picture-slot style="width:260px;height:340px;border-radius:12px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+            <span style="font-size:16px">认出来是<b style="font-weight:500">{{up.item}}</b>，能拆出 {{up.count}} 样</span>
+            <span class="sub" style="margin-top:4px">要用的留着，用不上的送出去，有人拿走一样你得积分</span>
+            <div style="display:flex;flex-direction:column;margin-top:12px">
+              <sc-for list="{{up.rows}}" as="u" hint-placeholder-count="5">
+                <div class="row" style="align-items:center">
+                  <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <span style="font-size:15px">{{u.name}}</span>
+                    <span class="sub">{{u.note}}</span>
+                  </div>
+                  <sc-if value="{{u.choose}}" hint-placeholder-val="{{true}}">
+                    <div class="seg">
+                      <button class="{{u.kCls}}" onClick="{{u.keep}}">留着</button>
+                      <button class="{{u.gCls}}" onClick="{{u.give}}">送出去</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{u.fixed}}" hint-placeholder-val="{{false}}"><span class="sub">{{u.fixedLabel}}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;border-top:1px solid #E4E9EF;padding-top:16px">
+          <img src="{{up.workImg}}" alt="{{up.workName}}" style="width:96px;height:60px;object-fit:cover;border-radius:6px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+            <span class="sub">用它能做</span>
+            <button class="blink" style="color:#17191C;font-size:15px" onClick="{{up.openWork}}">{{up.workName}}</button>
+          </div>
+          <span class="sub">{{up.sum}}</span>
+          <button class="blue" onClick="{{up.done}}">好了</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{v.lib}}" hint-placeholder-val="{{false}}">
+  <div style="position:absolute;inset:0;z-index:25;background:rgba(23,25,28,.25)" onClick="{{lib.close}}"></div>
+  <aside class="drawer" aria-label="材料库">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:24px 24px 8px">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:18px;font-weight:500">材料库</span><span class="sub">你有 {{lib.points}} 积分</span></div>
+      <button class="x" onClick="{{lib.close}}" aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191C" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div style="display:flex;gap:24px;padding:0 24px;border-bottom:1px solid #E4E9EF">
+      <sc-for list="{{lib.tabs}}" as="t" hint-placeholder-count="3">
+        <button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:12px 10px">
+      <sc-for list="{{lib.rows}}" as="l" hint-placeholder-count="5">
+        <div class="{{l.cls}}">
+          <div class="slot" data-picture-slot style="width:56px;height:56px"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font-size:15px">{{l.name}}</span>
+            <span class="sub">{{l.from}}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span style="font-size:14px">{{l.cost}}</span>
+            <button class="{{l.btnCls}}" onClick="{{l.take}}">{{l.btn}}</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </aside>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const B = '/_blob/';
+const IMG = {
+  murmur: B + 'ca1fcf0442f87f3afb601dd690d8eda8', amber: B + '3e9d8213ae03d9a20b73ed3e208c465e',
+  woven: B + 'b2dabb38877f375b9057934d2aee8928', toy: B + '3fe7c67e54abe649d9aaab08e6e79b9b',
+  murmurW: B + 'b023544d5cb6ad3c67327f4fc7c4eb3d', murmurA: B + 'f26fc98c249d7a7061f9ce4be30c8f4b',
+  amberW: B + '774892259e0e5d1b1acd06d7ebf8cba5', amberA: B + 'cfe440459303838c14bfb30fea91d7a0',
+  toyW: B + '08d762a92033a22f8f92e77ee7e76628', toyA: B + 'c808499e34b17dafaf35f5a95fb216af',
+  wovenA: B + 'aa062df5bed6524318a209888a5f4612'
+};
+// 你已经传过的整件旧物
+const OWN = { phone: '旧手机', headphone: '旧耳机' };
+// 材料库：别人送的、品牌余料、3D 打印
+const LIB = {
+  give: [
+    { id: 'jeans', name: '旧牛仔裤', from: '阿梨送的 · 同城', pts: 30 },
+    { id: 'robot', name: '铁皮玩具', from: '老周送的 · 同城', pts: 40 },
+    { id: 'base', name: '水磨石底座', from: '小林用瓶盖压的', pts: 20 },
+    { id: 'screen', name: '手机屏幕', from: '小满拆旧手机剩的', pts: 10 },
+    { id: 'band', name: '耳机头梁', from: '桃子拆旧耳机剩的', pts: 10 }
+  ],
+  brand: [
+    { id: 'flower', name: '婆婆纳压花', from: '花店的余料', pts: 10 },
+    { id: 'glass', name: '玻璃罩', from: '回收药瓶做的', pts: 15 },
+    { id: 'wood', name: '胡桃木边角', from: '家具厂的余料', pts: 15 }
+  ],
+  print: [
+    { id: 'frame', name: '伞骨灯架', from: '3 天寄到', rmb: 12 },
+    { id: 'clip', name: '灯头卡扣', from: '3 天寄到', rmb: 6 },
+    { id: 'stand', name: '手机支架转接件', from: '3 天寄到', rmb: 8 }
+  ]
+};
+const LIBTAB = { jeans: 'give', robot: 'give', base: 'give', flower: 'brand', glass: 'brand', frame: 'print' };
+const findLib = (id) => [...LIB.give, ...LIB.brand, ...LIB.print].find((x) => x.id === id);
+const costOf = (x) => (x.rmb ? '¥' + x.rmb : x.pts + ' 积分');
+const WORKS = {
+  murmur: {
+    name: '旧耳机改的床头灯', need: 'headphone', item: '旧耳机', img: IMG.murmur, whole: IMG.murmurW, apart: IMG.murmurA,
+    use: '床头灯，原来的音量旋钮现在调亮度', look: '耳罩透出暖光，金属头梁弯成灯臂，压在水磨石底座上',
+    parts: [
+      { short: '耳罩', was: '放音乐', now: '亮灯', old: true },
+      { short: '金属头梁', was: '架在头上', now: '撑起灯头', old: true },
+      { short: '音量旋钮', was: '调音量', now: '调亮度', old: true },
+      { short: '水磨石底座', now: '压住灯，不倒', lib: 'base' }
+    ]
+  },
+  amber: {
+    name: '旧手机改的桌面钟', need: 'phone', item: '旧手机', img: IMG.amber, whole: IMG.amberW, apart: IMG.amberA,
+    use: '桌面钟，第一台手机原样留着，不用再担心电池', look: '两片玻璃夹着主板，电池仓换成时钟屏，配一朵压花',
+    parts: [
+      { short: '主板和镜头', was: '在手机里', now: '原样展出', old: true },
+      { short: '电池仓', was: '装电池', now: '是一块时钟屏', old: true },
+      { short: '婆婆纳压花', now: '封在玻璃里', lib: 'flower' },
+      { short: '胡桃木底座', now: '让它立得住', lib: 'wood' }
+    ]
+  },
+  woven: {
+    name: '旧牛仔裤改的小夜灯', need: 'jeans', item: '旧牛仔裤', img: IMG.woven, whole: IMG.woven, apart: IMG.wovenA,
+    use: '小夜灯，后袋能插一张照片', look: '牛仔布做灯罩透出暖光，抽绳一拉就能拆下来洗',
+    parts: [
+      { short: '牛仔裤后袋', was: '装钥匙', now: '插一张照片', old: true },
+      { short: '旧棉布', was: '是衣服', now: '透出暖光', old: true },
+      { short: '伞骨灯架', now: '撑起灯罩', lib: 'frame' }
+    ]
+  },
+  toy: {
+    name: '旧玩具改的微景球', need: 'robot', item: '铁皮玩具', img: IMG.toy, whole: IMG.toyW, apart: IMG.toyA,
+    use: '桌上的摆件，浇点水就能一直绿着', look: '掉漆的铁皮机器人站在苔藓里，罩在玻璃里',
+    parts: [
+      { short: '铁皮机器人', was: '在抽屉里积灰', now: '住进苔藓里', old: true },
+      { short: '玻璃罩', now: '罩住苔藓保湿', lib: 'glass' },
+      { short: '水磨石底座', now: '托住整个球', lib: 'base' }
+    ]
+  }
+};
+const POSTS = [
+  { id: 'a', w: 'murmur', by: '阿梨', ago: '2 小时', img: IMG.murmur },
+  { id: 'b', w: 'amber', by: '周周', ago: '5 小时', img: IMG.amber },
+  { id: 'c', w: 'woven', by: '小满', ago: '昨天', img: IMG.woven },
+  { id: 'd', w: 'toy', by: '老周', ago: '昨天', img: IMG.toy },
+  { id: 'e', w: 'amber', by: '木木', ago: '2 天', img: IMG.amberW },
+  { id: 'f', w: 'murmur', by: '桃子', ago: '3 天', img: IMG.murmurW },
+  { id: 'g', w: 'toy', by: '小林', ago: '4 天', img: IMG.toyW }
+];
+const CAN = (k) => !!OWN[WORKS[k].need];
+// 传旧物：认出来的零件
+const SCAN = {
+  phone: {
+    item: '旧手机', work: 'amber',
+    rows: [
+      { id: 'board', name: '主板和镜头', note: '能用在桌面钟', def: 'keep' },
+      { id: 'bay', name: '电池仓', note: '能用在桌面钟', def: 'keep' },
+      { id: 'screen', name: '屏幕', note: '暂时用不上', def: 'give' },
+      { id: 'shell', name: '外壳', note: '暂时用不上', def: 'give' },
+      { id: 'battery', name: '电池', note: '有鼓包的风险', fixed: '交给回收点' }
+    ]
+  },
+  jeans: {
+    item: '旧牛仔裤', work: 'woven',
+    rows: [
+      { id: 'pocket', name: '后袋', note: '能用在小夜灯', def: 'keep' },
+      { id: 'cloth', name: '裤腿的布', note: '能用在小夜灯', def: 'keep' },
+      { id: 'waist', name: '腰头和扣子', note: '暂时用不上', def: 'give' },
+      { id: 'zip', name: '拉链', note: '暂时用不上', def: 'give' }
+    ]
+  }
+};
+const STEPS = ['改样子', '备料', '动手', '做好了'];
+const PROJ0 = {
+  murmur: { stage: 1, chat: [['ai', '你的旧耳机三样都用得上，只差一个底座压住灯。'], ['me', '底座想要深一点的颜色'], ['ai', '换成了深灰的水磨石，左边是新的样子。']] },
+  amber: { stage: 0, chat: [['ai', '主板和电池仓留着，屏幕那块换成时钟。想要竖着放还是横着放？']] },
+  toy: { stage: 3, chat: [['ai', '做好了。苔藓一周喷一次水就行。']] }
+};
+const QUICK = ['高一点', '换个颜色', '更简单些'];
+class Component extends DCLogic {
+  state = {
+    page: 'feed', only: false, det: '', detBy: '', view: 'whole', lib: '', hit: '', got: {}, points: 120,
+    up: '', keep: {}, given: 3, pj: 'murmur', projs: ['murmur', 'amber', 'toy'], chat: {}, posted: {}, meTab: 'items'
+  };
+  renderVals() {
+    const s = this.state;
+    const set = (o) => () => this.setState(o);
+    const openLib = (tab, hit) => () => this.setState({ lib: tab, hit: hit || '' });
+    const go = {
+      feed: set({ page: 'feed', det: '', up: '' }),
+      make: set({ page: 'make', det: '', up: '' }),
+      me: set({ page: 'me', det: '', up: '' }),
+      up: set({ up: 'pick', det: '', keep: {} })
+    };
+    const n = { feed: s.page === 'feed' ? 'nv on' : 'nv', make: s.page === 'make' ? 'nv on' : 'nv', me: s.page === 'me' ? 'nv on' : 'nv' };
+    const partView = (p, w) => {
+      if (p.old) {
+        const mine = !!OWN[w.need];
+        return {
+          short: p.short, line: '原来' + p.was + '，现在' + p.now,
+          dot: mine ? 'dot mine' : 'dot lack', tag: mine ? '来自你的' + w.item : '要' + w.item,
+          tagCls: mine ? 'ptag give' : 'ptag', canGet: !mine, getLabel: '去材料库找', get: openLib(LIBTAB[w.need] || 'give', w.need)
+        };
+      }
+      const x = findLib(p.lib);
+      const got = !!s.got[p.lib];
+      return {
+        short: p.short, line: '补的料，' + p.now, dot: 'dot add',
+        tag: got ? '已经要了' : x.from + ' · ' + costOf(x), tagCls: 'ptag',
+        canGet: !got, getLabel: '要这件', get: openLib(LIBTAB[p.lib] || 'give', p.lib)
+      };
+    };
+    const feed = POSTS.filter((p) => !s.only || CAN(p.w)).map((p) => {
+      const w = WORKS[p.w];
+      return {
+        name: w.name, by: p.by, ago: p.ago, img: p.img,
+        status: CAN(p.w) ? '你有' + w.item + '，能做' : '差' + w.item,
+        stCls: CAN(p.w) ? 'st can' : 'st',
+        open: set({ det: p.w, detBy: p.by, view: 'whole' })
+      };
+    });
+    let det = { close: set({ det: '' }) };
+    if (s.det) {
+      const w = WORKS[s.det];
+      const can = CAN(s.det);
+      const startProj = () => this.setState({ page: 'make', det: '', pj: s.det, projs: s.projs.includes(s.det) ? s.projs : [s.det, ...s.projs] });
+      det = {
+        ...det, name: w.name, by: s.detBy + ' 做的', use: w.use, look: w.look,
+        img: s.view === 'apart' ? w.apart : w.whole, imgCls: s.view === 'apart' || w.whole !== w.img ? 'dimg fit' : 'dimg', hasApart: w.apart !== w.whole,
+        wCls: s.view === 'whole' ? 'sg on' : 'sg', aCls: s.view === 'apart' ? 'sg on' : 'sg',
+        toWhole: set({ view: 'whole' }), toApart: set({ view: 'apart' }),
+        keep: w.parts.filter((p) => p.old).length + ' 处来自' + w.item,
+        parts: w.parts.map((p) => partView(p, w)),
+        canMake: can, notYet: !can, start: startProj, tweak: startProj,
+        findLabel: '去材料库找' + w.item, find: openLib(LIBTAB[w.need] || 'give', w.need)
+      };
+    }
+    // 做
+    const pk = s.pj;
+    const pw = WORKS[pk];
+    const p0 = PROJ0[pk] || { stage: 0, chat: [['ai', '从你的' + pw.item + '开始。想先改哪里？']] };
+    const libLeft = pw.parts.filter((p) => !p.old && !s.got[p.lib]);
+    const stage = p0.stage === 1 && !libLeft.length ? 2 : p0.stage;
+    const chat = [...p0.chat, ...(s.chat[pk] || [])].map(([who, text]) => ({ cls: 'bub ' + who, text }));
+    const firstLeft = libLeft[0];
+    const isDone = stage === 3;
+    const pj = {
+      name: pw.name, img: pw.img, chat,
+      steps: STEPS.map((label, i) => ({ label, cls: i === stage ? 'step on' : i < stage ? 'step past' : 'step' })),
+      parts: pw.parts.map((p) => partView(p, pw)),
+      quick: QUICK.map((label) => ({
+        label,
+        say: () => this.setState({ chat: { ...s.chat, [pk]: [...(s.chat[pk] || []), ['me', label], ['ai', '好，按「' + label + '」改了一版，左边是新的样子。']] } })
+      })),
+      isDone, needFill: !isDone && !!firstLeft, ready: !isDone && !firstLeft,
+      fillLabel: firstLeft ? '去要' + firstLeft.short : '',
+      fill: firstLeft ? openLib(LIBTAB[firstLeft.lib] || 'give', firstLeft.lib) : () => {},
+      postLabel: s.posted[pk] ? '已发到社区' : '发到社区', postCls: s.posted[pk] ? 'pill done' : 'blue',
+      post: set({ posted: { ...s.posted, [pk]: true } })
+    };
+    const projs = s.projs.map((k) => {
+      const w = WORKS[k];
+      const st = (PROJ0[k] || { stage: 0 }).stage;
+      const left = w.parts.filter((p) => !p.old && !s.got[p.lib]);
+      const realSt = st === 1 && !left.length ? 2 : st;
+      const label = realSt === 1 ? '备料 · 差' + left.map((p) => p.short).join('、') : STEPS[realSt];
+      return { name: w.name, img: w.img, stage: label, stCls: realSt === 3 ? 'st can' : 'st', cls: k === pk ? 'prj on' : 'prj', pick: set({ pj: k }) };
+    });
+    // 材料库
+    const tabs = [['give', '别人送的'], ['brand', '品牌余料'], ['print', '3D 打印']];
+    const lib = {
+      points: s.points, close: set({ lib: '', hit: '' }), openGive: openLib('give'),
+      tabs: tabs.map(([k, label]) => ({ label, cls: s.lib === k ? 'ltab on' : 'ltab', pick: set({ lib: k }) })),
+      rows: (LIB[s.lib] || []).map((x) => {
+        const got = !!s.got[x.id];
+        return {
+          name: x.name, from: x.from, cost: costOf(x), cls: x.id === s.hit ? 'lrow hit' : 'lrow',
+          btn: got ? '已要' : x.rmb ? '下单' : '要这件', btnCls: got ? 'pill sm done' : 'pill sm',
+          take: got ? () => {} : () => this.setState({ got: { ...s.got, [x.id]: true }, points: x.pts ? s.points - x.pts : s.points })
+        };
+      })
+    };
+    // 传旧物
+    let up = { close: set({ up: '' }), pick: s.up === 'pick', parts: s.up === 'phone' || s.up === 'jeans', phone: set({ up: 'phone' }), jeans: set({ up: 'jeans' }) };
+    if (up.parts) {
+      const sc = SCAN[s.up];
+      const choice = (r) => s.keep[r.id] || r.def;
+      const giveN = sc.rows.filter((r) => !r.fixed && choice(r) === 'give').length;
+      up = {
+        ...up, item: sc.item, count: sc.rows.length,
+        rows: sc.rows.map((r) => ({
+          name: r.name, note: r.note, choose: !r.fixed, fixed: !!r.fixed, fixedLabel: r.fixed || '',
+          kCls: choice(r) === 'keep' ? 'sg on' : 'sg', gCls: choice(r) === 'give' ? 'sg on' : 'sg',
+          keep: set({ keep: { ...s.keep, [r.id]: 'keep' } }), give: set({ keep: { ...s.keep, [r.id]: 'give' } })
+        })),
+        workImg: WORKS[sc.work].img, workName: WORKS[sc.work].name,
+        openWork: set({ up: '', det: sc.work, detBy: '婆婆纳', view: 'whole' }),
+        sum: giveN ? giveN + ' 样放进材料库' : '都留着自己用',
+        done: set({ up: '', page: 'me', meTab: 'items', given: s.given + giveN })
+      };
+    }
+    // 我的
+    const me = {
+      points: s.points, given: s.given, made: 1,
+      tItems: s.meTab === 'items' ? 'tab on' : 'tab', tMade: s.meTab === 'made' ? 'tab on' : 'tab',
+      toItems: set({ meTab: 'items' }), toMade: set({ meTab: 'made' }),
+      showItems: s.meTab === 'items', showMade: s.meTab === 'made',
+      items: [
+        { name: '旧手机', when: '12 月 10 日传的', parts: [
+          { name: '主板和镜头', state: '留着 · 在做桌面钟', cls: 'ptag' },
+          { name: '电池仓', state: '留着 · 在做桌面钟', cls: 'ptag' },
+          { name: '屏幕', state: '小满拿走了 · +10 积分', cls: 'ptag give' },
+          { name: '外壳', state: '在材料库，还没人要', cls: 'ptag' },
+          { name: '电池', state: '交给回收点了', cls: 'ptag' }
+        ] },
+        { name: '旧耳机', when: '12 月 8 日传的', parts: [
+          { name: '耳罩', state: '留着 · 在做床头灯', cls: 'ptag' },
+          { name: '金属头梁', state: '留着 · 在做床头灯', cls: 'ptag' },
+          { name: '音量旋钮', state: '留着 · 在做床头灯', cls: 'ptag' },
+          { name: '耳机线', state: '阿梨拿走了 · +10 积分', cls: 'ptag give' },
+          { name: '充电盒', state: '老周拿走了 · +10 积分', cls: 'ptag give' }
+        ] }
+      ],
+      madeGrid: [{ name: WORKS.toy.name, img: WORKS.toy.img, postLabel: s.posted.toy ? '已发到社区' : '发到社区', postCls: s.posted.toy ? 'pill sm done' : 'pill sm', post: set({ posted: { ...s.posted, toy: true } }) }]
+    };
+    return {
+      n, go, det, pj, projs, lib, up, me,
+      v: { feed: s.page === 'feed', make: s.page === 'make', me: s.page === 'me', det: !!s.det, up: !!s.up, lib: !!s.lib },
+      chips: [
+        { label: '全部', cls: s.only ? 'chip' : 'chip on', pick: set({ only: false }) },
+        { label: '我能做的', cls: s.only ? 'chip on' : 'chip', pick: set({ only: true }) }
+      ],
+      feed
+    };
+  }
+}
+</script>
+</body>
+</html>

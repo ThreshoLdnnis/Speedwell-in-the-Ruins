@@ -1,0 +1,96 @@
+:root{--leaf:#29644e;--leaf-line:#a8c3ae}
+.box-room{padding-top:110px}
+.box-guide{top:-32px}
+.box-guide .green-record{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 9px;color:var(--leaf);font:16px/1.4 var(--sans)}
+.green-record strong{font-weight:500}
+.green-record span{padding-right:14px;border-right:1px solid var(--leaf-line)}
+.green-record svg{rotate:-8deg}
+.box-guide #selectionHint{font:19px/1.5 var(--hand)}
+.box-guide div:not(.green-record){margin-top:4px;font-size:14px}
+.box-room #shelf{height:min(54svh,510px,max(218px,100svh - 377px))}
+.add-label{position:absolute;white-space:nowrap;left:100%;margin-left:6px;align-self:center;color:var(--blue);font:16px var(--hand);pointer-events:none}
+#order[aria-pressed=true] svg{rotate:-6deg}
+#order[aria-pressed=true]{border-radius:12px;background:#e9eef9}
+#add{display:flex;width:auto;gap:4px;font:18px var(--hand);white-space:nowrap}
+#add svg{width:32px}
+#sources{gap:26px}
+#passport{position:fixed;padding:0;color:var(--ink);background:#fffef9 url('/gallery/paper.svg');width:min(776px,94vw);max-height:92dvh;border:1.25px solid #50665c;border-radius:8px 6px 10px 5px;box-shadow:0 14px 52px #1c322522}
+#passport::backdrop{background:#212e2844;backdrop-filter:blur(5px)}
+.passport-sheet{position:relative;display:grid;grid-template-columns:44% 56%;min-height:458px}
+#closePass{display:grid;place-items:center;position:absolute;right:10px;top:9px;font:28px/1 var(--sans);width:37px;height:37px;z-index:2}
+#closePass:hover{color:var(--blue)}
+.identity{background:#e3efe185;border-right:1px dashed var(--leaf-line);padding:30px 28px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--leaf)}
+.pass-title{width:100%;display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--leaf-line);font:25px/1.4 var(--hand)}
+.pass-title small{font:14px ui-monospace,monospace;letter-spacing:.07em}
+#passImage{width:90%;height:244px;min-height:0;margin:auto;object-fit:contain;padding:18px 4px;mix-blend-mode:multiply;rotate:-5deg}
+#passName{font:36px/1.5 var(--hand);letter-spacing:.05em}
+#origin{margin-top:5px;font:13px/1.5 var(--sans)}
+.pass-detail{padding:36px 36px 30px;font:16px/1.7 var(--sans);text-align:left;display:flex;flex-direction:column}
+.pass-detail label[for],.pass-detail h3{display:block;color:var(--leaf);font:21px/1.5 var(--hand)}
+.pass-detail h3{margin-top:16px}
+#myNote{width:100%;box-sizing:border-box;resize:vertical;padding:4px 0;min-height:90px;font:16px/28px var(--hand);color:inherit;background:repeating-linear-gradient(transparent 0 27px,#b9c8b999 27px 28px) 0 4px;border:none;border-radius:0;user-select:text}
+#myNote::placeholder{color:#70766f}
+#savedNote{font-size:12px;color:#647069;margin-top:3px}
+#passPlans{max-height:94px;overflow:auto}
+#passPlans a{display:block;width:fit-content;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.reuse-check{display:flex;gap:8px;align-items:center;cursor:pointer;margin:20px 0 24px;font-size:15px;color:var(--leaf)}
+.reuse-check input{width:19px;height:19px;accent-color:var(--leaf);margin:0}
+.pass-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid #ced7ca}
+.pass-actions button{min-height:42px;color:var(--blue);font:18px var(--hand)}
+#passDesign{background:var(--blue);color:white;padding:8px 18px;border-radius:51% 48% 55% 48%/16% 20% 16% 14%;rotate:-1.2deg}
+@media(prefers-reduced-motion:no-preference){
+ #passport[open]{animation:pass-in .24s ease-out}
+ @keyframes pass-in{from{opacity:0;transform:translateY(14px) rotate(-1deg)}}
+ #passDesign:hover{rotate:1deg}
+}
+@media(max-width:780px){
+ .box-room{padding-top:91px}
+ .box-guide{top:-25px}
+ .box-guide .green-record{font-size:13px;gap:7px;margin-bottom:6px}
+ .green-record span{padding-right:7px}
+ .green-record svg{width:25px;height:24px}
+ .box-guide #selectionHint{font-size:16px}
+ .box-guide div:not(.green-record){font-size:13px}
+ .box-room #shelf{height:min(55svh,480px,max(194px,100svh - 354px))}
+ .box-actions #add{font-size:15px;padding:2px}
+ #order{padding:4px;width:36px}
+ #add svg{width:22px}
+ #sources{gap:8px}
+ .add-label{font-size:12px;margin-left:1px}
+ .pass-detail{padding:34px 24px 24px}
+}
+@media(max-width:640px){
+ .passport-sheet{grid-template-columns:1fr}
+ .identity{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr auto;column-gap:12px;padding:15px 20px 19px;border:0;border-bottom:1px dashed var(--leaf-line)}
+ .pass-title{grid-column:span 2;font-size:21px;padding:0 39px 7px 0}
+ #passImage{grid-row:2/4;height:127px;width:100%;padding:15px 0 0}
+ #passName{font-size:28px;align-self:end}
+ #origin{align-self:start;padding-bottom:22px;font-size:12px}
+ .pass-detail{padding:14px 20px 18px;font-size:15px}
+ .pass-detail label[for],.pass-detail h3{font-size:19px}
+ .pass-detail h3{margin-top:10px}
+ #myNote{height:64px;min-height:64px}
+ .reuse-check{margin:13px 0 14px;font-size:14px}
+ .pass-actions button{font-size:16px}
+ #passDesign{padding:7px 10px}
+}
+@media(max-width:420px){
+ #order{width:32px;padding:2px}
+ .box-actions #add span{font-size:14px}
+ #proceed{font-size:15px}
+ .box-guide .green-record{font-size:12px;gap:5px}
+ .green-record span{padding-right:5px}
+ .add-label{left:50%;top:40px;translate:-50%}
+}
+@media(max-height:560px) and (orientation:landscape){.box-room{padding-top:98px}.box-guide{top:-30px}.green-record svg{height:18px}}
+
+#passPlans{display:flex;flex-wrap:wrap;gap:4px 18px}
+#passPlans a{font:16px/1.65 var(--hand);white-space:nowrap}
+.pass-detail .reuse-check{margin-bottom:4px}
+#reuseDetails{margin-bottom:16px}
+#weightHint{display:block;font:13px/1.5 var(--sans);color:#647069}
+#secondLife,#reuseGrams{background:transparent;border:0;border-bottom:1px solid var(--leaf-line);font:16px/1.7 var(--hand);padding:2px 0;color:var(--leaf);user-select:text}
+#secondLife{width:100%}
+.weight-row{display:flex;align-items:baseline;gap:8px;margin:6px 0;font-size:15px;color:var(--leaf)}
+#reuseGrams{width:6em;text-align:center;min-width:0}
+@media(max-width:640px){#passPlans{column-gap:12px}#passPlans a{font-size:15px}}

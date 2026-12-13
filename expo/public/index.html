@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="description" content="哪怕不会画图、不懂工艺，你也能和 AI 设计师一起，把家里积灰的旧物设计成值得收藏的作品。">
+  <meta name="theme-color" content="#fafbfc">
+  <link rel="preload" href="/objects/wordmark.svg" as="image">
+  <link rel="preload" href="/objects/press.jpg" as="image">
+  <script type="module" src="/shared/visit.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>废墟里的婆婆纳</title>
+  <link rel="icon" href="objects/mark-29d.svg">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="author" href="/credits.html">
+  <script type="module" src="home.js"></script>
+  <script type="module" src="flower.js"></script>
+  <script type="module" src="meadow.js"></script>
+</head>
+<body data-layout="3">
+  <nav aria-label="主导航">
+    <img class="mark" src="objects/mark-29d.svg" alt="">
+    <a data-page="gallery" href="/gallery/" title="找灵感">找灵感</a>
+    <a data-page="box" href="/box/" title="我的百宝箱">我的百宝箱</a>
+    <a data-page="make" href="/make/?from=navigation#studio" title="一起设计">一起设计</a>
+    <a data-page="mine" href="/mine/" title="我的作品">我的作品</a>
+    <div class="intro-piece">
+      <p class="boarding-note purpose">让家里积灰的旧物<br>变成你的收藏品</p>
+      <div class="study" aria-hidden="true"></div>
+    </div>
+  </nav>
+  <main>
+    <div class="brand">废墟里的婆婆纳</div>
+    <a class="try-box" href="/box/">
+      <img src="objects/ground.webp" alt="">
+      <span class="boarding-note">没带旧物？<br>试试百宝箱里的耳机 ↗</span>
+    </a>
+    <button class="pressed-flower" type="button" aria-label="拨动婆婆纳">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <clipPath id="petals">
+          <path d="M502 303Q550 202 662 168Q721 153 773 229C849 295 824 419 681 470C830 524 750 679 681 695C583 720 550 620 514 565L504 618L510 650L506 780L493 864L478 859L494 775L491 632L450 629L479 567C419 717 337 737 250 639C175 549 284 479 343 466C170 439 148 284 277 199Q364 140 403 151C462 158 491 259 502 303Z"/>
+        </clipPath>
+        <image href="objects/press.jpg" width="1024" height="1024" clip-path="url(#petals)"/>
+      </svg>
+    </button>
+    <h1 class="hero">
+      <button class="welcome" type="button" aria-label="Welcome! 进入旧物选择" hidden>
+        <svg viewBox="0 0 260 48" aria-hidden="true" fill="currentColor">
+          <path d="M3 7h5l6.3 28L22 7h4.3L34 35l7-27h4.7L36 43h-4L24 15l-8 28h-4z"/>
+          <g><path transform="rotate(8 58 36)" d="M64.1 39.3C62 44.7 51.6 43.7 51.6 35.9C51.6 26.7 63.6 26.4 63.6 35.8H52" fill="none" stroke="currentColor" stroke-width="2.55"/></g>
+          <path d="M73 18h3.5l.8 25h-3.5z"/>
+          <path d="M107 24.5C103.8 14.6 88.9 16.7 88.9 30.4S104 44.2 107.2 35.8" fill="none" stroke="currentColor" stroke-width="4"/>
+          <circle cx="134" cy="26.4" r="14.3" stroke="currentColor" stroke-width="5.4" fill="none"/>
+          <path d="M161 16h4.6v3.3c4.1-5.6 12.4-5.2 15.8.3C187 12.1 199 14.2 199 24v19h-4.6V25c0-7.7-11.7-7.7-11.7.7V43h-4.6V25c0-7.8-12.5-7.6-12.5 1v17H161z"/>
+          <g><path transform="rotate(12 222 30)" d="M232 36C230 44.5 212 44.6 212 30C212 13.8 231.8 13.3 231.8 29H212" fill="none" stroke="currentColor" stroke-width="4.6"/></g>
+          <path d="M250.6 4.3l5.6 1-6.6 27.5-3.6-.6zM250.5 40a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0"/>
+        </svg>
+      </button>
+      <button class="turn" type="button" title="换一件旧物">
+        <span class="noun">旧耳机</span>
+        <span class="photo"><img src="box/objects/headphone.webp" alt="" draggable="false"></span>
+      </button>
+      <a class="question" href="/gallery/?show=G2">
+        <span class="phrase"><span>能</span><span>做</span><span>什</span><span>么</span><span class="punctuation">？</span></span>
+        <svg class="plain-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg>
+        <svg class="bang-arrow" viewBox="0 0 26 46" aria-hidden="true">
+          <path d="M13 1 25 14l-3.4 3.1-5.9-6.6-.9 21.4h-3.6l-.9-21.4-5.9 6.6L1 14Z"/>
+          <circle cx="13" cy="40" r="3.4"/>
+        </svg>
+      </a>
+    </h1>
+    <a class="treasure" href="/box/" aria-label="打开我的百宝箱">
+      <div class="pile" aria-hidden="true"></div>
+    </a>
+  </main>
+</body>
+</html>

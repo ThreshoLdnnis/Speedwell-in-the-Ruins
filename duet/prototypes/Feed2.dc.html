@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>M 婆婆纳 Home 瀑布流和卡片</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.side{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;border-right:1px solid #E4E9EF;padding:28px 12px 20px;display:flex;flex-direction:column;background:#FFFFFF;z-index:5;overflow:hidden;transition:width .18s ease}
+.side:hover{width:244px;box-shadow:8px 0 24px rgba(23,25,28,.06)}
+.main{position:absolute;left:72px;right:0;top:0;bottom:0;overflow-y:auto;background:#FFFFFF}
+.logo{height:56px;display:flex;align-items:center;padding:0 12px}
+.logo .full{display:none;white-space:nowrap}
+.side:hover .logo .full{display:inline}
+.side:hover .logo .mini{display:none}
+.nv{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:16px;height:52px;padding:0 12px;border-radius:12px;font-size:16px;color:#17191C}
+.nv:hover{background:#F3F4F5}
+.nv svg{flex:none}
+.nv.on{font-weight:500}
+.nv.on svg{stroke-width:2.2}
+.lb{display:none;white-space:nowrap}
+.side:hover .lb{display:inline}
+.av{width:26px;height:26px;border-radius:50%;background:#E4E9EF;box-sizing:border-box;flex:none}
+.nv.on .av{border:1px solid #17191C}
+.chip{all:unset;cursor:pointer;box-sizing:border-box;height:36px;line-height:34px;padding:0 16px;border:1px solid #E4E9EF;border-radius:999px;font-size:14px;color:#60666D;white-space:nowrap}
+.chip.on{border-color:#17191C;color:#17191C;font-weight:500}
+.search{flex:1;height:44px;border-radius:999px;background:#F3F4F5;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:15px;color:#60666D}
+.masonry{column-count:4;column-gap:20px}
+.pin{break-inside:avoid;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pfr{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#F3F4F5}
+.pfr img{width:100%;display:block;object-fit:cover}
+.tall{aspect-ratio:3/4}.sq{aspect-ratio:1/1}.wide{aspect-ratio:4/3}
+.save{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;height:36px;line-height:36px;padding:0 16px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:14px;font-weight:500;opacity:0;transition:opacity .15s}
+.pw{position:relative}
+.pw:hover .save{opacity:1}
+.save.saved{opacity:1;background:#FFFFFF;color:#17191C}
+.nm{font-size:15px;font-weight:500;color:#17191C;line-height:1.4}
+.sub{font-size:14px;color:#60666D}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:#17191C}
+.ava{width:24px;height:24px;border-radius:50%;background:#E4E9EF;flex:none}
+.meta{display:flex;align-items:center;gap:8px;font-size:14px;color:#60666D;flex-wrap:wrap}
+.star{font-size:13px;letter-spacing:1px;color:#17191C}
+.star .off{color:#B9BEC4}
+.mats{font-size:14px;color:#60666D}
+.alt{font-size:12px;color:#60666D;border:1px dashed #B7BEC6;border-radius:6px;padding:3px 8px;white-space:nowrap;align-self:center}
+.mats .lack{color:#B9BEC4}
+.can{color:#2F55D4}
+.blink{all:unset;cursor:pointer;color:#2F55D4;font-size:14px;font-weight:500;white-space:nowrap}
+.blink:hover{color:#17191C}
+.blue{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;height:48px;line-height:48px;padding:0 28px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500;white-space:nowrap}
+.pill{all:unset;cursor:pointer;box-sizing:border-box;padding:0 18px;height:40px;line-height:38px;border:1px solid #17191C;border-radius:999px;font-size:14px;color:#17191C;text-align:center;white-space:nowrap}
+.pill:hover{background:#F3F4F5}
+.pill.done{border-color:#E4E9EF;color:#60666D;cursor:default}
+.pill.done:hover{background:none}
+.pill.sm{height:32px;line-height:30px;padding:0 14px}
+.inkp{all:unset;cursor:pointer;box-sizing:border-box;padding:0 22px;height:48px;line-height:48px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:16px;font-weight:500;white-space:nowrap}
+.inkp.saved{background:#F3F4F5;color:#17191C}
+.x{all:unset;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.x:hover{background:#F3F4F5}
+.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;margin-top:6px}
+.dot.mine{background:#2F55D4}
+.dot.add{border:1.5px solid #2F55D4}
+.dot.lack{border:1.5px solid #B9BEC4}
+.seg{display:flex;border:1px solid #E4E9EF;border-radius:999px;padding:2px;flex:none}
+.sg{all:unset;cursor:pointer;height:30px;line-height:30px;padding:0 14px;border-radius:999px;font-size:14px;color:#60666D}
+.sg.on{background:#17191C;color:#FFFFFF}
+.tab{all:unset;cursor:pointer;height:44px;line-height:44px;font-size:15px;color:#60666D;border-bottom:2px solid transparent}
+.tab.on{color:#17191C;font-weight:500;border-bottom-color:#17191C}
+.row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #F3F4F5}
+.ptag{font-size:14px;color:#60666D;white-space:nowrap}
+.ptag.give{color:#2F55D4}
+.prj{all:unset;cursor:pointer;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%}
+.prj:hover,.prj.on{background:#F3F4F5}
+.pimg{width:64px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.step{font-size:14px;color:#B9BEC4}
+.step.on{color:#17191C;font-weight:500}
+.step.past{color:#60666D}
+.bub{max-width:340px;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.6}
+.bub.ai{background:#F3F4F5;color:#17191C;align-self:flex-start}
+.bub.me{background:#17191C;color:#FFFFFF;align-self:flex-end}
+.slot{background:#F3F4F5;border-radius:8px;flex:none}
+.pchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E4E9EF;border-radius:12px}
+.rcard{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.rimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px;background:#EFF2F8}
+.dsg{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border:1px solid #E4E9EF;border-radius:999px}
+.dsg:hover{background:#F3F4F5}
+.lcell{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #E4E9EF;border-radius:14px}
+.lcell.hit{border-color:#2F55D4}
+.board{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.coll{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#F3F4F5}
+.coll img{width:100%;height:100%;object-fit:cover;display:block}
+.coll .big{grid-row:1 / 3}
+.coll img.none{visibility:hidden}
+.gimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.dimg{width:100%;height:100%;display:block;object-fit:cover}
+.dimg.fit{object-fit:contain}
+.veil{position:absolute;inset:0;z-index:20;background:rgba(23,25,28,.55);display:flex;align-items:center;justify-content:center}
+.bpick{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;width:100%}
+.bpick:hover{background:#F3F4F5}
+.dock{position:absolute;right:20px;bottom:20px;z-index:30;background:#FFFFFF;border:1px solid #E4E9EF;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(23,25,28,.08)}
+.dock .r{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.dock .k{font-size:14px;color:#60666D;white-space:nowrap}
+.mas{column-gap:20px}
+.c3{column-count:3}.c4{column-count:4}.c5{column-count:5}
+.pk{break-inside:avoid;margin-bottom:28px;display:flex;flex-direction:column;gap:8px}
+.pk.framed{border:1px solid #E4E9EF;border-radius:16px;overflow:hidden;gap:0;margin-bottom:20px}
+.pfr2{position:relative;border-radius:14px;overflow:hidden;background:#F3F4F5}
+.pk.framed .pfr2{border-radius:0}
+.pfr2 img{width:100%;display:block;object-fit:cover}
+.r34 img{aspect-ratio:3/4}
+.over{position:absolute;left:8px;right:8px;bottom:8px;background:#FFFFFF;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .15s}
+.pfr2:hover .over{opacity:1}
+.info{display:flex;flex-direction:column;gap:6px;padding:0 4px}
+.pk.framed .info{padding:12px 14px 14px;gap:8px}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.tg{height:28px;line-height:28px;padding:0 10px;border-radius:999px;background:#F3F4F5;font-size:13px;color:#60666D;white-space:nowrap}
+.tg.can{background:#EFF2F8;color:#2F55D4}
+.canl{font-size:14px;color:#2F55D4}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#FFFFFF;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px">
+
+<aside class="side" aria-label="主导航">
+  <div class="logo"><span class="hand full" style="font-size:30px">婆婆纳</span><span class="hand mini" style="font-size:28px">婆</span></div>
+  <nav style="margin:auto 0;display:flex;flex-direction:column;gap:4px">
+    <button class="nv on" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span class="lb">Home</span></button>
+    <button class="nv" aria-label="Make"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"></path><path d="M12.5 7.5l4 4"></path></svg><span class="lb">Make</span></button>
+    <button class="nv" aria-label="Items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v9"></path></svg><span class="lb">Items</span></button>
+    <button class="nv" aria-label="Profile"><span class="av"></span><span class="lb">Profile</span></button>
+  </nav>
+  <button class="nv" aria-label="更多"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="lb">更多</span></button>
+</aside>
+
+<main class="main">
+  <div style="padding:24px 36px 120px">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60666D" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>扔件吃灰的旧物进来，看看能长出什么怪好看的</div>
+      <span class="alt">备选：搜搜家里哪件“废品”还能抢救一下</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:24px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="8"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+    </div>
+    <div class="{{masCls}}">
+      <sc-for list="{{pins}}" as="p" hint-placeholder-count="10">
+        <div class="{{p.cls}}">
+          <div class="pw">
+            <div class="{{p.frCls}}">
+              <img src="{{p.img}}" alt="{{p.name}}">
+              <sc-if value="{{p.isB}}" hint-placeholder-val="{{false}}">
+                <div class="over">
+                  <div class="who"><span class="ava" data-picture-slot></span>{{p.co}}</div>
+                  <span class="mats">{{p.bottom}}</span>
+                </div>
+              </sc-if>
+            </div>
+            <button class="{{p.saveCls}}" onClick="{{p.save}}">{{p.saveLabel}}</button>
+          </div>
+          <div class="info">
+            <span class="nm">{{p.name}}</span>
+            <sc-if value="{{p.isA}}" hint-placeholder-val="{{true}}">
+              <div class="who"><span class="ava" data-picture-slot></span>{{p.co}}</div>
+              <span class="mats">{{p.bottom}}</span>
+            </sc-if>
+            <sc-if value="{{p.isC}}" hint-placeholder-val="{{false}}">
+              <div class="who"><span class="ava" data-picture-slot></span>{{p.co}}</div>
+              <div class="tagrow">
+                <sc-for list="{{p.tags}}" as="t" hint-placeholder-count="3"><span class="{{t.cls}}">{{t.label}}</span></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{p.showCan}}" hint-placeholder-val="{{false}}"><span class="canl">{{p.canText}}</span></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</main>
+
+<div class="dock">
+  <div class="r"><span class="k">卡片</span><div class="seg"><sc-for list="{{dk.card}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+  <div class="r"><span class="k">列数</span><div class="seg"><sc-for list="{{dk.cols}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+  <div class="r"><span class="k">图片</span><div class="seg"><sc-for list="{{dk.ratio}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+  <div class="r"><span class="k">标出我能做的</span><div class="seg"><sc-for list="{{dk.can}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+</div>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const B = '/_blob/';
+const IMG = {
+  murmur: B + 'ca1fcf0442f87f3afb601dd690d8eda8', amber: B + '3e9d8213ae03d9a20b73ed3e208c465e',
+  woven: B + 'b2dabb38877f375b9057934d2aee8928', toy: B + '3fe7c67e54abe649d9aaab08e6e79b9b',
+  murmurW: B + 'b023544d5cb6ad3c67327f4fc7c4eb3d', murmurA: B + 'f26fc98c249d7a7061f9ce4be30c8f4b',
+  amberW: B + '774892259e0e5d1b1acd06d7ebf8cba5', amberA: B + 'cfe440459303838c14bfb30fea91d7a0',
+  toyW: B + '08d762a92033a22f8f92e77ee7e76628', toyA: B + 'c808499e34b17dafaf35f5a95fb216af',
+  wovenA: B + 'aa062df5bed6524318a209888a5f4612'
+};
+const REC = {
+  murmur: { sty: '阿光', item: '旧耳机', need: 'headphone', add: '水磨石底座', time: '约 2 小时', stars: 2, kind: '灯' },
+  amber: { sty: '方方', item: '旧手机', need: 'phone', add: '压花、胡桃木底座', time: '约 3 小时', stars: 3, kind: '钟' },
+  woven: { sty: '阿光', item: '旧牛仔裤', need: 'jeans', add: '伞骨灯架', time: '约 1.5 小时', stars: 2, kind: '灯' },
+  toy: { sty: '小森', item: '铁皮玩具', need: 'robot', add: '玻璃罩', time: '约 1 小时', stars: 1, kind: '摆件' }
+};
+// 你写的底部文案（按配方）和分类归属
+const BOTTOM = { murmur: '旧耳机 + 水磨石 · 2小时手残可冲', toy: '铁皮玩具 + 玻璃罩 · 1小时摸鱼搞定', amber: '旧手机 + 婆婆纳压花 · 3小时硬核整活', woven: '旧牛仔裤 + 废伞骨 · 1.5小时轻松出片' };
+const CAT = { murmur: ['light'], amber: ['clock', 'home'], woven: ['light', 'wear'], toy: ['plant', 'desk'] };
+// 你写的卡片标题（没写到的卡保留原标题）
+const TITLE = { a: '这副耳机退休后，决定改行照亮我的床头', d: '掉漆机器人逃离垃圾桶，在苔藓里买了套玻璃房', f: '老手机不刷短视频了，改行替一朵婆婆纳报时', i: '破牛仔兜 × 断伞骨：一场关于夜灯的野生合体', g: '给童年战神搭了座会发光的小花园', j: '拆开瞧瞧：废手机里怎么藏得下一整个春天' };
+const OWN = { headphone: 1, phone: 1 };
+const PINS = [
+  { id: 'a', r: 'murmur', by: '阿梨', name: '把旧耳机改成了床头灯', img: IMG.murmur },
+  { id: 'b', r: 'amber', by: '周周', name: '第一台手机，做成了桌面钟', img: IMG.amberW },
+  { id: 'c', r: 'woven', by: '小满', name: '穿不下的牛仔裤，改成小夜灯', img: IMG.woven },
+  { id: 'd', r: 'toy', by: '老周', name: '掉漆的铁皮机器人住进了苔藓里', img: IMG.toyA },
+  { id: 'e', r: 'murmur', by: '桃子', name: '床头这盏耳机灯，旋钮还能调亮度', img: IMG.murmurW },
+  { id: 'f', r: 'amber', by: '木木', name: '旧手机桌面钟，压了一朵花', img: IMG.amber },
+  { id: 'g', r: 'toy', by: '小林', name: '给小时候的玩具做了个玻璃罩', img: IMG.toy },
+  { id: 'h', r: 'murmur', by: '阿梨', name: '耳机灯拆开是这样', img: IMG.murmurA },
+  { id: 'i', r: 'woven', by: '小满', name: '牛仔小夜灯的骨架', img: IMG.wovenA },
+  { id: 'j', r: 'amber', by: '周周', name: '桌面钟拆开看看', img: IMG.amberA },
+  { id: 'k', r: 'toy', by: '老周', name: '微景球放在书桌上', img: IMG.toyW },
+  { id: 'l', r: 'woven', by: '桃子', name: '两条旧裤子拼的灯罩', img: IMG.woven }
+];
+const starOf = (n) => ({ on: '★'.repeat(n), off: '★'.repeat(3 - n) });
+
+class Component extends DCLogic {
+  state = { card: 'a', cols: '4', ratio: 'raw', can: 'on', chip: 'all', saved: { e: 1, c: 1 } };
+  renderVals() {
+    const s = this.state;
+    const set = (o) => () => this.setState(o);
+    const chips = [['all', '全部'], ['can', '手头就能整'], ['light', '光影灯具'], ['clock', '声景时计'], ['plant', '绿植花器'], ['home', '居家器物'], ['wear', '织物随身'], ['desk', '桌面藏品']].map(([k, label]) => ({ label, cls: s.chip === k ? 'chip on' : 'chip', pick: set({ chip: k }) }));
+    const pins = PINS.filter((p) => s.chip === 'all' || (s.chip === 'can' ? OWN[REC[p.r].need] : CAT[p.r].includes(s.chip))).map((p) => {
+      const r = REC[p.r];
+      const st = starOf(r.stars);
+      const can = !!OWN[r.need];
+      const saved = !!s.saved[p.id];
+      return {
+        name: TITLE[p.id] || p.name, img: p.img, by: p.by, sty: r.sty, co: p.by + ' × 脑洞搭子·' + r.sty, bottom: BOTTOM[p.r], mats: r.item + ' + ' + r.add, time: r.time, on: st.on, off: st.off,
+        cls: s.card === 'c' ? 'pk framed' : 'pk', frCls: s.ratio === 'r34' ? 'pfr2 r34' : 'pfr2',
+        isA: s.card === 'a', isB: s.card === 'b', isC: s.card === 'c',
+        tags: [{ label: r.item, cls: can && s.can === 'on' ? 'tg can' : 'tg' }, { label: '还要 ' + r.add.split('、').length + ' 样', cls: 'tg' }, { label: BOTTOM[p.r].split(' · ')[1], cls: 'tg' }],
+        showCan: can && s.can === 'on' && s.card !== 'c', canText: '你有' + r.item + '，能做',
+        saveCls: saved ? 'save saved' : 'save', saveLabel: saved ? '已收藏' : '收藏',
+        save: () => { const sv = Object.assign({}, s.saved); if (sv[p.id]) delete sv[p.id]; else sv[p.id] = 1; this.setState({ saved: sv }); }
+      };
+    });
+    const seg = (key, opts) => opts.map(([val, label]) => ({ label, cls: s[key] === val ? 'sg on' : 'sg', pick: set({ [key]: val }) }));
+    const dk = {
+      card: seg('card', [['a', 'A 全写出来'], ['b', 'B 只有名字'], ['c', 'C 带框和标签']]),
+      cols: seg('cols', [['3', '3'], ['4', '4'], ['5', '5']]),
+      ratio: seg('ratio', [['raw', '原比例'], ['r34', '统一 3:4']]),
+      can: seg('can', [['on', '标'], ['off', '不标']])
+    };
+    return { chips, pins, masCls: 'mas c' + s.cols, dk };
+  }
+}
+</script>
+</body>
+</html>

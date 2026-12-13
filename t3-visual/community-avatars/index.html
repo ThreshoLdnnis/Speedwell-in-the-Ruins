@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社区头像 · 废墟里的婆婆纳</title>
+<style>
+:root {
+  --paper:#fafbfc; --ink:#1c1f26; --sub:#60666d; --blue:#1f3f8f; --line:#e6e8ea; --studio:#eff2f8;
+  --hand:"Liansheng Lingguangti","莲生灵光体","LXGW WenKai","霞鹜文楷","Long Cang","Kaiti SC",cursive;
+  --sans:"Source Han Sans SC","思源黑体","Noto Sans SC","PingFang SC",sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:400 16px/1.5 var(--sans); -webkit-font-smoothing:antialiased }
+main { width:min(1160px,93%); margin:32px auto 72px }
+h1,h2,p { margin:0 }
+h1,h2 { font:400 36px/1.3 var(--hand) }
+h2 { font-size:28px }
+header { display:flex; align-items:center; justify-content:space-between; margin:0 0 18px }
+button { font:inherit; background:none; border:0; padding:0; color:inherit; cursor:pointer }
+button:focus-visible { outline:2px solid var(--blue); outline-offset:2px }
+#shuffle { display:flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid var(--ink); border-radius:28px; font-size:14px }
+#shuffle:hover { background:var(--studio) }
+#members { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:22px 4px; margin:32px 0 28px }
+.member { display:grid; justify-items:center; align-content:start; gap:2px; font-size:15px }
+.member img { width:68px; height:68px; margin-bottom:8px }
+.member small { font-size:12px; color:var(--sub) }
+#preview { margin:24px 0 18px; padding-top:20px; border-top:1px solid var(--line); display:flex; align-items:center; gap:14px }
+#designers { padding:36px 0; border-top:1px solid var(--line) }
+body:has(#designers:target) { background:white }
+main:has(#designers:target) { margin:0 auto; min-height:100svh; display:grid; align-items:center }
+main:has(#designers:target) > :not(#designers,dialog) { display:none }
+#designers:target { border:0 }
+#stylists { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,auto); grid-auto-flow:column; gap:clamp(28px,5vh,56px) 7% }
+#stylists section { display:grid; grid-template-columns:15% 1fr; gap:5%; align-items:center }
+#stylists .member { width:100%; border-radius:50%; align-items:center; min-height:44px }
+#stylists .member img { width:100%; height:auto; display:block; margin:0 }
+#stylists .member[aria-pressed=true] { outline:1px solid var(--line); outline-offset:2px }
+.examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; align-items:center }
+.examples button { cursor:zoom-in; mix-blend-mode:multiply }
+.piece { display:block; width:100%; aspect-ratio:1; background-size:300% auto; background-repeat:no-repeat }
+@media (hover:hover) and (pointer:fine) {
+  .examples button:hover .piece { transform:scale(1.06) }
+}
+dialog { border:none; padding:26px; border-radius:16px; background:white; width:min(480px,94vw,90dvh); color:var(--sub) }
+dialog::backdrop { background:rgb(28 31 38 / .42) }
+dialog button { position:absolute; top:2px; right:2px; width:44px; height:44px; display:grid; place-items:center }
+.credit { display:flex; align-items:center; gap:5px; font-size:13px; color:var(--sub) }
+#feed { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 20px }
+article { display:flex; flex-direction:column; gap:6px; line-height:1.45 }
+.photo { display:block; width:100%; height:auto; border-radius:16px; margin-bottom:4px }
+.byline,small { font-size:14px; color:var(--sub) }
+.byline { display:flex; align-items:center; flex-wrap:wrap; gap:2px 6px }
+.author { display:flex; align-items:center; gap:6px }
+.byline img { width:26px; height:26px; flex:none }
+@media(max-width:960px) {
+
+  #members { grid-template-columns:repeat(5,1fr) }
+  #feed { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:700px) {
+  main { margin-top:18px }
+  #members { grid-template-columns:repeat(3,1fr); margin:20px 0; gap:14px 0 }
+  .member { font-size:13px }
+  .member img { width:46px; height:46px; margin-bottom:2px }
+  .member small { font-size:11px }
+  #designers { padding:20px 0 }
+  #stylists { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; gap:22px; max-width:480px; margin:auto }
+  .credit { font-size:12px; gap:4px }
+  h1 { font-size:30px }
+  h2 { font-size:24px }
+  #preview { margin:16px 0 12px; padding-top:14px }
+  #feed { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; font-size:14px }
+  .photo { border-radius:10px }
+  .byline,small { font-size:12px }
+  .byline { gap:4px }
+}
+</style>
+<main>
+  <header>
+    <h1>社区头像</h1>
+    <button id="shuffle"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5m4-5C15 8 16 6 18 6h3m-3-3 3 3-3 3"/></svg>重抽头像</button>
+  </header>
+  <section id="members" aria-label="模拟用户"></section>
+  <section id="designers" aria-label="AI 设计师风格示例">
+    <div id="stylists"></div>
+  </section>
+  <dialog id="detail" closedby="any" aria-label="作品大图">
+    <button type="button" aria-label="关闭"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 3L15 15M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <div class="work-image"></div>
+  </dialog>
+  <div id="preview"><h2>放进社区看</h2></div>
+  <section id="feed" aria-label="社区示例帖"></section>
+</main>
+<script src="members.js"></script>
+<script src="examples.js"></script>
+<script>
+// 取 demo/pages/home.js 的示例帖，同一位作者的两篇帖子共用账号。
+const stylists = {
+  guang: ['侧光', '暖调&极简&光影'],
+  sen: ['野枝', '自然&植物&微景'],
+  fang: ['短波', '复古&电子&工业'],
+  weave: ['经纬', '织物&拼接&手缝'],
+  fold: ['折面', '几何&纸艺&构成'],
+  drift: ['浮游', '透明&流体&未来']
+}
+const detail = document.querySelector('#detail')
+detail.querySelector('button').onclick = () => detail.close()
+document.querySelector('#stylists').innerHTML = Object.entries(stylists).map(([key,[name,style]]) => {
+  const works = examples[key]
+  return `<section data-key="${key}" aria-label="${name}，${style}">
+    <button type="button" class="member" aria-pressed="false" aria-label="播放或停止${name}的头像动画"><picture><source media="(prefers-reduced-motion: reduce)" srcset="icons/${key}.svg"><img src="icons/${key}.svg" alt=""></picture></button>
+    <div class="examples">${works.map(([sheet,y,description],i) =>
+      `<button type="button" aria-label="${description}" aria-haspopup="dialog"><span class="piece" style="background-image:url(examples/${sheet}.png);background-position:${i*50}% ${y}%"></span></button>`
+    ).join('')}</div>
+  </section>`
+}).join('')
+document.querySelector('#stylists').onclick = event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  const key = button.closest('section').dataset.key
+  if (button.hasAttribute('aria-haspopup')) {
+    detail.setAttribute('aria-label',button.getAttribute('aria-label'))
+    detail.querySelector('.work-image').replaceChildren(button.querySelector('.piece').cloneNode())
+    detail.showModal()
+    return
+  }
+  const play = button.getAttribute('aria-pressed') === 'false'
+  button.setAttribute('aria-pressed', String(play))
+  // 动态图使用独立的缓存地址，避免同页静态署名与它共用 SVG 时间线。
+  button.querySelector('img').src = 'icons/' + key + '.svg' + (play ? "?motion#active" : "")
+}
+const posts = [
+  ['murmur-lamp','puppyradio','这副耳机退休后，决定改行照亮我的床头','guang','旧耳机 + 水磨石 · 2小时手残可冲'],
+  ['amber-whole','wen_314','第一台手机，做成了桌面钟','fang','旧手机 + 婆婆纳压花 · 3小时硬核整活'],
+  ['woven-lantern','zhenzhen9','穿不下的牛仔裤，改成小夜灯','guang','旧牛仔裤 + 废伞骨 · 1.5小时轻松出片'],
+  ['toy-apart','lu_wb','掉漆机器人逃离垃圾桶，在苔藓里买了套玻璃房','sen','铁皮玩具 + 玻璃罩 · 1小时摸鱼搞定'],
+  ['murmur-whole','pear.in.a.can','床头这盏耳机灯，旋钮还能调亮度','guang','旧耳机 + 水磨石 · 2小时手残可冲'],
+  ['amber-keepsake','jh0526','老手机不刷短视频了，改行替一朵婆婆纳报时','fang','旧手机 + 婆婆纳压花 · 3小时硬核整活'],
+  ['toy-terrarium','mika.jpg','给童年战神搭了座会发光的小花园','sen','铁皮玩具 + 玻璃罩 · 1小时摸鱼搞定'],
+  ['murmur-apart','puppyradio','耳机灯拆开是这样','guang','旧耳机 + 水磨石 · 2小时手残可冲'],
+  ['speaker','mono_441','拆开旧耳机，喇叭搬进小木盒接着唱','fang','旧耳机 + 木盒 · 2小时'],
+  ['garden','balcony_n','手机壳掏空，放进一个人和一片草地','sen','旧手机 + 苔藓 · 1小时']
+]
+const roster = document.querySelector('#members')
+const feed = document.querySelector('#feed')
+roster.innerHTML = members.map(({id,name}) =>
+  `<div class="member"><img data-user="${id}" alt=""><span>${name}</span><small>@${id}</small></div>`
+).join('')
+feed.innerHTML = posts.map(([photo,id,title,designer,caption]) => {
+  const user=members.find(member=>member.id===id)
+  return `<article><img class="photo" alt="" src="posts/${photo}.webp"><p>${title}</p>
+   <div class="byline"><span class="author" title="@${id}"><img data-user="${id}" alt="">${user.name}</span><span class="credit">× <img src="icons/${designer}.svg" alt="AI 设计师">${stylists[designer][0]}</span></div>
+   <small>${caption}</small></article>`
+}).join('')
+
+function shuffle() {
+  const ids = members.map((_,i)=>i)
+  for (let i=ids.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1))
+    ;[ids[i],ids[j]]=[ids[j],ids[i]]
+  }
+  return ids
+}
+// 只重排头像，保留账号与帖子之间的关系。链接中的排列可重现同一组分配。
+function show(order, save = true) {
+  members.forEach(({id},i)=>{
+    for (const img of document.querySelectorAll(`[data-user="${id}"]`)) {
+      img.src='icons/'+members[order[i]].avatar+'.svg'
+    }
+  })
+  if (save) history.replaceState(null,'','#b'+order.join(''))
+}
+const saved = [...location.hash.slice(2)]
+show([...saved].sort().join('')==='012345678' ? saved.map(Number) : shuffle(), location.hash !== '#designers')
+document.querySelector('#shuffle').onclick=()=>show(shuffle())
+</script>
+</html>

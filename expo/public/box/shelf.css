@@ -1,0 +1,17 @@
+/* 旧物箱：一个平的框，东西堆在里面 */
+.shelf { position: relative; height: clamp(340px, 46vh, 460px); overflow: hidden; border-radius: 24px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.shelf .thing-on { position: absolute; left: 0; top: 0; padding: 0; pointer-events: none; will-change: transform; }
+.shelf .thing-on img { width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.shelf .thing-on:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
+.shelf .frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.shelf .frame path { stroke-dasharray: 1; animation: sketch .9s ease-out both; }
+.shelf .frame path + path { animation-delay: .35s; animation-duration: .7s; }
+@keyframes sketch { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.shelf.can-grab { cursor: grab; }
+.shelf.grabbing { cursor: grabbing; }
+.shelf .tag { position: absolute; left: 0; top: 0; z-index: 4; padding: 2px 14px 4px; border-radius: 999px; background: var(--card); font: 400 24px/1.3 var(--hand); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.shelf .tag.on { opacity: 1; }
+.shelf .tag.picked { color: var(--blue); }
+.shelf .claw, .shelf .rope { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; }
+.shelf .rope { width: 1.5px; background: var(--ink); }
+.shelf.lifting .claw, .shelf.lifting .rope { opacity: 1; }

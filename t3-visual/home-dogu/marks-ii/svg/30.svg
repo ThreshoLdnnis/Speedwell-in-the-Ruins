@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 96" fill="none" stroke-linejoin="round">
+<title>婆婆纳 30 · 生长箱</title>
+<path fill="#dae7ff" fill-rule="evenodd" d="M10 48L51 29L94 48L52 69Z"/>
+<path fill="#121315" fill-rule="evenodd" d="M11 49L51 68V92L11 72Z"/>
+<path fill="#3159d9" fill-rule="evenodd" d="M52 68L93 49V72L52 92Z"/>
+<path stroke="#121315" stroke-width="2.4" stroke-linecap="round" d="M10 48L51 29L94 48L52 69ZM52 69V92M10 48V72L52 92L94 72V48"/>
+<path stroke="#121315" stroke-width="3" stroke-linecap="round" d="M51 62L52 30M52 48L34 37M52 52L70 41"/>
+<path fill="#3159d9" fill-rule="evenodd" d="M52 35C35 35 23 15 38 12Q45 11 49 20C46-1 65 0 62 16C81 5 84 26 64 28Q63 35 52 35"/>
+<circle cx="54" cy="24" r="4" fill="white"/>
+<path fill="#121315" fill-rule="evenodd" d="M52 48Q39 31 26 36Q34 49 52 48M52 52Q62 34 78 39Q72 53 52 52"/>
+<path stroke="white" stroke-width="2.6" stroke-linecap="round" d="M21 62L32 67"/>
+</svg>

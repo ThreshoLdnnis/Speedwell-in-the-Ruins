@@ -1,0 +1,261 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f7f7f7;
+  color: #1b1c1b;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  height: 100dvh;
+  position: relative;
+  overflow: clip;
+  touch-action: pinch-zoom;
+  --side: 6.6%;
+  --inner: 16.15%;
+  --thumb: min(6.7dvh, clamp(4.2vw, 2.4vw + 2.7dvh, 8vw));
+  --hero: min(43dvh, clamp(28vw, 16vw + 20dvh, 36vw));
+  --peek: min(16vw, 11dvh);
+  --anchor: 34%;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+button:focus-visible { outline: 1.5px solid #287354; outline-offset: -2px; border-radius: 50% }
+section { position: absolute; inset: 0 23% }
+.showcase, #wall { position: absolute; mix-blend-mode: multiply }
+.showcase {
+  inset: 0;
+  cursor: grab;
+  display: grid;
+  place-items: center;
+}
+#stage, .neighbor { position: absolute; display: grid; place-items: center; aspect-ratio: 1 }
+#stage { top: var(--anchor); transform: translateY(-50%); width: var(--hero) }
+.neighbor {
+  width: max(48px, var(--peek));
+  opacity: .45;
+  transition: opacity .2s;
+}
+#exhibit-note {
+  position: absolute;
+  inset: 9dvh 0 auto;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(11px, 1.4dvh, 14px);
+  letter-spacing: .07em;
+  color: #696a65;
+  pointer-events: none;
+}
+@media (max-height: 625px) {
+  #exhibit-note {
+    inset: auto calc(50% + 32px) 24px 22%;
+    transform: translateY(50%);
+    text-wrap: balance;
+  }
+}
+#previous { top: 0; transform: translateY(-32%) }
+#next { bottom: 0; transform: translateY(32%) }
+.neighbor .art { width: calc(var(--peek) * var(--scale)) }
+.neighbor:focus-visible, [data-toward="next"] #next, [data-toward="previous"] #previous { opacity: 1 }
+@media (hover: hover) {
+  .neighbor:hover { opacity: 1 }
+}
+.art {
+  display: block;
+  height: auto;
+  filter: brightness(1.014);
+  pointer-events: none;
+}
+#stage .art { position: absolute; width: calc(100% * var(--scale)); }
+.caption {
+  position: absolute;
+  top: calc(var(--anchor) + var(--hero) * .46 + 1.7dvh);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+h1, #note:lang(zh) {
+  font-family: "Renzhen Ti 6169", "认真体 6169", "Liansheng Lingguangti", "LXGW WenKai", "Kaiti SC", cursive;
+}
+h1 {
+  font-size: clamp(22px, min(2.5vw + 8px, 4dvh), 42px);
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: .025em;
+  margin: 0;
+  transform: rotate(-1deg);
+}
+#wall { inset: 0; pointer-events: none }
+.lane { position: absolute; inset-block: 0; pointer-events: auto; width: clamp(40px, 9.5vw, 10dvh); transform: translateX(-50%) }
+.lane:nth-child(1) { left: var(--side) }
+.lane:nth-child(2) { left: var(--inner) }
+.lane:nth-child(3) { left: calc(100% - var(--inner)) }
+.lane:nth-child(4) { left: calc(100% - var(--side)) }
+.piece {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: auto;
+  will-change: transform;
+}
+.piece .art { width: calc(var(--thumb) * var(--scale)); transition: transform .28s cubic-bezier(.2,.8,.3,1) }
+@media (hover: hover) {
+  .piece:hover .art { transform: scale(1.21) }
+}
+.piece:active .art { transform: scale(.93) }
+@media (prefers-reduced-motion: reduce) {
+  .piece .art { transition: none }
+}
+main.dragging, main.dragging * { cursor: grabbing }
+.story {
+  --hand-latin: "Bradley Hand", "Noteworthy", "Segoe Print", "LXGW WenKai", cursive;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 3px;
+  width: min(27em, 41vw);
+  margin: clamp(10px, 2.5dvh, 24px) auto 0;
+  font-size: clamp(13px, min(1.15vw + 5px, 1.7dvh), 16px);
+}
+#creator { width: clamp(32px, 4.5dvh, 48px); transform: rotate(-5deg) }
+.story img { aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply }
+.bubble {
+  position: relative;
+  padding: .9em 1.24em 1em calc(4% + 1em);
+  color: #323330;
+  white-space: normal;
+}
+.bubble svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.bubble path { fill: none; stroke: #62625f; stroke-width: 1.15; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+.bubble .outline { fill: #fff }
+.compact { display: none }
+#note { margin: 0; position: relative; text-align: left; line-height: 1.58; text-wrap: pretty }
+#note:lang(zh) {
+  font-size: max(14px, 1.07em);
+  letter-spacing: .012em;
+  line-height: 1.6;
+  text-wrap: balance;
+  text-align: center;
+}
+#note:lang(zh) span { display: inline-block; max-width: 100%; vertical-align: top }
+.story:has(#note:lang(zh)) { max-width: calc(var(--measure) * 1.08 + 6.8em) }
+#note:is(:lang(en), :lang(fr), :lang(it)) {
+  font-family: var(--hand-latin);
+  font-size: 1.15em;
+  line-height: 1.38;
+  top: .12em;
+  text-wrap: balance;
+}
+.story small {
+  grid-column: 1 / -1;
+  justify-self: center;
+  justify-content: center;
+  margin-top: 1.4dvh;
+  display: flex;
+  align-items: center;
+  color: #6a6c68;
+  font-size: clamp(11px,1.28dvh,13px);
+  gap: .35em;
+}
+.story small [lang="en"] { font: 1.24em/1.2 var(--hand-latin) }
+#designer { width: 1.65em; margin-left: .18em }
+
+@media (max-aspect-ratio: 3/4) {
+  main { --side: 5.7%; --inner: 16.5%; --hero: 45vw }
+  .story { width: 48vw }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  main { --anchor: clamp(21%, 93dvh - 405px, 36%); --hero: min(45vw, 35dvh) }
+  .lane { width: 10.6vw }
+  .caption { top: calc(var(--anchor) + var(--hero) * .5 + 1.5dvh) }
+  .story { width: 49vw; display: block; position: relative; margin-top: 30px }
+  #creator { position: absolute; top: -29px; left: 0; width: 30px }
+  .bubble { padding: 1.3em 1.1em 1.05em; font-size: clamp(12px, 3.3vw, 14px) }
+  .story:has(#note:lang(zh)) { width: 50vw }
+  .bubble:has(#note:lang(zh)) { padding-inline: .85em }
+  .bubble path { display: none }
+  .bubble .compact { display: block }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  main { --anchor: 31% }
+  .caption { top: 54% }
+  .story { width: min(29em, 49vw); margin-top: 6px; font-size: 12px }
+  .bubble { padding-block: .8em }
+  .story small { margin-top: 4px }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  main { --anchor: 20%; --hero: 33dvh }
+  .caption { top: 36% }
+  h1 { font-size: 16px }
+  .story { width: 50vw }
+  #note { line-height: 1.3 }
+  .bubble { padding-block: .48em }
+}
+
+/* 三种底纸共用标题和排版，切换时让作品留在原位。 */
+body:not([data-sheet="plain"]) {
+  background-color: #fffef9;
+  background-image: url("paper.svg");
+}
+body[data-sheet="dots"] { background-color: #fcfdff }
+body[data-sheet="dots"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #6988ad55 .9px, transparent 1.15px) center / 22px 22px;
+  mask-image: linear-gradient(to right, black 0%, #0009 19%, transparent 36% 64%, #0009 81%, black 100%);
+  pointer-events: none;
+}
+
+#favorite {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: 8.5dvh;
+  width: 48px;
+  height: 48px;
+  color: #373833;
+}
+#favorite svg {
+  width: clamp(30px, 4.2dvh, 42px);
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  transform: rotate(-7deg);
+  transition: transform .22s ease-out;
+}
+.star { fill: #ffffff80; transition: fill .16s }
+.pencil { stroke-width: 1.2; opacity: .62 }
+.crayon { opacity: 0; stroke: #f5b42a; stroke-width: 3.4 }
+#favorite[aria-pressed="true"] .star { fill: #ffda59 }
+#favorite[aria-pressed="true"] .crayon { opacity: .85 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #favorite:hover svg { transform: rotate(5deg) scale(1.12) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #favorite:active svg { transform: rotate(-12deg) scale(.87) }
+}
+@media (max-height: 625px) {
+  #favorite { bottom: 2px; height: 44px }
+  .story small { margin-top: 2px }
+  .neighbor { display: none }
+}
+@media (min-height: 626px) and (max-height: 720px) and (orientation: portrait) {
+  main { --anchor: 30% }
+  #favorite { height: 44px }
+  .story small { margin-top: 4px }
+}

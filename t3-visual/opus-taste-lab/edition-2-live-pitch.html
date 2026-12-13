@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两分钟 · 废墟里的婆婆纳</title>
+<style>
+:root{
+  --paper:#F3F4F5; --ink:#17191C; --mute:#60666D; --mute2:#6E6E6E; --faint:#9AA0A7; --hair:#D3D8DE; --blue:#2F55D4;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+  --num:"Iowan Old Style","Baskerville","Palatino","Book Antiqua",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","Menlo","Consolas",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@property --r{syntax:"<percentage>";inherits:false;initial-value:0%}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;transform:translate(-50%,-50%);overflow:hidden}
+button{all:unset;cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.nw{white-space:nowrap}
+
+/* 计时角标与进度 */
+.bar{position:absolute;left:0;top:0;height:4px;width:100%;background:transparent;z-index:20}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 1s linear,background .4s}
+.bar.late i{background:var(--blue)}
+.clock{position:absolute;right:48px;top:28px;z-index:20;font-family:var(--mono);font-size:22px;color:var(--mute);display:flex;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.clock b{font-weight:500;color:var(--ink)}
+.clock.idle b{color:var(--mute)}
+.clock.over b{color:var(--blue)}
+.clock .tag{font-family:var(--sans);font-size:17px;color:var(--blue)}
+.brand{position:absolute;left:64px;top:30px;z-index:20;font-family:var(--serif);font-size:20px;letter-spacing:.12em}
+
+.ticks{position:absolute;left:64px;right:64px;bottom:30px;display:flex;z-index:20;border-top:1px solid var(--hair)}
+.ticks button{flex:1;padding-top:12px;font-size:17px;color:var(--mute2);display:flex;gap:10px;align-items:baseline;transition:color .3s}
+.ticks button span{font-family:var(--mono);font-size:14px}
+.ticks button[aria-current="true"]{color:var(--ink);box-shadow:inset 0 2px 0 var(--ink)}
+.ticks button.due{color:var(--blue);box-shadow:inset 0 2px 0 var(--blue)}
+
+.notes{position:absolute;left:64px;bottom:84px;width:760px;z-index:30;background:var(--ink);color:#fff;font-size:19px;line-height:1.6;padding:16px 20px;display:none}
+.notes.on{display:block}
+
+/* 场景 */
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 520ms var(--ease)}
+.scene.on{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(14px)}
+.scene.on .rv{animation:up 640ms var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* S0 开场：照片只占顶栏与时间轴之间，顶底两条栏永远落在纯纸面上 */
+.s0 .photo{position:absolute;left:660px;top:88px;right:0;bottom:96px;overflow:hidden}
+.s0 .photo img{width:100%;height:100%;object-fit:cover;object-position:56% 50%;display:block}
+.s0.on .photo img{animation:settle 2400ms var(--ease) both}
+@keyframes settle{from{transform:scale(1.06);filter:grayscale(1) brightness(1.08)}to{transform:none;filter:none}}
+.s0 h1{position:absolute;left:64px;top:220px;margin:0;font-family:var(--serif);font-weight:700;font-size:92px;line-height:1.22;letter-spacing:.02em}
+.s0 h1 em{font-style:normal;color:var(--blue)}
+.s0 .sub{position:absolute;left:64px;top:620px;width:540px;font-size:25px;line-height:1.6;color:var(--mute)}
+.s0 .go{position:absolute;left:64px;top:800px;font-size:20px;color:var(--blue);letter-spacing:.04em}
+.s0 .go:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* S1 选一件 */
+.s1 h2,.s2 h2,.s3 h2,.s4 h2{position:absolute;left:64px;top:100px;margin:0;font-family:var(--serif);font-size:52px;font-weight:700;letter-spacing:.02em}
+.s1 .row{position:absolute;left:64px;right:64px;top:210px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.card{display:flex;flex-direction:column;gap:16px;padding-top:14px;border-top:3px solid var(--hair);transition:border-color .3s}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#E4E9EF}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(.95) brightness(1.05);transition:filter .5s var(--ease),transform .8s var(--ease)}
+.card .n{font-family:var(--num);font-size:26px;color:var(--faint)}
+.card q{font-family:var(--kai);font-size:30px;line-height:1.4;quotes:"「" "」";min-height:84px}
+/* 织光匣原图灯罩顶端出画：机位推向灯、贴底，顶部柔化进纸面，不让卡片边框把灯罩硬切一刀 */
+.card .ph.fade{background:transparent}
+.card .ph.fade img{object-position:66% 100%;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}
+.card .rt{font-size:21px;color:var(--mute)}
+.card[aria-pressed="true"]{border-color:var(--blue)}
+.card[aria-pressed="true"] .ph img{filter:none;transform:scale(1.03)}
+.card[aria-pressed="true"] .n{color:var(--blue)}
+.s1 .demo{position:absolute;left:64px;top:860px;font-size:17px;color:var(--mute2)}
+
+/* 图版公共 */
+.plate{position:absolute}
+.plate .img{position:absolute}
+.plate .img img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plate .gray{filter:grayscale(1) contrast(.92) brightness(1.06)}
+.plate .dev{-webkit-mask-image:radial-gradient(circle at var(--bx) var(--by),#000 var(--r),transparent calc(var(--r) + 22%));
+  mask-image:radial-gradient(circle at var(--bx) var(--by),#000 var(--r),transparent calc(var(--r) + 22%));transition:--r 1700ms cubic-bezier(.4,0,.2,1)}
+.plate.bloomed .dev{--r:150%}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+#p2 .pin{pointer-events:auto}
+.pin.old{background:var(--blue);box-shadow:0 0 0 5px rgba(243,244,245,.9)}
+.pin.add{background:rgba(243,244,245,.92);border:2px solid var(--ink)}
+.pin.show{opacity:1;transform:none}
+/* 引线整条一次成形（只做透明度淡入，不做描边生长），任何时刻截图都不会出现半截线；
+   底下垫一条纸色描边，压在亮白照片上也看得清 */
+svg.lines{position:absolute;inset:0;width:1600px;height:1000px;pointer-events:none;overflow:visible}
+svg.lines path{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:0;transition:opacity 280ms var(--ease),stroke-width .2s}
+svg.lines path.halo{stroke:var(--paper);stroke-width:5;stroke-linecap:round}
+svg.lines path.add{stroke:var(--mute);stroke-dasharray:4 3}
+svg.lines path.show{opacity:1}
+svg.lines path.halo.show{opacity:.85}
+svg.lines path.show.dim{opacity:.18}
+svg.lines path.hot:not(.halo){stroke-width:2.2}
+.pin.show.dim{opacity:.35}
+.rowx.show.dim{opacity:.32}
+
+/* S2 重生 */
+.s2 .route{position:absolute;left:64px;top:170px;font-size:24px;color:var(--mute)}
+.s2 .route b{font-family:var(--num);font-weight:400;color:var(--ink);margin-right:14px}
+.rows{position:absolute;left:1134px;right:64px;top:0;bottom:0}
+.rowx{position:absolute;left:0;right:0;transform:translateY(-50%);opacity:0;transition:opacity .28s var(--ease)}
+.rowx.show{opacity:1}
+.rowx .h{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:700;font-size:32px}
+.mk{flex:none;width:18px;height:18px;border-radius:50%}
+.mk.old{background:var(--blue)}
+.mk.add{border:2px solid var(--ink)}
+.rowx .v{padding-left:30px;font-size:23px;line-height:1.5;margin-top:4px}
+.rowx .v .k{color:var(--mute);margin-right:10px}
+.rowx .v .ar{color:var(--faint);margin:0 10px}
+.s2 .foot{position:absolute;left:64px;top:822px;width:1000px;display:flex;align-items:center;gap:28px;font-size:19px;color:var(--mute)}
+.s2 .foot .sp{flex:1}
+.s2 .foot .note{font-size:16px;color:var(--mute2)}
+.tgl{display:none;gap:0;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-size:18px}
+.tgl.on{display:flex}
+.tgl button{padding:6px 18px;color:var(--ink);display:inline-flex;align-items:center;gap:10px}
+.tgl button[aria-pressed="true"]{background:var(--ink);color:#fff}
+kbd{display:inline-block;min-width:22px;padding:1px 6px 2px;font-family:var(--mono);font-size:13px;line-height:18px;text-align:center;color:var(--ink);
+  background:#ECEEF1;border:1px solid #C7CCD3;border-bottom-width:2px;border-radius:5px}
+.tgl button[aria-pressed="true"] kbd{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34)}
+
+/* S3 旧物 vs 补料 */
+.s3 .keep{-webkit-mask-image:var(--mask);mask-image:var(--mask)}
+.s3 .big{position:absolute;left:968px;top:196px;display:flex;align-items:baseline;gap:18px}
+.s3 .big b{font-family:var(--num);font-weight:400;font-size:300px;line-height:.8;color:var(--blue);letter-spacing:-.03em}
+.s3 .big span{font-family:var(--num);font-size:84px;color:var(--faint)}
+.s3 .says{position:absolute;left:968px;top:470px;width:570px;font-family:var(--serif);font-size:44px;line-height:1.3;font-weight:700}
+.s3 .lists{position:absolute;left:968px;top:620px;width:570px;display:flex;flex-direction:column;gap:14px;font-size:24px;line-height:1.5}
+.s3 .lists div{display:flex;gap:14px;align-items:baseline}
+.s3 .lists .mk{transform:translateY(1px)}
+.s3 .lists .k{color:var(--mute);flex:none;width:110px}
+.s3 .honest{position:absolute;left:64px;top:822px;width:820px;font-size:18px;line-height:1.6;color:var(--mute);border-left:3px solid var(--ink);padding-left:16px}
+
+/* S4 影响 */
+.s4 .nums{position:absolute;left:64px;right:64px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.s4 .nm{border-top:1px solid var(--ink);padding-top:20px}
+.s4 .nm b{display:block;font-family:var(--num);font-weight:400;font-size:168px;line-height:1;letter-spacing:-.02em}
+.s4 .nm b small{font-family:var(--serif);font-size:40px;margin-left:10px;font-weight:700}
+.s4 .nm.blue b{color:var(--blue)}
+.s4 .nm p{margin:12px 0 0;font-size:25px;line-height:1.5}
+.s4 .nm p span{color:var(--mute)}
+.s4 .nm.gram.hide{visibility:hidden}
+.s4 .flow{position:absolute;left:64px;top:610px;font-size:26px;display:flex;gap:18px;align-items:center}
+.s4 .flow i{width:60px;height:1px;background:var(--ink)}
+.s4 .pilot{position:absolute;left:64px;top:680px;font-size:20px;color:var(--mute)}
+.s4 .close{position:absolute;left:64px;top:770px;font-family:var(--serif);font-weight:700;font-size:44px}
+.s4 .close em{font-style:normal;color:var(--blue)}
+.s4 .src{position:absolute;right:64px;top:800px;width:520px;text-align:right;font-size:15px;line-height:1.6;color:var(--mute2)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bar" id="bar"><i></i></div>
+  <div class="brand">废墟里的婆婆纳</div>
+  <div class="clock idle" id="clock"><b id="t">0:00</b><span>/ 2:00</span><span class="tag" id="tag"></span></div>
+
+  <!-- S0 开场：一句话的反差 -->
+  <section class="scene s0" data-s="0">
+    <div class="photo"><img src="../showcase/cases/murmur-lamp.jpg" alt="耳语灯效果图"></div>
+    <h1 class="rv">这盏灯，<br>原来是<br>一副<em>旧耳机</em>。</h1>
+    <p class="sub rv" style="animation-delay:500ms"><span class="nw">拍下家里用不上、</span><wbr><span class="nw">又舍不得扔的东西，</span><wbr><span class="nw">AI 认出哪些零件还能留下，</span><wbr><span class="nw">再和你一起把它改成新东西。</span></p>
+    <button class="go rv" style="animation-delay:900ms" data-go="1">→ 下一步</button>
+  </section>
+
+  <!-- S1 选一件 -->
+  <section class="scene s1" data-s="1">
+    <h2 class="rv">四件旧物，四句话。挑一件？</h2>
+    <div class="row" id="cards"></div>
+    <div class="demo rv" style="animation-delay:500ms">演示案例。图片都是 AI 效果图，尚未实物制作。</div>
+  </section>
+
+  <!-- S2 重生 -->
+  <section class="scene s2" data-s="2">
+    <h2 id="s2name">耳语灯</h2>
+    <div class="route" id="s2route"></div>
+    <div class="plate" id="p2"></div>
+    <div class="rows" id="rows"></div>
+    <div class="foot">
+      <span><span class="mk old" style="display:inline-block;vertical-align:-2px;margin-right:8px"></span>来自你的旧物</span>
+      <span><span class="mk add" style="display:inline-block;vertical-align:-2px;margin-right:8px"></span>平台补料</span>
+      <span class="sp"></span>
+      <span class="note">AI 效果图，零件位置人工标注</span>
+      <div class="tgl" id="tgl"><button data-x="0" aria-pressed="true">合上</button><button data-x="1" aria-pressed="false" aria-keyshortcuts="E">拆开<kbd>E</kbd></button></div>
+    </div>
+  </section>
+
+  <!-- S3 旧物 vs 补料 -->
+  <section class="scene s3" data-s="3">
+    <h2 class="rv" id="s3h">一眼看清：哪些是你的</h2>
+    <div class="plate" id="p3"></div>
+    <div class="big rv" style="animation-delay:150ms"><b id="s3k">3</b><span id="s3n">/ 4</span></div>
+    <div class="says rv" style="animation-delay:300ms" id="s3says"></div>
+    <div class="lists rv" style="animation-delay:450ms" id="s3lists"></div>
+    <p class="honest rv" style="animation-delay:600ms">蓝色实心是用户自己的旧物，空心是平台补的料，逐件标出，不混在一起。<br>图片是 AI 效果图，现场不把它说成实物。</p>
+  </section>
+
+  <!-- S4 影响 -->
+  <section class="scene s4" data-s="4">
+    <h2 class="rv">四件都做出来的话</h2>
+    <div class="nums">
+      <div class="nm rv" style="animation-delay:100ms"><b><span data-count="4">0</span><small>件</small></b><p>旧物没有进垃圾桶<br><span>耳机、手机、牛仔裤、铁皮玩具</span></p></div>
+      <div class="nm blue rv" style="animation-delay:250ms"><b><span data-count="8">0</span><small>处</small></b><p>零件留在新东西里继续用<br><span id="ratio">13 处零件里，8 处来自旧物</span></p></div>
+      <div class="nm gram rv" style="animation-delay:400ms" id="gram"><b>约 <span data-count="1.2" data-dec="1">0</span><small>kg</small></b><p>估算重量<br><span>正式版由用户称重录入</span></p></div>
+    </div>
+    <div class="flow rv" style="animation-delay:600ms">用不上的零件<i></i>放到回收广场<i></i>有人领走，记一次</div>
+    <div class="pilot rv" style="animation-delay:700ms">试点会测三件事：每件作品的称重、零件复用比例、回收广场的领走次数。</div>
+    <div class="close rv" style="animation-delay:850ms">让旧物<em>留在生活里</em>。</div>
+    <div class="src rv" style="animation-delay:900ms" id="src"></div>
+  </section>
+
+  <nav class="ticks" id="ticks"></nav>
+  <div class="notes" id="notes"></div>
+</div>
+
+<script src="lab-data.js"></script>
+<script>
+(function () {
+  const L = window.LAB, C = L.cases, stage = document.getElementById("stage"), nw = L.nw;
+  const $ = (id) => document.getElementById(id);
+  const scenes = [...document.querySelectorAll(".scene")];
+  const NAMES = ["开场", "选一件", "看它重生", "旧物和补料", "影响"];
+  const DUE = [15, 30, 75, 95, 120]; // 每一幕最晚该翻走的累计秒数，合计两分钟
+  const NOTES = [
+    "这盏灯原来是一副旧耳机。我们做的是：拍下旧物，AI 认出哪些零件还能留下，再和你一起改成新东西。",
+    "这是四个演示案例，每件配着原主人的一句话。您挑一件？不挑就看耳语灯。",
+    "先看成品，再看零件：耳罩现在亮灯，头梁撑起灯头，音量旋钮改成调亮度。（耳语灯可按 E 拆开）",
+    "蓝点是用户自己的旧物，空心是平台补的料，各占多少一眼就清楚。图是 AI 效果图，我们不把它说成实物。",
+    "四件加起来，8 处零件留在新东西里继续用；克重现在是估算，试点让用户称重。用不上的零件进回收广场。",
+  ];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let sc = 0, ci = 0, exploded = false, t0 = 0, timer = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1600, innerHeight / 1000);
+    stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
+  }
+  addEventListener("resize", fit); fit();
+  C.forEach((c) => { const i = new Image(); i.src = L.imgBase + c.img; });
+  if (C[0].exploded) { const i = new Image(); i.src = L.imgBase + C[0].exploded.img; }
+
+  /* ---------- 计时 ---------- */
+  const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  function tick() {
+    const s = (Date.now() - t0) / 1000;
+    $("t").textContent = fmt(Math.min(s, 120));
+    $("clock").classList.toggle("over", s >= 105);
+    $("tag").textContent = s > 120 ? "超时 " + fmt(s - 120) : "";
+    $("bar").firstElementChild.style.width = Math.min(100, (s / 120) * 100) + "%";
+    $("bar").classList.toggle("late", s >= 105);
+    const due = s > DUE[sc] && sc < 4;
+    document.querySelectorAll(".ticks button").forEach((b, i) => b.classList.toggle("due", due && i === sc));
+  }
+  function startClock() {
+    if (t0) return;
+    t0 = Date.now(); $("clock").classList.remove("idle");
+    timer = setInterval(tick, 250); tick();
+  }
+  function resetClock() {
+    clearInterval(timer); t0 = 0; timer = 0;
+    $("t").textContent = "0:00"; $("tag").textContent = "";
+    $("clock").className = "clock idle"; $("bar").className = "bar"; $("bar").firstElementChild.style.width = "0";
+    document.querySelectorAll(".ticks button").forEach((b) => b.classList.remove("due"));
+  }
+
+  /* ---------- 图版：contain 放进盒子，返回图像在画布上的矩形 ---------- */
+  function rectIn(box, nw, nh) {
+    const s = Math.min(box.w / nw, box.h / nh), w = nw * s, h = nh * s;
+    return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
+  }
+  function plate(el, box, src, nw, nh, opt) {
+    const r = rectIn(box, nw, nh);
+    el.style.cssText = "left:0;top:0;width:1600px;height:1000px;pointer-events:none";
+    el.classList.remove("bloomed");
+    const pos = "left:" + r.x + "px;top:" + r.y + "px;width:" + r.w + "px;height:" + r.h + "px;";
+    let top = "";
+    if (opt.mode === "dev") top = '<img class="dev" src="' + src + '" alt="" style="--bx:' + opt.bloom[0] + "%;--by:" + opt.bloom[1] + '%">';
+    if (opt.mode === "keep") top = '<img class="keep" src="' + src + '" alt="" style="--mask:' + opt.mask + '">';
+    el.innerHTML = '<div class="img" style="' + pos + '"><img class="gray" src="' + src + '" alt="">' + top + "</div>";
+    return r;
+  }
+  const pt = (r, p) => [r.x + (p[0] / 100) * r.w, r.y + (p[1] / 100) * r.h];
+
+  /* ---------- S1 ---------- */
+  function buildCards() {
+    $("cards").innerHTML = C.map((c, i) =>
+      '<button class="card rv" style="animation-delay:' + (120 + i * 90) + 'ms" data-ci="' + i + '" aria-pressed="' + (i === ci) + '">' +
+      '<div class="ph' + (c.id === "woven" ? " fade" : "") + '"><img src="' + L.imgBase + c.img + '" alt="' + c.name + '"></div>' +
+      '<div class="n">' + c.no + "</div><q>" + L.nw(c.prompt) + '</q><div class="rt">' + c.item + " → " + c.to + "</div></button>").join("");
+  }
+  function markCards() {
+    document.querySelectorAll(".card").forEach((b, i) => b.setAttribute("aria-pressed", String(i === ci)));
+  }
+
+  /* ---------- S2 ---------- */
+  let s2timers = [];
+  function buildS2() {
+    s2timers.forEach(clearTimeout); s2timers = [];
+    const c = C[ci], ex = exploded && c.exploded;
+    $("s2name").textContent = c.name;
+    $("s2route").innerHTML = "<b>No. " + c.no + "</b>" + c.item + " → " + c.to + "　·　「" + c.prompt + "」";
+    $("tgl").classList.toggle("on", !!c.exploded);
+    $("tgl").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.x === (ex ? 1 : 0))));
+
+    const box = { x: 64, y: 222, w: 1000, h: 580 };
+    const src = L.imgBase + (ex ? c.exploded.img : c.img);
+    const nw = ex ? c.exploded.w : 1200, nh = ex ? c.exploded.h : 670;
+    const mats = (ex ? c.exploded.mats : c.mats).slice();
+    const r = plate($("p2"), box, src, nw, nh, { mode: ex ? "none" : "dev", bloom: c.bloom });
+
+    // 右栏按零件纵向位置排序，引线少交叉
+    const order = mats.map((m, i) => i).sort((a, b) => mats[a].pin[1] - mats[b].pin[1]);
+    const top = 250, bottom = 780, gap = (bottom - top) / order.length;
+    let pins = "", rows = "", paths = "", halos = "";
+    order.forEach((mi, k) => {
+      const m = mats[mi], p = pt(r, m.pin), y = top + gap * (k + 0.5);
+      const cls = m.old ? "old" : "add", dl = "transition-delay:" + (reduce ? 0 : k * 60) + "ms";
+      pins += '<span class="pin ' + cls + '" data-k="' + k + '" style="left:' + p[0] + "px;top:" + p[1] + "px;" + dl + '"></span>';
+      // 「原来 X」和「→ 现在 Y」各自不折行，换行只发生在箭头前
+      rows += '<div class="rowx" data-k="' + k + '" style="top:' + y + "px;" + dl + '"><div class="h"><span class="mk ' + cls + '"></span>' + m.short + "</div>" +
+        '<div class="v">' + (m.old ? '<span class="nw"><span class="k">原来</span>' + m.was + '</span><wbr><span class="nw"><span class="ar">→</span><span class="k">现在</span>' + m.now + "</span>"
+                                   : '<span class="nw"><span class="k">补料</span></span>' + L.nw(m.now)) + "</div></div>";
+      const x1 = 1100, x2 = 1124;
+      const d = "M" + p[0] + " " + p[1] + " L" + x1 + " " + y + " H" + x2;
+      halos += '<path class="halo" data-k="' + k + '" style="' + dl + '" d="' + d + '"/>';
+      paths += '<path class="' + cls + '" data-k="' + k + '" style="' + dl + '" d="' + d + '"/>';
+    });
+    // 引线层在下、蓝点在上，线头藏在点下面
+    $("p2").insertAdjacentHTML("beforeend", '<svg class="lines" viewBox="0 0 1600 1000" aria-hidden="true">' + halos + paths + "</svg>" + pins);
+    $("rows").innerHTML = rows;
+
+    // 全部引线与标注一次到位：每条只错开 60ms 淡入，进场约 0.8 秒内全部闭合
+    const reveal = () => {
+      const els = document.querySelectorAll("#p2 [data-k], #rows [data-k]");
+      els.forEach((el) => el.classList.add("show"));
+      // 入场错开用完就清掉，之后悬停高亮立即响应
+      s2timers.push(setTimeout(() => els.forEach((el) => { el.style.transitionDelay = "0ms"; }), 700));
+    };
+    if (reduce || ex) { $("p2").classList.add("bloomed"); reveal(); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => $("p2").classList.add("bloomed")));
+    s2timers.push(setTimeout(reveal, 280));
+  }
+  // 悬停一行标注或一个点：只高亮这一条，其余压暗
+  function hl(k) {
+    document.querySelectorAll("#p2 [data-k], #rows [data-k]").forEach((el) => {
+      const on = k == null || el.dataset.k === String(k);
+      el.classList.toggle("dim", !on);
+      el.classList.toggle("hot", k != null && on);
+    });
+  }
+
+  /* ---------- S3 ---------- */
+  function buildS3() {
+    const c = C[ci], k = L.kept(c), n = c.mats.length;
+    const mask = c.mats.filter((m) => m.old).map((m) =>
+      "radial-gradient(circle 120px at " + m.pin[0] + "% " + m.pin[1] + "%, #000 35%, transparent 100%)").join(",");
+    const r = plate($("p3"), { x: 64, y: 200, w: 840, h: 590 }, L.imgBase + c.img, 1200, 670, { mode: "keep", mask: mask });
+    $("p3").insertAdjacentHTML("beforeend", c.mats.map((m) => {
+      const p = pt(r, m.pin);
+      return '<span class="pin show ' + (m.old ? "old" : "add") + '" style="left:' + p[0] + "px;top:" + p[1] + 'px"></span>';
+    }).join(""));
+    $("s3k").textContent = k; $("s3n").textContent = "/ " + n;
+    $("s3says").innerHTML = L.nw(c.name + "的 " + n + " 处零件里，" + k + " 处来自你的" + c.item + "。");
+    const olds = c.mats.filter((m) => m.old).map((m) => m.short).join("、");
+    const adds = c.mats.filter((m) => !m.old).map((m) => m.short).join("、");
+    $("s3lists").innerHTML =
+      '<div><span class="mk old"></span><span class="k">你的旧物</span><span>' + olds + "</span></div>" +
+      '<div><span class="mk add"></span><span class="k">平台补料</span><span>' + adds + "</span></div>";
+  }
+
+  /* ---------- S4 ---------- */
+  function buildS4() {
+    const kept = C.reduce((a, c) => a + L.kept(c), 0), all = C.reduce((a, c) => a + c.mats.length, 0);
+    const g = C.reduce((a, c) => a + c.estG, 0);
+    const nums = document.querySelectorAll(".s4 [data-count]");
+    nums[0].dataset.count = C.length; nums[1].dataset.count = kept; nums[2].dataset.count = (g / 1000).toFixed(1);
+    $("ratio").textContent = all + " 处零件里，" + kept + " 处来自旧物";
+    $("src").innerHTML = L.nw("重量是估算（" + C.map((c) => c.item.replace("旧", "") + " " + c.estG + "g").join("、") + "），按同类物品的常见重量算，没有称重。");
+    nums.forEach((el) => {
+      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+      if (reduce) { el.textContent = to.toFixed(dec); return; }
+      const t1 = performance.now(), d = 1000;
+      const step = (now) => {
+        const q = Math.min(1, (now - t1) / d), e = 1 - Math.pow(1 - q, 3);
+        el.textContent = (to * e).toFixed(dec);
+        if (q < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- 切场景 ---------- */
+  function buildTicks() {
+    $("ticks").innerHTML = NAMES.map((n, i) =>
+      '<button data-go="' + i + '" aria-current="' + (i === sc) + '"><span>' + fmt(DUE[i]) + "</span>" + n + "</button>").join("");
+  }
+  function show(n) {
+    sc = Math.max(0, Math.min(4, n));
+    scenes.forEach((s, i) => {
+      const on = i === sc;
+      if (on && !s.classList.contains("on")) { s.classList.remove("on"); void s.offsetWidth; } // 重播入场
+      s.classList.toggle("on", on);
+    });
+    if (sc === 2) buildS2();
+    if (sc === 3) buildS3();
+    if (sc === 4) buildS4();
+    buildTicks();
+    $("notes").textContent = NOTES[sc];
+    if (t0) tick();
+  }
+  function pick(i) {
+    ci = (i + C.length) % C.length; exploded = false; markCards();
+    if (sc === 2) buildS2();
+    if (sc === 3) buildS3();
+  }
+
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "PageDown") { e.preventDefault(); startClock(); show(sc + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); show(sc - 1); }
+    else if (/^[1-4]$/.test(k)) { startClock(); pick(+k - 1); }
+    else if (k === "e" || k === "E") { if (sc === 2 && C[ci].exploded) { exploded = !exploded; buildS2(); } }
+    else if (k === "n" || k === "N") $("notes").classList.toggle("on");
+    else if (k === "g" || k === "G") $("gram").classList.toggle("hide");
+    else if (k === "r" || k === "R") { resetClock(); ci = 0; exploded = false; markCards(); show(0); }
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+  });
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card) { startClock(); pick(+card.dataset.ci); setTimeout(() => show(2), reduce ? 0 : 450); return; }
+    const t = e.target.closest("[data-go]");
+    if (t) { startClock(); show(+t.dataset.go); return; }
+    const x = e.target.closest(".tgl button");
+    if (x) { exploded = x.dataset.x === "1"; buildS2(); }
+  });
+  document.addEventListener("mouseover", (e) => {
+    if (sc !== 2) return;
+    const t = e.target.closest("#rows .rowx, #p2 .pin");
+    hl(t ? t.dataset.k : null);
+  });
+
+  // ?nogram 进来时默认不显示克重
+  if (/[?&]nogram\b/.test(location.search)) $("gram").classList.add("hide");
+  buildCards(); show(0);
+})();
+</script>
+</body>
+</html>

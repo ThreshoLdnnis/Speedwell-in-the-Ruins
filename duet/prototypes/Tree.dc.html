@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>S 婆婆纳 页面结构</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.wrap{width:1440px;background:#FAFAF7;color:#1C1F26;font-family:'Noto Sans SC',sans-serif;font-weight:400;padding:56px 64px 72px;box-sizing:border-box;--hand:"Liansheng Lingguangti","莲生灵光体","LXGW WenKai","霞鹜文楷","Long Cang","Kaiti SC","STKaiti",cursive}
+.hx{font-family:var(--hand)}
+.sub,.lbl{color:#60666D} .lbl{font-size:12px;letter-spacing:.12em}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:48px}
+.top h1{margin:0;font-family:var(--hand);font-weight:400;font-size:36px;display:flex;align-items:center;gap:12px}
+.top .t{display:flex;flex-direction:column;gap:10px}
+.top .t>span{font-size:13px;line-height:1.7;max-width:760px}
+.lg{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#60666D;min-width:260px}
+.lg span{display:flex;align-items:center;gap:10px}
+.lg i{width:26px;height:14px;display:block;box-sizing:border-box}
+.root{display:flex;flex-direction:column;align-items:center;gap:0}
+.rn{display:flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid #1F3F8F;border-radius:999px;background:#fff;font-size:15px}
+.rn b{font-family:var(--hand);font-weight:400;font-size:22px;color:#1F3F8F}
+.rs{font-size:12px;color:#60666D;margin-top:10px}
+.stem{width:1px;height:28px;background:#1F3F8F;margin-top:10px}
+.bar{height:1px;background:#1F3F8F;margin:0 calc(12.5% - 6px)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.br{display:flex;flex-direction:column;position:relative}
+.br:before{content:"";position:absolute;left:50%;top:0;width:1px;height:28px;background:#1F3F8F}
+.bh{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0 16px;background:#1F3F8F;color:#fff}
+.bt{font-size:28px;line-height:1.1}
+.bs{font-size:12px;opacity:.85}
+.kids{display:flex;flex-direction:column;gap:14px;padding:18px 0 0 22px;border-left:1px solid #1F3F8F;margin-left:18px}
+.nd{position:relative;background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px #ECEDEF}
+.nd:before{content:"";position:absolute;left:-22px;top:20px;width:22px;height:1px;background:#1F3F8F}
+.nd.open{background:transparent;box-shadow:none;border:1px dashed #1F3F8F}
+.nn{font-size:15px;font-weight:500}
+.ni{font-size:12px;line-height:1.65;color:#60666D}
+.nt{font-size:15px;line-height:1.35;color:#1F3F8F}
+.nh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pb{font-size:11px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;line-height:1.4;flex:none;display:inline-block}
+.pb.p0{background:#1F3F8F;color:#fff}
+.pb.p1{box-shadow:inset 0 0 0 1px #1F3F8F;color:#1F3F8F}
+.pb.p2{box-shadow:inset 0 0 0 1px #B9BDC3;color:#60666D}
+.bh .pb.p0{background:#fff;color:#1F3F8F} .bh .pb.p1{box-shadow:inset 0 0 0 1px #fff;color:#fff} .bh .pb.p2{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);color:rgba(255,255,255,.85)}
+.bp{display:flex;align-items:center;gap:8px;font-size:11px;opacity:.9;margin-top:6px;padding:0 12px;line-height:1.5}
+.wy{font-size:11px;line-height:1.6;color:#60666D;border-top:1px solid #ECEDEF;padding-top:6px}
+.sk{display:flex;flex-direction:column;gap:10px;margin:6px 0 0 6px;padding-left:16px;border-left:1px solid #1F3F8F}
+.nd.ch{background:#fff;box-shadow:inset 0 0 0 1px #ECEDEF} .nd.ch.open{background:transparent;box-shadow:none;border:1px dashed #1F3F8F}
+.nd.ch:before{left:-16px;width:16px}
+.route{margin:0 0 36px;padding:16px 20px;background:#fff;box-shadow:inset 0 0 0 1px #ECEDEF;display:flex;flex-direction:column;gap:8px}
+.route .steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.route .steps b{font-weight:500} .route .steps i{font-style:normal;color:#1F3F8F}
+.foot{margin-top:56px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px}
+.fb{display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.75}
+.fb .r{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #ECEDEF}
+.fb .r b{font-weight:500}
+</style>
+</helmet>
+<div class="wrap">
+<div class="top"><div class="t"><h1><svg viewBox="0 0 48 48" width="32" height="32"><g fill="#1F3F8F"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg>页面结构</h1>
+<span class="sub">按 12/12 你定的四个导航 Home / Make / Items / Profile 排。实线框是已经定了的，虚线框是还没定的，蓝色手写写着要定什么、在哪块板上看。24 个栏目里 14 个没定。每个栏目右上是优先级，下面一行灰字是依据：P0 8 个、P1 8 个、P2 8 个。</span></div>
+<div class="lg"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px #ECEDEF"></i>定了</span><span><i style="border:1px dashed #1F3F8F"></i>没定</span><span><span class="pb p0">P0</span>2 分钟路演会走到，要能点</span><span><span class="pb p1">P1</span>路演露一眼，或要接真模型，做到能看</span><span><span class="pb p2">P2</span>路演不走到，先放占位或不做</span></div></div>
+<div class="route"><span class="lbl">2 分钟路演这样走（12/12 你定从 Make 配方开始）</span>
+<div class="steps"><b>Make 配方</b><i>→</i><b>作品详情 · 做同款</b><i>→</i><b>工作台：跟造型师聊一两句，看 3D 拆开</b><i>→</i><b>缺的材料点开补上</b><i>→</i><b>定这一版</b><i>→</i><b>自己做 / 请工坊做</b><i>→</i><b>做好了</b></div></div>
+<div class="root"><div class="rn"><svg viewBox="0 0 48 48" width="22" height="22"><g fill="#1F3F8F"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><circle cx="24" cy="24" r="2.6" fill="#fff"/></svg><b>婆婆纳</b></div><span class="rs">四个导航定了（I 板）</span><div class="stem"></div></div>
+<div class="bar"></div>
+<div class="cols"><div class="br"><div class="bh"><span class="bt hx">Home</span><span class="bs">逛别人做的，收藏想做的</span><span class="bp"><span class="pb p1">P1</span><span>路演从 Make 配方开始，Home 只露一眼（12/12 你定）</span></span></div>
+<div class="kids"><div class="nd open"><span class="nh"><span class="nn">筛选和搜索</span><span class="pb p1">P1</span></span><span class="ni">全部 · 我能做的 · 灯 · 钟 · 摆件；搜旧物或想做的东西</span><span class="nt hx">没定：分类还没定</span><span class="wy">路演不会去搜，一排分类摆出来看着像样就够</span></div><div class="nd open"><span class="nh"><span class="nn">瀑布流卡片</span><span class="pb p1">P1</span></span><span class="ni">图、作品名、作者和 AI 造型师、要的材料、时间、难度</span><span class="nt hx">没定：M 板：卡片 A/B/C、列数、图片比例、标不标“能做”</span><span class="wy">路演不从这里开始，露一眼看出社区有人在做就够</span></div><div class="nd ok"><span class="nh"><span class="nn">收藏进图板</span><span class="pb p2">P2</span></span><span class="ni">收藏时选图板，也能新建</span><span class="wy">团队文档和演示主线里都没有</span></div><div class="nd open"><span class="nh"><span class="nn">“在等你的”提示条</span><span class="pb p2">P2</span></span><span class="ni">Home 顶部提醒你有项目轮到你</span><span class="nt hx">没定：J 板：放这里、放 Make 数字，还是都不要</span><span class="wy">路演里没有做到一半的项目</span></div><div class="nd open"><span class="nh"><span class="nn">作品详情</span><span class="pb p0">P0</span></span><span class="ni">大图 · 旧物留下了哪几处、变成了什么 · 拆开看 · 做同款</span><span class="nt hx">没定：抽屉还是整页；拆开看放不放这里</span><span class="wy">从配方点开也是这一页；“做同款”是进工作台的门</span></div></div></div><div class="br"><div class="bh"><span class="bt hx">Make</span><span class="bs">找配方、跟 AI 造型师改一版、做手上的项目</span><span class="bp"><span class="pb p0">P0</span><span>路演从这里开始（12/12 你定）；工作台是 PRD 里的核心交互</span></span></div>
+<div class="kids"><div class="nd ok"><span class="nh"><span class="nn">配方</span><span class="pb p0">P0</span></span><span class="ni">耳语灯 · 琥珀屏 · 织光匣 · 星穹舱</span><span class="wy">路演第一屏（12/12 你定）</span></div><div class="nd open"><span class="nh"><span class="nn">AI 造型师</span><span class="pb p1">P1</span></span><span class="ni">几位造型师各出一版，选一版放进在做的</span><span class="nt hx">没定：K 板：先挑造型师 / 先说旧物 / 一起聊；叫造型师还是设计师</span><span class="wy">团队文档只有一位设计师；几位一起出是我们加的</span></div><div class="nd open"><span class="nh"><span class="nn">工作台</span><span class="pb p0">P0</span></span><span class="ni">定下一版之前，跟造型师一起改的地方</span><span class="nt hx">没定：左右哪边放对话：团队规范和 PRD 是左边聊、右边看效果；K 板是左边当前这版、右边聊</span><span class="wy">团队规范 P0 双栏工作台；PRD 写对话共创“真做，核心交互”</span><div class="sk"><div class="nd open ch"><span class="nh"><span class="nn">当前这版</span><span class="pb p0">P0</span></span><span class="ni">成品效果 · 配方与步骤 · 拆开看（3D）</span><span class="nt hx">没定：三个 tab 还是一屏往下排</span><span class="wy">团队规范 P0：配方缺口、结构示意、3D 拆开</span></div><div class="nd open ch"><span class="nh"><span class="nn">跟造型师聊</span><span class="pb p0">P0</span></span><span class="ni">自由输入，下面 3–4 个快捷回复</span><span class="nt hx">没定：快捷回复写什么，团队说由星月定</span><span class="wy">PRD：现场要有交互感，不只是看示例</span></div><div class="nd open ch"><span class="nh"><span class="nn">切到另一位</span><span class="pb p2">P2</span></span><span class="ni">顶部换一位造型师看他那版</span><span class="nt hx">没定：只有一位造型师的话就不要</span><span class="wy">跟着 AI 造型师走，路演不一定切</span></div><div class="nd ok ch"><span class="nh"><span class="nn">缺的材料</span><span class="pb p0">P0</span></span><span class="ni">配方里缺的点开就是材料库，补上就亮</span><span class="wy">演示主线：缺材料的时候从回收广场找</span></div><div class="nd open ch"><span class="nh"><span class="nn">定这一版</span><span class="pb p0">P0</span></span><span class="ni">放进在做的，或直接选自己做 / 请工坊做</span><span class="nt hx">没定：定完先进在做的，还是直接出两个出口</span><span class="wy">团队规范 P0：DIY 和工坊两个出口</span></div></div></div><div class="nd open"><span class="nh"><span class="nn">在做的</span><span class="pb p2">P2</span></span><span class="ni">轮到你 · 工坊在做 · 做好了 · 先放着</span><span class="nt hx">没定：J 板：卡片样式和状态叫法</span><span class="wy">团队文档没有这一页，路演只做一件</span></div><div class="nd open"><span class="nh"><span class="nn">项目页</span><span class="pb p1">P1</span></span><span class="ni">顶部步骤带；配方和步骤 · 拆开看（3D）</span><span class="nt hx">没定：3D 放成一个 tab，还是放在步骤里跟着高亮</span><span class="wy">团队规范 DIY 手作模式是 P0，但 2 分钟里只停一下</span></div><div class="nd ok"><span class="nh"><span class="nn">做完以后</span><span class="pb p0">P0</span></span><span class="ni">自己做 · 请工坊做 · 发到 Home</span><span class="wy">团队规范 P0 两个出口；发到 Home 可以只给成功提示</span></div></div></div><div class="br"><div class="bh"><span class="bt hx">Items</span><span class="bs">我的旧物和能拿到的材料</span><span class="bp"><span class="pb p1">P1</span><span>演示主线：回收广场只做一个入口</span></span></div>
+<div class="kids"><div class="nd ok"><span class="nh"><span class="nn">我的旧物</span><span class="pb p1">P1</span></span><span class="ni">每件旧物、拆出的零件、留着还是送出去</span><span class="wy">路演会露一眼旧物从哪来</span></div><div class="nd open"><span class="nh"><span class="nn">材料库</span><span class="pb p1">P1</span></span><span class="ni">别人送的 · 品牌余料 · 3D 打印</span><span class="nt hx">没定：L 板：按旧物 / 按来源 / 按用途排</span><span class="wy">整页 P1；从工作台点开的那一层算 P0</span></div><div class="nd ok"><span class="nh"><span class="nn">材料详情</span><span class="pb p1">P1</span></span><span class="ni">哪来的 · 积分或价格 · 怎么拿 · 能用在哪些配方 · 要这件</span><span class="wy">演示主线：界面上叫“材料卡”</span></div><div class="nd open"><span class="nh"><span class="nn">传旧物</span><span class="pb p1">P1</span></span><span class="ni">拍照，认出是什么、能拆出什么</span><span class="nt hx">没定：只放 Items 右上，还是每页顶栏都有</span><span class="wy">演示主线：拍照不是重点，扫描做成动画</span></div></div></div><div class="br"><div class="bh"><span class="bt hx">Profile</span><span class="bs">我的记录</span><span class="bp"><span class="pb p2">P2</span><span>团队文档和演示主线里都没有这一页</span></span></div>
+<div class="kids"><div class="nd ok"><span class="nh"><span class="nn">积分</span><span class="pb p2">P2</span></span><span class="ni">送出零件得积分，要材料花积分</span><span class="wy">路演不碰</span></div><div class="nd ok"><span class="nh"><span class="nn">图板</span><span class="pb p2">P2</span></span><span class="ni">收藏的作品，拼图做封面</span><span class="wy">路演不碰</span></div><div class="nd ok"><span class="nh"><span class="nn">做过的</span><span class="pb p2">P2</span></span><span class="ni">做好的作品</span><span class="wy">路演不碰</span></div><div class="nd ok"><span class="nh"><span class="nn">克重</span><span class="pb p2">P2</span></span><span class="ni">只在做好那一刻和这里出现（12/6 定）</span><span class="wy">做好那一刻的克重跟着做完动效，这里不用做</span></div></div></div></div>
+<div class="foot">
+<div class="fb"><span class="lbl">团队文档里的叫法（还没跟这套对齐）</span><div class="r"><b>灵感广场</b><span class="sub">对应 Home</span></div><div class="r"><b>AI 造物师</b><span class="sub">对应 Make 的工作台：左右两栏，配方与步骤、结构示意、3D 拆解三个 tab，右下两个出口</span></div><div class="r"><b>旧物集市</b><span class="sub">对应 Items</span></div><div class="r"><b>+ 传旧物</b><span class="sub">团队规范放在顶栏，任何页面都能点</span></div><div class="r"><b>已再生 2.4 kg</b><span class="sub">团队规范放在顶栏；12/6 你定的是克重只在做好时和 Profile 出现</span></div></div>
+<div class="fb"><span class="lbl">3D 现在做到哪</span><div class="r"><b>耳语灯</b><span class="sub">能转、能拖进度条拆开的 3D 模型，点零件出标注（团队 12/12 早上做的）</span></div><div class="r"><b>另外三件</b><span class="sub">琥珀屏、织光匣、星穹舱还没有 3D；仓库里有生成好的合上 / 拆开图，但页面里还没接，只显示成品图加引线</span></div><div class="r"><b>3D 交给谁</b><span class="sub">12/12 你定了 3D 交给你本机的 Codex，说明在 codex-3d-prompt.md</span></div><div class="r"><b>还没接</b><span class="sub">以上都还没接进开发版页面</span></div></div>
+<div class="fb"><span class="lbl">优先级的依据</span><div class="r"><b>演示主线</b><span class="sub">12/12 定，写在规范文档里：从配方图鉴开始，扫描做成动画，回收广场只在缺材料时出现</span></div><div class="r"><b>团队规范</b><span class="sub">ui-ux-spec 第 5 节开发优先级：P0 核心闭环必做，P1 接真模型</span></div><div class="r"><b>PRD</b><span class="sub">功能清单：对话共创写“真做（核心交互）”，T5 要求现场有交互感</span></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  state = {};
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

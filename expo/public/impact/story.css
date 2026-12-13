@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+body{max-width:1580px;margin:0 auto;padding:0 5vw;color:#1c1f26;background:#fafbfc;font:16px/1.75 "PingFang SC",sans-serif}
+a,button{color:var(--ink-blue);text-underline-offset:.35em;text-decoration-thickness:1px}
+a:hover{color:#101010}
+header,.logo,.before,.caption,nav{display:flex;align-items:center;justify-content:space-between}
+header{padding:3.5vh 0;font:500 17px/1.5 "PingFang SC",sans-serif}
+.logo{gap:12px}
+main{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center;margin:3vh 0 6vh}
+h1,h2,p{margin:0}
+h1{font:400 1.5em/1.4 var(--pen)}
+h2,.before,.label,button{font:500 1.25em/1.5 "PingFang SC",sans-serif}
+h1{font-size:clamp(32px,4.28vw,70px);margin:.35em 0 .5em;letter-spacing:-.04em}
+h1 span,.label,.before{color:var(--ink-blue)}
+.label{font-size:1.15em}
+.lede{max-width:22em;font-size:clamp(16px,1.32vw,21px)}
+.before{justify-content:start;gap:5%;margin-top:5%;font-size:2.6em}
+.before img{width:29%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+.before img:last-child{width:33%}
+nav{justify-content:space-around;margin-bottom:16px}
+button{cursor:pointer;color:inherit;font-size:clamp(15px,1.25vw,20px);background:none;border:1px solid transparent;padding:.23em .7em}
+button:hover{color:var(--ink-blue)}
+button[aria-pressed=true]{color:var(--ink-blue);border-color:currentColor;border-radius:51% 44% 56% 46%}
+#shot{display:block;width:100%;height:auto;border:1px solid #d5d9e1;box-shadow:0 8px 22px #2835480d}
+.caption{gap:4%;margin-top:22px;align-items:baseline}
+.caption a{white-space:nowrap}
+p{color:#484e55}
+h2{margin-bottom:.2em}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;border-top:1px solid #c5cad4;padding:4vh 0 7vh}
+footer a{display:inline-block;margin-top:.8em}
+@media(max-width:850px){
+main,footer{display:block}
+.intro{position:relative}
+h1{font-size:6.7vw}
+.before{position:absolute;top:1%;right:0;width:37%;margin:0;justify-content:end;font-size:6vw}
+.before img,.before img:last-child{width:36%}
+.lede{max-width:none;margin-bottom:32px}
+footer div{margin:0 0 30px}
+header{font-size:16px}
+.logo img+img{width:32vw}
+.logo{gap:6px}
+button{font-size:clamp(14px,3.7vw,18px);padding:.3em}
+.caption{display:block}
+.caption a{display:inline-block;margin-top:10px}
+}
+
+@media(max-width:520px){button{font-size:3.4vw;padding:6px .22em}}
+@media(min-width:851px) and (max-width:1100px){button{font-size:1.6vw;padding:.28em .35em}}
+
+.case-link{display:inline-block;margin-top:1.25em;font-size:15px}
+#practice{display:grid;grid-template-columns:40% 56%;gap:4%;padding:4vh 0;border-top:1px solid #c5cad4;scroll-margin-top:2em}
+#practice h2{font-size:clamp(20px,1.8vw,30px);margin-top:.35em}
+#practice p+p{margin-top:.6em}
+@media(max-width:850px){#practice{display:block}#practice h2{margin-bottom:.7em}.case-link{margin:0 0 1.6em}.lede{margin-bottom:12px}}

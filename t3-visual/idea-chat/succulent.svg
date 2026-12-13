@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 265" fill="none" stroke="#1f3f8f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M35 165C13 -21 292 -25 268 175L255 174C281 -4 33 -1 48 167Z"/>
+ <path stroke-width="1.2" d="M37 150C30 -25 286 -3 264 161M42 165C18 23 205 -15 248 99M63 88l10-21m-17 36 14-29m136-20-7 13m15-4-6 9m25 9-11 3"/>
+ <defs><g id="pot"><path d="M23 169Q34 131 144 161l-9 61q-37 31-103 6Z" fill="#fafbfc"/>
+ <path d="M25 168C43 197 136 184 144 163L142 177C131 203 40 198 26 184Z" fill="#1f3f8f"/>
+ <g fill="#a8c8a2" stroke-width="2.1">
+ <path d="M82 172Q55 152 58 96Q85 107 88 145Q88 105 114 96Q119 133 92 174Z"/>
+ <path d="M83 169Q53 164 40 125Q68 128 83 157Q67 117 86 81Q108 110 86 166Q101 130 133 122Q124 163 83 169" fill="#c2d9ac"/>
+ <path d="M84 178Q42 181 31 150Q64 149 84 169Q67 140 85 119Q104 147 89 169Q108 145 137 147Q125 180 84 178Z" fill="#86b58a"/>
+ </g>
+ <path d="M33 226q62 29 99-4M34 189l4 17m-3-16 6 22m70 15 10-33m-5 37 12-41m-4 38 10-39" stroke-width="1.4"/></g></defs>
+ <use href="#pot"/><use href="#pot" transform="translate(129 -3)"/>
+ <path d="M30 242l230-6M68 249l144-8" stroke-width="1.5"/>
+</svg>

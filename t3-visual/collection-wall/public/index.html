@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收藏品墙 · 废墟里的婆婆纳</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="wall.css">
+  <script type="module" src="wall.js"></script>
+</head>
+<body>
+  <main aria-label="收藏品墙">
+    <p id="exhibit-note" hidden>预置设计图 · 模拟分享</p>
+    <section aria-label="当前作品">
+      <div class="showcase">
+        <button type="button" class="neighbor" id="previous"></button>
+        <div id="stage"></div>
+        <button type="button" class="neighbor" id="next"></button>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <h1></h1>
+        <div class="story">
+          <img id="creator" src="faces/b11.svg" alt="创作者" draggable="false">
+          <div class="bubble">
+            <svg aria-hidden="true" viewBox="0 0 360 100" preserveAspectRatio="none">
+              <path class="outline" d="M28 5 Q70 2 125 4 T248 3 Q290 2 328 5 C352 6 356 14 355 41 C354 70 361 93 329 95 Q270 98 222 96 T117 96 Q72 98 39 96 C17 95 14 91 13 77 Q12 72 13 66 Q6 66 1 70 Q8 61 13 51 C13 25 10 6 28 5Z"/>
+              <path class="outline compact" d="M30 8 Q36 8 43 9 L37 1 Q55 4 69 9 Q126 7 186 8 T320 8 Q354 7 354 21 Q351 47 355 77 Q356 96 331 96 Q210 95 169 96 T37 96 Q4 97 6 80 Q8 49 5 24 Q3 9 30 8Z"/>
+              <path d="M26 6 Q44 2 74 3 M274 97 Q310 98 329 94" opacity=".45"/>
+            </svg>
+            <p id="note"></p>
+          </div>
+          <small><span lang="en">designed with</span><img id="designer" src="faces/fang.svg" alt="AI 设计师" draggable="false"><span id="credit"></span></small>
+        </div>
+      </div>
+      <button type="button" id="favorite" aria-label="收藏当前作品" aria-pressed="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="star" d="M23 4 Q24 1 25.5 5 L31 16 Q37 16 44 17 Q47 17.5 44 20 L34 29 L36.8 41 Q37 44 34 42 Q29 38 23.6 36 L12 42 Q9 43 10 40 L12.9 28 Q7 23 3.8 19 Q1 16.5 5 16.6 L17 15.5 Q20 9 23 4Z"/>
+          <path class="pencil" d="M19 14 L23 6 M33 28 L42 20 M12 39 Q18 36 21 35"/>
+          <path class="crayon" d="M21 16 L25 12 M14 21 L26 14 M10 22 L28 16 M13 24 L32 18 M16 26 L37 20 M17 29 L31 24 M16 32 L31 27 M15 36 L32 30 M24 33 L32 32 M30 35 L33 34"/>
+        </svg>
+      </button>
+    </section>
+    <div id="wall" role="group" aria-label="选择作品"></div>
+  </main>
+</body>
+</html>

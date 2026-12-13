@@ -1,0 +1,177 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T18:20:00Z"
+ },
+ "title": "婆婆纳视觉原型",
+ "launch": {
+  "view": "canvas",
+  "page": "tone"
+ },
+ "pages": [
+  {
+   "id": "tone",
+   "name": "视觉基调"
+  },
+  {
+   "id": "proto",
+   "name": "整体结构和原型"
+  },
+  {
+   "id": "cols",
+   "name": "各个栏目"
+  }
+ ],
+ "boards": {
+  "Tree.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "title": "S 页面结构树：栏目、哪些没定、P0/P1/P2",
+   "is_interactive": false,
+   "page": "proto"
+  },
+  "Pin.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "I Home / Make / Items / Profile",
+   "is_interactive": true,
+   "page": "proto"
+  },
+  "Steps.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "J 步骤和进度：放哪里",
+   "is_interactive": true,
+   "page": "cols"
+  },
+  "Stylists.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "K Make 和多个 AI 造型师",
+   "is_interactive": true,
+   "page": "cols"
+  },
+  "Library.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "L Items 和材料库",
+   "is_interactive": true,
+   "page": "cols"
+  },
+  "Feed.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "M Home 瀑布流和卡片",
+   "is_interactive": true,
+   "page": "cols"
+  },
+  "Tone.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "T 视觉基调：定了的和没定的",
+   "is_interactive": false,
+   "page": "tone"
+  },
+  "Cyan.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2560,
+   "title": "Q 蓝晒加手写体",
+   "is_interactive": true,
+   "page": "tone"
+  },
+  "Bloom.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "title": "R 让蓝色活起来：显影 / 脉纹 / 一点暖色",
+   "is_interactive": true,
+   "page": "tone"
+  },
+  "Sprout.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "title": "U 脉纹线上长出小花：重画的花 + 做完动效",
+   "is_interactive": true,
+   "page": "tone"
+  },
+  "Side.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "G ins 式左侧导航",
+   "is_interactive": true,
+   "page": "proto"
+  },
+  "Branch.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "title": "V 进度枝条加强 + 手绘状态小动画",
+   "is_interactive": true,
+   "page": "tone"
+  }
+ },
+ "order": [
+  "Tone.dc.html",
+  "Cyan.dc.html",
+  "Bloom.dc.html",
+  "Branch.dc.html",
+  "Sprout.dc.html",
+  "Tree.dc.html",
+  "Side.dc.html",
+  "Pin.dc.html",
+  "Feed.dc.html",
+  "Stylists.dc.html",
+  "Steps.dc.html",
+  "Library.dc.html"
+ ],
+ "notes": {
+  "tone_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "视觉基调：定了的、没定的和试过的方向",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "tone"
+  },
+  "proto_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "页面结构和整体原型",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "proto"
+  },
+  "cols_t0": {
+   "x": 0,
+   "y": -300,
+   "text": "各个栏目：Home · Make · Items",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "cols"
+  }
+ },
+ "designSystems": []
+}

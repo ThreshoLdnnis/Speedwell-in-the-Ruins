@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>婆婆纳 16 · 剪影</title>
+  <path d="M25 24C8 18 8 7 19 3Q34-1 25 24C35 7 48 7 49 19Q50 31 25 24C38 31 38 41 29 43Q18 45 25 24Q10 46 3 31Q-2 15 25 24" fill="#161616"/>
+  <path d="M25 24C35 7 48 7 49 19Q50 31 25 24" fill="#486ed1"/>
+  <path d="M15 44L24 26" stroke="#161616" stroke-width="2.2"/>
+  <path d="M20 15L25 24L35 19" stroke="white" stroke-width="1.35"/>
+  <circle cx="25" cy="24" r="2.5" fill="white"/>
+</svg>

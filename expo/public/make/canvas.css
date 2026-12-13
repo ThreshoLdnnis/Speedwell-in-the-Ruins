@@ -1,0 +1,294 @@
+/* 设计室：左边对话面板，右边点阵画布。墨线框和图标跟百宝箱同一种画法。
+   Creator: Yaobii <github.com/yaobii-lab> */
+body{--edge:clamp(16px,1.9vw,30px);--chat:clamp(360px,29vw,500px);--talk:clamp(15.5px,calc(var(--chat)*.04),19px);--page:#fafbfc;--line:#dcdfe4;--tint:#edf1f9;background:var(--page)}
+.ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ink .again{stroke-width:1;opacity:.55}
+#studio{grid-template-columns:var(--chat) minmax(0,1fr);gap:14px;height:calc(100dvh - var(--bar));border:0;padding:8px clamp(16px,1.9vw,30px) 22px}
+#workspace{grid-area:1/2;background:none;overflow:visible;isolation:auto}
+#field,#compareArea{inset:5px;overflow:hidden;border-radius:15px;mix-blend-mode:normal;cursor:default}
+#field::before{display:none}
+#field:active{cursor:default}
+#field.pan{cursor:grab}
+#field.pan:active{cursor:grabbing}
+
+/* 带来的旧物在右上角「我的材料」里看 */
+.board-head{display:none!important}
+
+/* 点阵和方框 */
+#field,#brief .tray::before{background:#f1f3f6 radial-gradient(circle,#bcc3cd 1.1px,transparent 1.4px) var(--at,0 0)/var(--gap,20px) var(--gap,20px)}
+#plane{mix-blend-mode:normal;--inv:1}
+.row{position:absolute;left:0;top:0;width:280px;height:280px}
+.sheet,.row .piece{position:absolute;left:0;top:0;width:280px;height:280px;display:block;padding:0;background:#fff;border-radius:12px;box-shadow:0 0 0 calc(1px*var(--inv)) #d5dae1;isolation:isolate}
+.sheet{cursor:default}
+.sheet>img,.sheet>svg.drawing{width:100%;height:100%;object-fit:contain;padding:26px;display:block;pointer-events:none}
+.sheet>svg.drawing{stroke:#242520;stroke-width:2.1}
+#plane .sheet:focus-visible{outline:2px solid var(--blue);outline-offset:calc(4px*var(--inv))}
+.row .piece{overflow:hidden}
+.row .piece>img,.row .piece>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;padding:16px}
+.row .piece[data-status=ready]>img{filter:brightness(1.035)}
+.row .piece[data-status=ready]>img[src*="/work/images/"]{filter:brightness(1.1)}
+.row .piece>canvas{pointer-events:auto;cursor:grab;touch-action:none}
+.row .piece>canvas:active{cursor:grabbing}
+.row .piece[data-status=next]{background:none;box-shadow:none;border:calc(1.3px*var(--inv)) dashed #b4bbc6}
+.row .piece[data-status=next]:hover{border-color:var(--blue);background:#fff}
+.ticket{position:absolute;left:0;bottom:calc(100% + 7px*var(--inv));transform:scale(var(--inv));transform-origin:0 100%;display:flex;align-items:baseline;gap:7px;font-size:14.5px;line-height:1.5;color:var(--muted);white-space:nowrap;pointer-events:none}
+.ticket strong{font-weight:500;color:var(--ink)}
+.ticket small{font-size:13px;color:#6f767f;max-width:calc(560px/var(--inv));overflow:hidden;text-overflow:ellipsis}
+.on .ticket strong{color:var(--blue)}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;pointer-events:none;z-index:2}
+.ring path{vector-effect:non-scaling-stroke}
+/* 下一格：百宝箱那只手画加号 */
+.add{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:calc(8px*var(--inv));color:#858c95;font-size:calc(13px*var(--inv));transition:color .18s}
+.add svg{width:calc(27px*var(--inv));max-width:60px;stroke-width:1.9}
+.add:is(:hover,:focus-visible){color:var(--blue)}
+
+/* 生成中 */
+.ghost{opacity:.14}
+.row .piece .leaving{animation:leave 2.1s linear both}
+.row .piece .tone{position:absolute;inset:0;background:var(--blue);mix-blend-mode:screen;pointer-events:none;animation:fix 3.9s linear both}
+.develop{animation:develop 3.9s linear both}
+@keyframes develop{0%{opacity:0;filter:grayscale(1) contrast(.4) brightness(1.5)}55%{opacity:1;filter:grayscale(1)}76%{filter:grayscale(1)}100%{opacity:1;filter:none}}
+@keyframes fix{0%,62%{opacity:1}100%{opacity:0}}
+@keyframes leave{from{opacity:.14}to{opacity:0}}
+.pen{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:pen .42s ease-in-out forwards,wash .45s ease-out forwards}
+@keyframes pen{to{stroke-dashoffset:0}}
+@keyframes wash{to{fill-opacity:1}}
+.state{position:absolute;left:0;bottom:0;width:calc(280px/var(--inv));transform:scale(var(--inv));transform-origin:0 100%;display:flex;justify-content:space-between;gap:8px;padding:5px 9px 6px;font-size:12px;line-height:20px;color:var(--muted);white-space:nowrap;background:#fffffff2;border-top:1px solid var(--line);z-index:1}
+.state button{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+.state span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.state button{flex:none}
+[data-status=failed] .state{color:#963a30}
+
+#cursor{position:absolute;left:5px;top:5px;z-index:2;pointer-events:none;width:0;height:0}
+#cursor.slow{transition:transform .65s cubic-bezier(.3,.7,.2,1)}
+#cursor svg{width:20px;height:20px;fill:var(--ink);stroke:#fff;stroke-width:1.5;display:block}
+#cursor span{position:absolute;left:15px;top:16px;background:#fff;border:1px solid var(--ink);font-size:12px;line-height:18px;padding:0 7px;white-space:nowrap}
+#cursor.on svg{fill:var(--blue)}
+#cursor.on span{border-color:var(--blue);color:var(--blue)}
+#marquee{position:absolute;border:1px solid var(--blue);background:#1f3f8f12;pointer-events:none}
+
+/* 操作条 */
+/* 固定在画布顶部居中，不压住稿子 */
+#useDraft{left:50%;top:18px;right:auto;bottom:auto;translate:-50%;z-index:3;display:flex;align-items:center;background:#fff;border:1.4px solid var(--ink);border-radius:9px 11px 8px 10px;padding:3px;gap:2px;white-space:nowrap}
+#useDraft button{font-family:inherit;font-size:13px;font-weight:400;line-height:1.5;color:var(--ink);rotate:none;padding:5px 11px;border-radius:6px 7px 5px 7px;height:32px}
+#useDraft button:hover{background:var(--tint);color:var(--blue)}
+#useDraft .main{background:var(--blue);color:#fff}
+#useDraft .main:hover{background:#17316f;color:#fff}
+#useDraft button:disabled{opacity:.45}
+/* 摆法参照 Ari Desk 的设计画布：工具在底部居中，缩放在右下角 */
+#tools{left:20px;right:20px;bottom:18px;display:flex;align-items:center;justify-content:center;gap:0;min-height:0;pointer-events:none}
+#tools .dock{pointer-events:auto;display:flex;align-items:center;gap:3px;padding:4px;background:#fffffff2;border:1px solid #cfd4dc;border-radius:12px;box-shadow:0 8px 24px #1c1f2614,0 1px 3px #1c1f260d}
+#tools .zoom{position:absolute;right:0;padding:3px;border-radius:10px}
+#tools .dock button{height:36px;min-width:36px;min-height:0;margin:0;padding:0;justify-content:center;display:inline-flex;align-items:center;gap:6px;border-radius:8px;font-size:13px;font-weight:400;color:#3d424b}
+#tools .dock svg{width:18px;stroke-width:1.3}
+#tools .dock button:hover{background:#eef0f3;color:var(--ink)}
+#tools .dock button[aria-pressed=true]{background:var(--ink);color:#fff}
+#tools .dock #compare{color:#3d424b;margin:0;padding:0}
+#tools .dock i{width:1px;height:18px;background:#cfd4dc;margin:0 3px}
+#tools .zoom button{height:30px;min-width:30px;font-size:12.5px}
+#tools .zoom svg{width:16px}
+#tools #out,#tools #in{font-size:17px}
+#tools #percent{min-width:46px;justify-content:center}
+#field.noting,#field.noting .row *{cursor:crosshair}
+.pin{position:absolute;translate:-50% -50%;transform:scale(var(--inv));width:24px;height:24px;border-radius:50% 50% 50% 4px;background:var(--blue);color:#fff;font-size:12px;font-weight:500;display:grid;place-items:center;box-shadow:0 0 0 2px #fff,0 3px 8px #1c1f2640;z-index:3}
+#remark{position:absolute;z-index:6;width:256px;display:grid;gap:8px;padding:12px;background:#fff;border:1.4px solid var(--ink);border-radius:11px 12px 10px 12px;box-shadow:0 8px 24px #1c1f2620}
+#remark label{font-size:13px}
+#remark textarea{font-size:14px;border:1px solid #cfd4dc;border-radius:7px;padding:6px 9px}
+#remark textarea:focus{border-color:var(--blue)}
+#remark div{display:flex;justify-content:flex-end;gap:6px}
+#remark button{font-size:13px;padding:5px 11px;border-radius:7px}
+#remark [type=submit]{background:var(--blue);color:#fff}
+#compareBar{top:26px}
+#compareArea{inset:64px 5px 5px}
+#compareArea strong{font-family:inherit;font-size:15px;font-weight:500}
+#empty{font-family:inherit}
+
+/* 对话 */
+#chat,#brief .desk::before{background:#fff;border:1px solid #dfe2e7;border-radius:14px}
+#chat{grid-area:1/1;padding:0 18px 16px}
+#chat header{padding:13px 0 12px;border-bottom:1px solid var(--line);gap:10px}
+#chat header img{width:34px;height:34px}
+#chat header div{flex:none}
+#past{display:none}
+#doing{flex:1;min-width:0;font-size:12px;color:var(--blue);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#new{flex:none;margin:0;font-size:12px}
+#doing:empty{flex:1}
+.in-studio .turn{margin-bottom:16px}
+.in-studio .turn p{font-size:var(--talk);line-height:1.7;letter-spacing:0}
+.in-studio .turn.assistant p,#told .assistant p,#greet{border:0;background:#f1f2f4;color:var(--ink);padding:8px 13px;border-radius:12px 12px 12px 4px;max-width:94%;width:fit-content}
+.in-studio .turn.user p{background:#e7edf8;color:var(--ink);padding:7px 12px;border-radius:11px 12px 4px 11px}
+.in-studio .turn .refs{gap:6px}
+.in-studio .turn .refs{width:100%}
+.in-studio .refs button{border:1px solid #dfe2e7;border-radius:10px;padding:6px;background:#fff;width:calc((100% - 12px)/3);height:auto;aspect-ratio:1.1}
+.in-studio .refs button img{width:100%;height:100%;object-fit:contain}
+.in-studio .refs button:hover{border-color:var(--blue)}
+.in-studio .turn.user .refs{justify-content:flex-end}
+.in-studio .turn.user .refs button{width:22%}
+.in-studio .waiting{font-family:inherit;font-size:14px;line-height:1.7;color:var(--muted)}
+.in-studio .waiting img{width:38px;height:30px}
+.composer{padding:8px 0 0}
+#prompts{display:grid;gap:0;padding:0;margin:0 0 12px;border-top:1px solid var(--line)}
+#prompts:empty{border:0}
+#prompts button{font-family:inherit;font-weight:400;line-height:1.5;display:flex;align-items:center;gap:10px;min-height:46px;padding:2px 4px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);text-align:left}
+#prompts button::after{content:"";margin-left:auto;width:8px;height:8px;border:solid #9aa1aa;border-width:1.4px 1.4px 0 0;border-radius:0;rotate:45deg!important;scale:1!important;opacity:1}
+#prompts button:hover::after{border-color:var(--blue)}
+#prompts img{width:46px;height:40px;object-fit:contain}
+#selection{background:none;padding:0;margin:0 0 8px;width:100%;gap:10px}
+#reference{font-size:14px;gap:7px}
+#reference img{width:32px;height:29px}
+#paperclip{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);margin-left:auto}
+#paperclip svg{width:16px}
+#chatForm{position:relative;border:0;padding:8px 9px 8px 15px;gap:8px;align-items:flex-end}
+#chatForm .ink{stroke-width:1.4}
+#log{padding-top:16px}
+#chatForm:focus-within .ink{stroke:var(--blue)}
+#chatForm textarea{font-size:var(--talk);padding:6px 0}
+#chatForm .send{width:34px;height:34px;border-radius:9px 10px 8px 10px;position:relative}
+#chatForm .send:disabled{background:#eceef1;color:#8d939b}
+#chat .under{display:none}
+
+/* 构思：同一个版面，画布上先放带来的旧物 */
+body:not(.in-studio) #brief{min-height:0;height:calc(100dvh - var(--bar));display:grid;place-items:stretch;padding:8px clamp(16px,1.9vw,30px) 22px}
+#brief[hidden]{display:none!important}
+#brief .desk{width:auto;min-height:0;display:grid;align-items:stretch;column-gap:14px;grid-template:"who box" auto "said box" minmax(0,1fr) "say box" auto/var(--chat) minmax(0,1fr)}
+#brief .desk::before{content:"";grid-row:1/4;grid-column:1}
+#brief .welcome{grid-row:1/3;grid-column:1;z-index:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;overflow:auto;padding:0 18px}
+#host{position:static;rotate:none;display:grid;grid-template:"i n" auto "i c" auto/34px 1fr;column-gap:10px;text-align:left;padding:13px 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px;position:sticky;top:0;background:#fff;z-index:1;flex:none}
+#host img{grid-area:i;width:34px}
+#signature{position:static;rotate:none;border:0;background:none;padding:0}
+/* 英文署名是设计师自己签的，用蓝色手写体 */
+#signature,#chat h2,.mark strong,.staff-intro strong{font:400 21px/1.15 "Bradley Hand","Noteworthy","Segoe Print",cursive;color:var(--blue);letter-spacing:.01em}
+.mark{display:grid;justify-items:center;gap:3px}
+.mark span,#studioList .mark span{font-family:-apple-system,"PingFang SC",sans-serif;font-size:12px;line-height:1.35;color:var(--ink);white-space:nowrap}
+#staffView h2{font-family:inherit;font-size:17px;font-weight:500}
+#staffView #confirmStaff{font-family:inherit;font-size:14px;background:var(--blue);color:#fff;border-radius:8px;padding:8px 16px}
+#staffView #confirmStaff:disabled{background:#eceef1;color:#8d939b}
+#staffView #confirmStaff:enabled:hover{background:#17316f;color:#fff}
+#confirmStaff::after{display:none}
+#craft,#chat header small{font-size:13px;line-height:1.35;color:var(--muted)}
+#told .turn{margin-bottom:16px}
+#told .turn p{font-size:var(--talk);line-height:1.7;letter-spacing:0}
+#told .user p{background:#e7edf8;color:var(--ink);padding:7px 12px;border-radius:11px 12px 4px 11px}
+#brief .speech{width:auto;min-width:0;flex:none;padding:0;font-size:var(--talk);line-height:1.7;letter-spacing:0}
+#brief .speech>svg{display:none}
+#greet small{font-size:1em;margin-top:.5em;color:inherit}
+#brief .waiting{font-family:inherit;font-size:14px;line-height:1.7;color:var(--muted)}
+#brief .waiting img{width:38px;height:30px}
+#people{grid-row:1;grid-column:1;justify-self:end;align-self:start;margin:0;padding:20px 18px 0 0;min-height:0;z-index:2}
+#people .person{display:none}
+#people button:last-child{font-size:12px;color:var(--muted)}
+#people button:last-child:hover{color:var(--blue)}
+#brief .tray{grid-area:box;width:auto;margin:0;display:grid;place-content:center;min-height:0;position:relative}
+#brief .tray::before{content:"";position:absolute;inset:5px;border-radius:15px;--at:0 0;--gap:24px}
+#brief #goods{position:relative;display:grid;grid-template-columns:repeat(auto-fit,168px);justify-content:center;gap:38px 14px;width:min(64vw,900px);padding:24px 0 0}
+#brief .tray button{width:168px!important;height:168px!important;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #d5dae1;mix-blend-mode:normal;isolation:isolate;transition:box-shadow .18s;translate:none!important}
+#brief .tray button:hover{box-shadow:0 0 0 1.6px var(--blue)}
+#brief .tray img{padding:24px;object-position:center;filter:none;transform:none;translate:none}
+#brief .tray img.material{filter:brightness(1.073)}
+#brief .tray button span{position:absolute;bottom:calc(100% + 5px);top:auto;left:0;translate:none;rotate:none;opacity:1;font-family:inherit;font-size:14.5px;line-height:1.5;color:var(--muted)}
+#brief .tray button span::after{display:none}
+#brief .tray button:hover span{color:var(--blue)}
+#brief .rim{display:none}
+#brief .tray .bring{display:grid;place-items:center;background:none;box-shadow:none;border:1.3px dashed #b4bbc6;color:#858c95}
+#brief .tray .more{display:grid;place-items:center;font-family:inherit;font-size:15px}
+#brief .bring svg{width:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+#brief .tray .bring:hover{color:var(--blue);background:#fff;border-color:var(--blue);box-shadow:none}
+#brief .brief-compose{grid-area:say;z-index:1;width:auto;margin:0;padding:8px 18px 16px;display:flex;flex-direction:column}
+#directions{display:grid;justify-content:stretch;justify-items:stretch;gap:0;margin:0;border-top:1px solid var(--line)}
+#directions button,#begin{display:flex;align-items:center;width:100%;min-height:44px;padding:2px 4px;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;color:var(--ink);text-align:left;border-bottom:1px solid var(--line)}
+#directions button::after{content:"";margin-left:auto;width:8px;height:8px;border:solid #9aa1aa;border-width:1.4px 1.4px 0 0;border-radius:0;rotate:45deg!important;scale:1!important;opacity:1}
+#directions .prior{color:var(--muted)}
+#begin{color:var(--blue)}
+#begin:hover{text-decoration:none}
+#brief .under{order:1;padding:0;margin:0 0 12px;min-height:0}
+#brief .under .network,#switchEntry{display:none}
+#briefForm{order:2;position:relative;border:0;padding:8px 9px 8px 15px;gap:8px}
+#briefForm .ink{stroke-width:1.4}
+#briefForm:focus-within .ink{stroke:var(--blue)}
+#briefForm textarea{font-size:var(--talk);padding:6px 0}
+#briefForm .send{width:34px;height:34px;border-radius:9px 10px 8px 10px;position:relative}
+#briefForm .send:disabled{background:#eceef1;color:#8d939b}
+#templates{font-size:12px;padding:8px 0;position:relative}
+#samples{left:18px;right:18px;bottom:74px;rotate:none;border:1.4px solid var(--ink);border-radius:9px 11px 8px 10px;box-shadow:none}
+
+/* 快捷回复：跟在她最后一句话后面，不抢提问卡片的样子 */
+#prompts.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;border:0}
+#prompts.chips button{width:auto;min-height:0;padding:6px 13px;border:1px solid #c3cbdc;border-radius:99px;background:#fff;color:var(--blue);font-size:calc(var(--talk)*.9);line-height:1.5}
+#prompts.chips button::after{display:none}
+#prompts.chips button:hover{background:var(--tint);border-color:var(--blue)}
+#prompts.chips .next{background:var(--blue);border-color:var(--blue);color:#fff}
+#prompts.chips .next:hover{background:#17316f;color:#fff}
+#prompts.chips button:disabled{opacity:.45}
+.turn:not(:last-child) #prompts{display:none}
+.shot{width:62%;aspect-ratio:1.1;background:#fff;border:1px solid #dfe2e7;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.shot:hover{border-color:var(--blue)}
+.shot img{width:100%;height:100%;object-fit:contain;padding:10px}
+
+/* 分隔线 */
+main{position:relative}
+#split{position:absolute;z-index:4;left:calc(var(--edge) + var(--chat));top:8px;bottom:22px;width:14px;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+#split::after{content:"";width:4px;height:44px;border-radius:3px;background:#c3c9d2;transition:height .2s,background .2s}
+#split:is(:hover,:focus-visible)::after,.resizing #split::after{height:84px;background:var(--blue)}
+#split:focus-visible{outline:0}
+.resizing,.resizing *{cursor:col-resize!important;user-select:none}
+
+/* 提问卡片：从输入框上方升起，一个问题，三个选项 */
+.composer,#brief .brief-compose{display:flex;flex-direction:column}
+.ask{order:0;border:1px solid #cfd4dc;border-radius:13px;background:#fff;box-shadow:0 -6px 22px #1c1f2612;margin:0 0 10px;padding:4px 5px 5px;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+#selection{order:1}
+#chatForm{order:2}
+/* 设计师说完才问 */
+body:has(#greet[aria-busy=true],#log[aria-busy=true],.waiting) .ask{display:none}
+.ask-head{display:flex;align-items:center;gap:8px;padding:8px 5px 7px 10px}
+.ask-head strong{flex:1;font-size:var(--talk);font-weight:500;line-height:1.5;text-wrap:pretty}
+.ask-close{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:var(--muted)}
+.ask-close svg{width:14px}
+.ask-close:hover{background:#eef0f3}
+.ask :is(#prompts,#directions){counter-reset:n;display:grid;gap:1px;margin:0;padding:0;border:0}
+.ask :is(#prompts,#directions) button{font-size:var(--talk);counter-increment:n;display:flex;align-items:center;gap:11px;min-height:46px;padding:5px 10px;border:0;border-radius:9px}
+.ask :is(#prompts,#directions) button::before{content:counter(n);order:-1;flex:none;width:22px;height:22px;border-radius:6px;background:#eef0f3;color:var(--muted);font-size:12px;line-height:22px;text-align:center}
+.ask :is(#prompts,#directions) button::after{display:none}
+.ask :is(#prompts,#directions) button:is(:hover,:focus-visible){background:var(--tint);color:var(--blue)}
+.ask :is(#prompts,#directions) button:is(:hover,:focus-visible)::before{background:var(--blue);color:#fff}
+.ask #prompts img{order:3;margin-left:auto;width:40px;height:34px}
+#brief .ask .under{order:0;display:flex;justify-content:flex-end;gap:14px;margin:3px 0 0;padding:5px 10px 4px;border-top:1px solid var(--line)}
+.ask .under button{width:auto;min-height:28px;padding:0;border:0;font-size:13px;font-family:inherit;color:var(--muted)}
+.ask .under button:hover{color:var(--blue)}
+
+@media(max-width:1100px){body{--chat:340px}}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ body{--talk:16px}
+ #split{display:none}
+ .ticket,.ticket small{font-size:12px}
+ body:not(.in-studio) #brief{padding:10px 0 0}
+ #brief .desk{width:100%;row-gap:8px;grid-template:"box" 38% "said" minmax(0,1fr) "say" auto/100%}
+ #brief .tray{margin:0 12px}
+ #brief .desk::before{grid-row:2/4;border-radius:14px 14px 0 0}
+ #brief #goods{grid-template-columns:repeat(4,72px);gap:28px 10px;width:auto;padding-top:14px}
+ #brief .tray button{width:72px!important;height:72px!important}
+ #brief .tray img{padding:8px}
+ #brief .tray button span{font-size:11px;white-space:nowrap;max-width:78px;overflow:hidden;text-overflow:ellipsis}
+ #brief .welcome{grid-area:said;padding:0 5vw}
+ #people{grid-area:said;padding:13px 5vw 0 0}
+ #brief .brief-compose{padding:6px 5vw 10px}
+ #directions button,#begin{min-height:38px}
+ #briefForm textarea{font-size:16px}
+ #studio{grid-template-columns:100%;grid-template-rows:52% 48%;padding:10px 0 0}
+ #studio{gap:8px}
+ #workspace{grid-area:1/1;margin:0 12px}
+ #chat{grid-area:2/1;padding:0 5vw 10px;border-radius:14px 14px 0 0}
+ #chat header{padding:8px 0}
+ #tools{left:10px;right:10px;bottom:10px;justify-content:flex-start}
+ #tools #mark~*{display:none}
+ #tools :is(#move,#hand){display:none}
+ .ask-head{padding:4px 4px 3px 9px}
+ .ask :is(#prompts,#directions) button{min-height:36px;padding:2px 9px}
+ .ask #prompts img{width:32px;height:28px}
+ #chatForm textarea{font-size:16px}
+}
+@media(max-height:685px) and (min-width:741px){
+ #prompts button{min-height:38px}#prompts img{height:32px}
+}
+@media(prefers-reduced-motion:reduce){.pen,.develop,.tone,.leaving{animation-duration:.01s!important;animation-delay:0s!important}#cursor.slow{transition:none}}

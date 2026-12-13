@@ -1,0 +1,191 @@
+/* 工作台画布。操作照 Figma 的习惯，颜色用婆婆纳的白、墨、普鲁士蓝。 */
+:root{--ink:#1c1f26;--sub:#60666d;--blue:#1f3f8f;--tint:#edf1f9;--line:#e3e5e9;--canvas:#f3f4f5;--shade:#dce3ef}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{overscroll-behavior:none}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:56px minmax(0,1fr);overflow:hidden;background:#fff;color:var(--ink);font:400 14px/1.6 "Source Han Sans SC","PingFang SC",-apple-system,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0}
+button{cursor:pointer;touch-action:manipulation}
+svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+button svg,.title svg,.job svg{width:16px;height:16px;flex:none;display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+header{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);position:relative;z-index:6;background:#fff}
+.home img{display:block}
+h1{margin:0;font-size:15px;font-weight:500}
+header sw-stem{position:absolute;left:50%;translate:-50%}
+.review{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:13px;color:var(--sub)}
+.review label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.review input{accent-color:var(--blue);margin:0}
+.review div{display:flex;background:var(--canvas);border-radius:8px;padding:2px}
+.review button{padding:3px 11px;border-radius:6px}
+.review button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #1c1f2620}
+
+main{position:relative;min-height:0;display:grid;grid-template-columns:336px minmax(0,1fr)}
+#talk{grid-area:1/1;display:flex;flex-direction:column;min-height:0;background:#fff;border-right:1px solid var(--line);z-index:5}
+#board{grid-area:1/2;position:relative;overflow:hidden;background:var(--canvas);touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
+#board.pan{cursor:grab}
+#board.panning{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#links{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;stroke:#bcc3ce;stroke-width:calc(1.2px*var(--inv))}
+
+/* 稿子 */
+.node{position:absolute;width:280px;height:280px}
+.title{position:absolute;left:0;bottom:calc(100% + 6px*var(--inv));transform:scale(var(--inv));transform-origin:0 100%;display:flex;align-items:center;gap:5px;font-size:12px;line-height:18px;color:var(--sub);white-space:nowrap;max-width:calc(280px/var(--inv));cursor:default}
+.title svg{width:13px;height:13px}
+.title em{font-style:normal;color:#858b93;overflow:hidden;text-overflow:ellipsis}
+.paper{position:absolute;inset:0;background:#fff;overflow:hidden;isolation:isolate}
+.node:hover .paper{box-shadow:0 0 0 calc(1px*var(--inv)) var(--blue)}
+.node.on .paper{box-shadow:0 0 0 calc(1.6px*var(--inv)) var(--blue)}
+.node.on .title,.node.on .title em{color:var(--blue)}
+.node.on:after{content:"";position:absolute;inset:calc(-3.5px*var(--inv));pointer-events:none;--c:linear-gradient(#fff,#fff);background:var(--c) 0 0,var(--c) 100% 0,var(--c) 0 100%,var(--c) 100% 100%;background-size:calc(7px*var(--inv)) calc(7px*var(--inv));background-repeat:no-repeat;filter:drop-shadow(0 0 calc(.6px*var(--inv)) var(--blue)) drop-shadow(0 0 calc(.6px*var(--inv)) var(--blue))}
+.paper>img,.paper>canvas,.paper>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.paper>.line{padding:22px}
+.paper>svg.drawing{padding:22px;stroke:#242520;stroke-width:2.1}
+.node[data-type=model] canvas{pointer-events:auto;cursor:grab;touch-action:none}
+.node[data-type=model] canvas:active{cursor:grabbing}
+.node[data-type=items] .paper{display:grid;grid-template-columns:1fr 1fr;padding:14px;gap:8px}
+.thing{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;font-size:12px;color:var(--sub);min-height:0}
+.thing img{width:100%;height:100%;object-fit:contain;pointer-events:none;min-height:0}
+.thing:not(:first-child) img{filter:brightness(1.09)}
+
+/* 生成中：先留着上一步的晒影，再在原处长出来 */
+.ghost{opacity:.17;filter:grayscale(1)}
+.tone{position:absolute;inset:0;background:var(--blue);mix-blend-mode:screen;pointer-events:none}
+.drawing.live .stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--d) ease-in-out var(--w) forwards}
+.drawing.live .fill{fill-opacity:0;animation:ink .5s ease-out var(--f) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill-opacity:1}}
+.develop{animation:develop 4s linear both}
+.develop+.tone{animation:fix 4s linear both}
+.leaving{animation:leave 2.2s linear both}
+@keyframes develop{0%{opacity:0;filter:grayscale(1) contrast(.4) brightness(1.5)}55%{opacity:1;filter:grayscale(1) contrast(1)}75%{filter:grayscale(1)}100%{opacity:1;filter:none}}
+@keyframes fix{0%,62%{opacity:1}100%{opacity:0}}
+@keyframes leave{to{opacity:0}}
+.state{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;transform:scale(var(--inv));transform-origin:0 100%;width:calc(100%/var(--inv));padding:8px 8px 8px 12px;font-size:12px;line-height:18px;color:var(--sub);background:#fffffff0;border-top:1px solid var(--line)}
+.state span{flex:1;min-width:0}
+.state button{padding:3px 8px;border-radius:5px;color:var(--blue);flex:none}
+.state button:hover{background:var(--tint)}
+.node[data-status=queued] .paper,.node[data-status=stopped] .paper,.node[data-status=failed] .paper{background:#fafbfc}
+.node[data-status=failed] .state{color:#9b3430}
+.node[data-status=making] .paper{box-shadow:0 0 0 calc(1.6px*var(--inv)) var(--blue)}
+
+#marquee{position:absolute;border:1px solid var(--blue);background:#1f3f8f14;pointer-events:none;z-index:3}
+#actions{position:absolute;z-index:3;display:flex;gap:2px;padding:4px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #1c1f2612,0 4px 14px #1c1f261c;white-space:nowrap;font-size:13px;left:0;top:0}
+#actions button{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:7px}
+#actions button:hover{background:var(--canvas)}
+#actions .main{background:var(--blue);color:#fff}
+#actions .main:hover{background:#17316f}
+#actions button:disabled{color:#a4a9b0;background:none;cursor:default}
+
+/* 设计师的光标 */
+#cursor{position:absolute;left:0;top:0;z-index:4;pointer-events:none;transition:transform .7s cubic-bezier(.3,.7,.2,1);--c:#c4572b}
+#cursor svg{width:18px;height:18px;fill:var(--c);stroke:#fff;stroke-width:1.2;display:block}
+#cursor span{position:absolute;left:13px;top:15px;background:var(--c);color:#fff;font-size:12px;line-height:18px;padding:1px 7px;border-radius:3px 8px 8px 8px;white-space:nowrap}
+
+.tools{position:absolute;bottom:16px;left:16px;z-index:3;display:flex;gap:2px;padding:4px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #1c1f2612,0 2px 8px #1c1f2612}
+.tools.zoom{left:auto;right:16px}
+.tools button{min-width:32px;height:32px;display:grid;place-items:center;border-radius:7px;color:var(--sub)}
+.tools button:hover{background:var(--canvas)}
+.tools button[aria-pressed=true]{background:var(--tint);color:var(--blue)}
+#out,#in{font-size:17px}
+#pct{min-width:50px;font-size:12px}
+#toast{position:absolute;bottom:76px;left:50%;translate:-50%;z-index:6;display:flex;gap:14px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-size:13px}
+#toast button{color:#b9ccff}
+
+/* 对话 */
+.who{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;flex:none}
+.who img{border-radius:50%}
+.who strong{font-weight:500}
+#doing{font-size:12px;color:var(--sub);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#restart{font-size:12px;color:var(--sub);padding:3px 0;margin-left:6px;flex:none}
+#restart:hover{color:var(--blue)}
+#log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 16px 12px;display:flex;flex-direction:column;gap:14px}
+.msg{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.msg p{margin:0}
+.msg.user{align-self:flex-end;max-width:88%;background:var(--tint);padding:7px 12px;border-radius:10px}
+.msg.user small{display:block;color:var(--blue);font-size:12px}
+.msg .halt{font-size:12px;color:var(--sub)}
+.wait{color:var(--sub)}
+.wait:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(1) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.typing p:after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--blue);margin-left:2px;vertical-align:-.15em;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.jobs{margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.job{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;font-size:13px;text-align:left}
+.job+.job{border-top:1px solid var(--line)}
+.job:hover{background:#f8f9fa}
+.job svg{color:var(--sub)}
+.job span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job small{font-size:12px;color:var(--sub)}
+.job[data-status=making] small{color:var(--blue)}
+.job[data-status=failed] small{color:#9b3430}
+/* 回答选项：整行可点，选作品时带图 */
+#choices{flex:none;margin:0 16px 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#choices:empty{display:none}
+#choices button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 12px;text-align:left}
+#choices button+button{border-top:1px solid var(--line)}
+#choices button:hover{background:var(--tint);color:var(--blue)}
+#choices img{width:44px;height:40px;object-fit:contain;flex:none}
+#choices span{flex:1}
+#choices svg{color:#9aa0a8}
+form{flex:none;margin:0 16px 16px;border:1px solid #cfd3d9;border-radius:12px;padding:8px 8px 8px 12px;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:4px 8px;align-items:end;background:#fff}
+form:focus-within{border-color:var(--blue)}
+#refs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+#refs:empty{display:none}
+#refs button{display:flex;align-items:center;gap:4px;font-size:12px;line-height:18px;color:var(--blue);background:var(--tint);border-radius:5px;padding:2px 5px 2px 7px}
+#refs svg{width:12px;height:12px}
+textarea{resize:none;outline:0;min-width:0;line-height:22px;padding:5px 0;max-height:110px}
+textarea::placeholder{color:#7c828a}
+#send{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff}
+#send:hover{background:#17316f}
+#send.idle{background:#eceef1;color:#9196a0}
+
+/* 三种视觉，布局和操作完全相同 */
+/* 画廊：东西直接放在纸上，没有画框，选中时才出现边线 */
+[data-skin=paper]{--canvas:#f8f7f3;--line:#e4e3dd;--tint:#eceff6;background:#fffef9 url(/gallery/paper.svg)}
+[data-skin=paper] :is(header,#talk){background:none}
+[data-skin=paper] #board{background:#fffef9 url(/gallery/paper.svg)}
+[data-skin=paper] #world{mix-blend-mode:multiply}
+[data-skin=paper] .paper{background:none}
+[data-skin=paper] .node[data-type=photo] .paper{isolation:auto}
+[data-skin=paper] .node[data-type=photo][data-status=making] .paper{background:#fff;isolation:isolate}
+[data-skin=paper] .node:is([data-status=queued],[data-status=stopped],[data-status=failed]) .paper{background:#1c1f2608}
+[data-skin=paper] form{background:#fff}
+
+/* 百宝箱：画布是一只墨线画的箱子，对话在箱子外面 */
+[data-skin=box]{--canvas:#fafbfc;background:#fafbfc}
+[data-skin=box] header{background:none;border:0}
+[data-skin=box] #talk{background:none;border:0}
+[data-skin=box] main{padding:14px 24px 24px 0}
+[data-skin=box] #board{border:1.7px solid var(--ink);border-radius:14px 12px 15px 12px}
+[data-skin=box] .paper{border-radius:8px;background:#fff}
+[data-skin=box] #links{stroke:var(--ink);opacity:.4}
+[data-skin=box] form{border:1.5px solid var(--ink);border-radius:11px 12px 10px 12px}
+[data-skin=box] #choices{border-color:#9ba0a8}
+[data-skin=box] #choices button+button{border-color:#d5d8dd}
+
+/* 首页：纯白，细黑边标签，一块黄绿 */
+[data-skin=home]{--canvas:#fff;--line:#c9c9c7;--lime:#d8db45;--tint:#f3f4d2}
+[data-skin=home] #board{background:#fff}
+[data-skin=home] .paper{background:#fff;box-shadow:0 0 0 calc(1px*var(--inv)) #dcdcd9}
+[data-skin=home] .msg.user{background:var(--lime);border-radius:0}
+[data-skin=home] .msg.user small{color:#4b4d12}
+[data-skin=home] :is(#choices,form,.jobs,#actions,.tools,#refs button,#send,.tools button,#actions button,.review div,.review button){border-radius:0}
+[data-skin=home] .title{background:#fff;border:1px solid #999;color:#101010;padding:0 7px}
+[data-skin=home] .node.on .title{background:var(--lime);border-color:#101010;color:#101010}
+[data-skin=home] .node.on .title em{color:#4b4d12}
+[data-skin=home] #choices button:hover{background:var(--lime);color:var(--ink)}
+[data-skin=home] :is(#actions,.tools){box-shadow:0 0 0 1px #999}
+[data-skin=home] h1{font-weight:400}
+
+@media(max-width:1000px){header sw-stem{display:none}}
+@media(max-width:760px){
+ .review label,h1{display:none}
+ main,[data-skin=box] main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,48%);padding:0}
+ #board{grid-area:1/1}
+ #talk{grid-area:2/1;border:0;border-top:1px solid var(--line)}
+ textarea{font-size:16px}
+ #actions{max-width:calc(100% - 16px);overflow:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}

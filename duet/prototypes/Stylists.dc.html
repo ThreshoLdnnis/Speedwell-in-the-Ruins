@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>K 婆婆纳 Make 和多个 AI 造型师</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.side{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;border-right:1px solid #E4E9EF;padding:28px 12px 20px;display:flex;flex-direction:column;background:#FFFFFF;z-index:5;overflow:hidden;transition:width .18s ease}
+.side:hover{width:244px;box-shadow:8px 0 24px rgba(23,25,28,.06)}
+.main{position:absolute;left:72px;right:0;top:0;bottom:0;overflow-y:auto;background:#FFFFFF}
+.logo{height:56px;display:flex;align-items:center;padding:0 12px}
+.logo .full{display:none;white-space:nowrap}
+.side:hover .logo .full{display:inline}
+.side:hover .logo .mini{display:none}
+.nv{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:16px;height:52px;padding:0 12px;border-radius:12px;font-size:16px;color:#17191C}
+.nv:hover{background:#F3F4F5}
+.nv svg{flex:none}
+.nv.on{font-weight:500}
+.nv.on svg{stroke-width:2.2}
+.lb{display:none;white-space:nowrap}
+.side:hover .lb{display:inline}
+.av{width:26px;height:26px;border-radius:50%;background:#E4E9EF;box-sizing:border-box;flex:none}
+.nv.on .av{border:1px solid #17191C}
+.chip{all:unset;cursor:pointer;box-sizing:border-box;height:36px;line-height:34px;padding:0 16px;border:1px solid #E4E9EF;border-radius:999px;font-size:14px;color:#60666D;white-space:nowrap}
+.chip.on{border-color:#17191C;color:#17191C;font-weight:500}
+.search{flex:1;height:44px;border-radius:999px;background:#F3F4F5;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:15px;color:#60666D}
+.masonry{column-count:4;column-gap:20px}
+.pin{break-inside:avoid;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pfr{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#F3F4F5}
+.pfr img{width:100%;display:block;object-fit:cover}
+.tall{aspect-ratio:3/4}.sq{aspect-ratio:1/1}.wide{aspect-ratio:4/3}
+.save{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;height:36px;line-height:36px;padding:0 16px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:14px;font-weight:500;opacity:0;transition:opacity .15s}
+.pw{position:relative}
+.pw:hover .save{opacity:1}
+.save.saved{opacity:1;background:#FFFFFF;color:#17191C}
+.nm{font-size:15px;font-weight:500;color:#17191C;line-height:1.4}
+.sub{font-size:14px;color:#60666D}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:#17191C}
+.ava{width:24px;height:24px;border-radius:50%;background:#E4E9EF;flex:none}
+.meta{display:flex;align-items:center;gap:8px;font-size:14px;color:#60666D;flex-wrap:wrap}
+.star{font-size:13px;letter-spacing:1px;color:#17191C}
+.star .off{color:#B9BEC4}
+.mats{font-size:14px;color:#60666D}
+.mats .lack{color:#B9BEC4}
+.can{color:#2F55D4}
+.blink{all:unset;cursor:pointer;color:#2F55D4;font-size:14px;font-weight:500;white-space:nowrap}
+.blink:hover{color:#17191C}
+.blue{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;height:48px;line-height:48px;padding:0 28px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500;white-space:nowrap}
+.pill{all:unset;cursor:pointer;box-sizing:border-box;padding:0 18px;height:40px;line-height:38px;border:1px solid #17191C;border-radius:999px;font-size:14px;color:#17191C;text-align:center;white-space:nowrap}
+.pill:hover{background:#F3F4F5}
+.pill.done{border-color:#E4E9EF;color:#60666D;cursor:default}
+.pill.done:hover{background:none}
+.pill.sm{height:32px;line-height:30px;padding:0 14px}
+.inkp{all:unset;cursor:pointer;box-sizing:border-box;padding:0 22px;height:48px;line-height:48px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:16px;font-weight:500;white-space:nowrap}
+.inkp.saved{background:#F3F4F5;color:#17191C}
+.x{all:unset;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.x:hover{background:#F3F4F5}
+.dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;margin-top:6px}
+.dot.mine{background:#2F55D4}
+.dot.add{border:1.5px solid #2F55D4}
+.dot.lack{border:1.5px solid #B9BEC4}
+.seg{display:flex;border:1px solid #E4E9EF;border-radius:999px;padding:2px;flex:none}
+.sg{all:unset;cursor:pointer;height:30px;line-height:30px;padding:0 14px;border-radius:999px;font-size:14px;color:#60666D}
+.sg.on{background:#17191C;color:#FFFFFF}
+.tab{all:unset;cursor:pointer;height:44px;line-height:44px;font-size:15px;color:#60666D;border-bottom:2px solid transparent}
+.tab.on{color:#17191C;font-weight:500;border-bottom-color:#17191C}
+.row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #F3F4F5}
+.ptag{font-size:14px;color:#60666D;white-space:nowrap}
+.ptag.give{color:#2F55D4}
+.prj{all:unset;cursor:pointer;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%}
+.prj:hover,.prj.on{background:#F3F4F5}
+.pimg{width:64px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.step{font-size:14px;color:#B9BEC4}
+.step.on{color:#17191C;font-weight:500}
+.step.past{color:#60666D}
+.bub{max-width:340px;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.6}
+.bub.ai{background:#F3F4F5;color:#17191C;align-self:flex-start}
+.bub.me{background:#17191C;color:#FFFFFF;align-self:flex-end}
+.slot{background:#F3F4F5;border-radius:8px;flex:none}
+.pchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #E4E9EF;border-radius:12px}
+.rcard{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.rimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px;background:#EFF2F8}
+.dsg{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border:1px solid #E4E9EF;border-radius:999px}
+.dsg:hover{background:#F3F4F5}
+.lcell{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #E4E9EF;border-radius:14px}
+.lcell.hit{border-color:#2F55D4}
+.board{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.coll{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#F3F4F5}
+.coll img{width:100%;height:100%;object-fit:cover;display:block}
+.coll .big{grid-row:1 / 3}
+.coll img.none{visibility:hidden}
+.gimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.dimg{width:100%;height:100%;display:block;object-fit:cover}
+.dimg.fit{object-fit:contain}
+.veil{position:absolute;inset:0;z-index:20;background:rgba(23,25,28,.55);display:flex;align-items:center;justify-content:center}
+.bpick{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;width:100%}
+.bpick:hover{background:#F3F4F5}
+.dock{position:absolute;right:20px;bottom:20px;z-index:30;background:#FFFFFF;border:1px solid #E4E9EF;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(23,25,28,.08)}
+.dock .r{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.dock .k{font-size:14px;color:#60666D;white-space:nowrap}
+.sty{display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid #E4E9EF;border-radius:18px;flex:1;min-width:0}
+.sty.on{border-color:#2F55D4}
+.face{width:56px;height:56px;border-radius:50%;background:#E4E9EF;flex:none}
+.face.s{width:32px;height:32px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs img,.thumbs .ph0{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;background:#EFF2F8}
+.kw{font-size:14px;color:#60666D}
+.prop{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.pimgk{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#EFF2F8}
+.pslot{width:100%;aspect-ratio:4/3;border-radius:14px;background:#EFF2F8;display:flex;align-items:center;justify-content:center;font-size:14px;color:#B9BEC4}
+.big{font-size:28px;font-weight:500}
+.ichip{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:1px solid #E4E9EF;border-radius:999px;font-size:15px}
+.ichip.on{border-color:#2F55D4}
+.ichip .ic0{width:36px;height:36px;border-radius:50%;background:#F3F4F5;flex:none}
+.reply{display:flex;flex-direction:column;gap:10px;align-self:flex-start;max-width:560px;width:100%}
+.reply .hd{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.rcardk{display:flex;gap:14px;padding:12px;border:1px solid #E4E9EF;border-radius:16px;background:#FFFFFF}
+.rcardk.on{border-color:#2F55D4}
+.rcardk.off{opacity:.45}
+.rcardk img,.rcardk .ph0{width:150px;height:112px;object-fit:cover;border-radius:10px;flex:none;background:#EFF2F8}
+.studio{position:absolute;inset:0;z-index:15;background:#FFFFFF;display:flex}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}
+.fact .k{color:#60666D}
+.ok{font-size:14px;color:#2F55D4;font-weight:500}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#FFFFFF;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px">
+
+<aside class="side" aria-label="主导航">
+  <div class="logo"><span class="hand full" style="font-size:30px">婆婆纳</span><span class="hand mini" style="font-size:28px">婆</span></div>
+  <nav style="margin:auto 0;display:flex;flex-direction:column;gap:4px">
+    <button class="nv" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span class="lb">Home</span></button>
+    <button class="nv on" aria-label="Make"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"></path><path d="M12.5 7.5l4 4"></path></svg><span class="lb">Make</span></button>
+    <button class="nv" aria-label="Items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v9"></path></svg><span class="lb">Items</span></button>
+    <button class="nv" aria-label="Profile"><span class="av"></span><span class="lb">Profile</span></button>
+  </nav>
+  <button class="nv" aria-label="更多"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="lb">更多</span></button>
+</aside>
+
+<main class="main">
+  <div style="padding:28px 40px 0;display:flex;gap:32px;border-bottom:1px solid #E4E9EF">
+    <button class="tab on">配方</button>
+    <button class="tab">在做的</button>
+  </div>
+
+  <sc-if value="{{v.a}}" hint-placeholder-val="{{true}}">
+    <div style="padding:24px 40px 120px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;gap:16px">
+        <sc-for list="{{a.stylists}}" as="d" hint-placeholder-count="3">
+          <div class="{{d.cls}}">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span class="face" data-picture-slot></span>
+              <div style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
+                <span style="font-size:17px;font-weight:500">{{d.name}}</span>
+                <span class="kw">擅长{{d.good}}</span>
+              </div>
+              <button class="blue" style="height:40px;line-height:40px;padding:0 18px;font-size:14px" onClick="{{d.talk}}">找 TA 聊</button>
+            </div>
+            <span class="kw">{{d.style}}</span>
+            <div class="thumbs">
+              <sc-for list="{{d.thumbs}}" as="t" hint-placeholder-count="3">
+                <sc-if value="{{t.has}}" hint-placeholder-val="{{true}}"><img src="{{t.img}}" alt="{{t.name}}"></sc-if>
+                <sc-if value="{{t.none}}" hint-placeholder-val="{{false}}"><span class="ph0"></span></sc-if>
+              </sc-for>
+            </div>
+            <button class="blink" style="align-self:flex-start" onClick="{{d.filter}}">{{d.count}} 个配方</button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{a.chips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px 20px">
+        <sc-for list="{{a.recipes}}" as="r" hint-placeholder-count="4">
+          <div class="rcard">
+            <sc-if value="{{r.has}}" hint-placeholder-val="{{true}}"><img class="rimg" src="{{r.img}}" alt="{{r.name}}"></sc-if>
+            <sc-if value="{{r.none}}" hint-placeholder-val="{{false}}"><span class="pslot">还没有图</span></sc-if>
+            <span class="nm">{{r.name}}</span>
+            <div class="who"><span class="ava" data-picture-slot></span>AI 造型师 · {{r.sty}}</div>
+            <span class="mats">{{r.mats}}</span>
+            <div class="meta"><span>{{r.time}}</span><span class="star">{{r.on}}<span class="off">{{r.off}}</span></span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.b}}" hint-placeholder-val="{{false}}">
+    <div style="padding:32px 40px 120px;display:flex;flex-direction:column;gap:24px">
+      <span class="big">你有什么旧物？</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <sc-for list="{{b.items}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><span class="ic0" data-picture-slot></span>{{o.label}}</button></sc-for>
+        <button class="ichip"><span class="ic0"></span>传一件新的</button>
+      </div>
+      <sc-if value="{{b.picked}}" hint-placeholder-val="{{true}}">
+        <span class="sub">三位 AI 造型师各出一版{{b.item}}</span>
+        <div style="display:flex;gap:20px">
+          <sc-for list="{{b.props}}" as="p" hint-placeholder-count="3">
+            <div class="prop">
+              <sc-if value="{{p.has}}" hint-placeholder-val="{{true}}"><img class="pimgk" src="{{p.img}}" alt="{{p.name}}"></sc-if>
+              <sc-if value="{{p.none}}" hint-placeholder-val="{{false}}"><span class="pslot">还没有图</span></sc-if>
+              <div class="who"><span class="ava" data-picture-slot></span>{{p.sty}} · 擅长{{p.good}}</div>
+              <span class="nm" style="font-size:17px">{{p.name}}</span>
+              <div class="fact"><span class="k">用来</span><span>{{p.use}}</span><span class="k">样子</span><span>{{p.look}}</span><span class="k">还要</span><span>{{p.mats}}</span></div>
+              <div class="meta"><span>{{p.time}}</span><span class="star">{{p.on}}<span class="off">{{p.off}}</span></span></div>
+              <button class="pill" style="align-self:flex-start" onClick="{{p.talk}}">跟{{p.sty}}接着聊</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.c}}" hint-placeholder-val="{{false}}">
+    <div style="display:flex;flex-direction:column;height:810px">
+      <div style="flex:1;overflow-y:auto;padding:24px 40px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center">
+          <sc-for list="{{c.faces}}" as="f" hint-placeholder-count="3"><span class="face s" data-picture-slot style="margin-right:-6px;border:2px solid #FFFFFF"></span></sc-for>
+          <span class="sub" style="margin-left:16px">阿光、小森、方方都在</span>
+        </div>
+        <sc-if value="{{c.asked}}" hint-placeholder-val="{{true}}">
+          <div class="bub me">我有{{c.item}}</div>
+          <sc-for list="{{c.replies}}" as="p" hint-placeholder-count="3">
+            <div class="reply">
+              <span class="hd"><span class="ava" data-picture-slot></span>{{p.sty}}</span>
+              <div class="{{p.cls}}">
+                <sc-if value="{{p.has}}" hint-placeholder-val="{{true}}"><img src="{{p.img}}" alt="{{p.name}}"></sc-if>
+                <sc-if value="{{p.none}}" hint-placeholder-val="{{false}}"><span class="ph0"></span></sc-if>
+                <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0">
+                  <span class="nm">{{p.name}}</span>
+                  <span class="sub">{{p.use}}</span>
+                  <div class="meta"><span>{{p.time}}</span><span class="star">{{p.on}}<span class="off">{{p.off}}</span></span></div>
+                  <button class="pill sm" style="align-self:flex-start" onClick="{{p.pick}}">{{p.pickLabel}}</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </sc-if>
+      </div>
+      <div style="display:flex;gap:8px;padding:14px 40px 24px;border-top:1px solid #E4E9EF;align-items:center">
+        <span class="sub">选一件旧物发过去</span>
+        <sc-for list="{{c.items}}" as="o" hint-placeholder-count="3"><button class="pill sm" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+        <span style="flex:1"></span>
+        <sc-if value="{{c.chosen}}" hint-placeholder-val="{{false}}"><button class="blue" onClick="{{c.go}}">跟{{c.sty}}接着聊</button></sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{v.studio}}" hint-placeholder-val="{{false}}">
+    <div class="studio">
+      <div style="width:520px;flex:none;padding:24px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;border-right:1px solid #E4E9EF">
+        <button class="back" style="all:unset;cursor:pointer;font-size:14px;color:#60666D" onClick="{{st.close}}">← 配方</button>
+        <sc-if value="{{st.has}}" hint-placeholder-val="{{true}}"><img class="pimgk" src="{{st.img}}" alt="{{st.name}}"></sc-if>
+        <sc-if value="{{st.none}}" hint-placeholder-val="{{false}}"><span class="pslot">还没有图</span></sc-if>
+        <span style="font-size:20px;font-weight:500">{{st.name}}</span>
+        <span class="sub">第 {{st.ver}} 版</span>
+        <div class="fact"><span class="k">用来</span><span>{{st.use}}</span><span class="k">样子</span><span>{{st.look}}</span><span class="k">还要</span><span>{{st.mats}}</span><span class="k">时间</span><span>{{st.time}}</span><span class="k">难度</span><span class="star">{{st.on}}<span class="off">{{st.off}}</span></span></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #E4E9EF">
+          <span class="face s" data-picture-slot></span>
+          <span style="font-size:15px;font-weight:500">AI 造型师 · {{st.sty}}</span>
+          <span class="sub">擅长{{st.good}}</span>
+          <span style="flex:1"></span>
+          <div class="seg"><sc-for list="{{st.swap}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{st.chat}}" as="b" hint-placeholder-count="3"><div class="{{b.cls}}">{{b.text}}</div></sc-for>
+        </div>
+        <div style="display:flex;gap:8px;padding:0 24px 12px;flex-wrap:wrap">
+          <sc-for list="{{st.quick}}" as="q" hint-placeholder-count="3"><button class="pill sm" onClick="{{q.say}}">{{q.label}}</button></sc-for>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;padding:14px 24px;border-top:1px solid #E4E9EF">
+          <sc-if value="{{st.open}}" hint-placeholder-val="{{true}}"><button class="blue" onClick="{{st.settle}}">定这一版</button></sc-if>
+          <sc-if value="{{st.settled}}" hint-placeholder-val="{{false}}"><span class="ok">放进在做的了</span></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</main>
+
+<div class="dock">
+  <div class="r"><span class="k">找造型师</span><div class="seg"><sc-for list="{{dk.ver}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+</div>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const B = '/_blob/';
+const IMG = {
+  murmur: B + 'ca1fcf0442f87f3afb601dd690d8eda8', amber: B + '3e9d8213ae03d9a20b73ed3e208c465e',
+  woven: B + 'b2dabb38877f375b9057934d2aee8928', toy: B + '3fe7c67e54abe649d9aaab08e6e79b9b',
+  murmurW: B + 'b023544d5cb6ad3c67327f4fc7c4eb3d', amberW: B + '774892259e0e5d1b1acd06d7ebf8cba5',
+  toyA: B + 'c808499e34b17dafaf35f5a95fb216af'
+};
+// AI 造型师：名字、擅长、风格都是占位，待定
+const STY = {
+  guang: { name: '阿光', good: '灯和夜灯', style: '暖光，软材料，拆下来能洗', quick: ['再小一点', '光再暗一点', '不要露电线'] },
+  sen: { name: '小森', good: '摆件和微景', style: '苔藓、玻璃罩，让旧东西住进去', quick: ['换成多肉', '不用玻璃罩', '再小一点'] },
+  fang: { name: '方方', good: '旧电子的小家电', style: '把零件露出来，还能接着用', quick: ['零件露少一点', '能充电', '换个底座'] }
+};
+const SKEYS = ['guang', 'sen', 'fang'];
+// 配方
+const REC = [
+  { name: '旧耳机床头灯', sty: 'guang', img: IMG.murmur, mats: '旧耳机 + 水磨石底座', time: '约 2 小时', stars: 2 },
+  { name: '牛仔裤小夜灯', sty: 'guang', img: IMG.woven, mats: '旧牛仔裤 + 伞骨灯架', time: '约 1.5 小时', stars: 2 },
+  { name: '旧玩具微景球', sty: 'sen', img: IMG.toy, mats: '铁皮玩具 + 玻璃罩', time: '约 1 小时', stars: 1 },
+  { name: '玩具零件小摆件', sty: 'sen', img: IMG.toyA, mats: '玩具零件 + 底座', time: '约 1 小时', stars: 1 },
+  { name: '旧手机桌面钟', sty: 'fang', img: IMG.amber, mats: '旧手机 + 压花 + 胡桃木底座', time: '约 3 小时', stars: 3 },
+  { name: '耳罩小音箱', sty: 'fang', img: IMG.murmurW, mats: '旧耳机 + 蓝牙小板', time: '约 2 小时', stars: 3 },
+  { name: '手机屏相框', sty: 'fang', img: IMG.amberW, mats: '旧手机屏 + 木框', time: '约 2 小时', stars: 2 }
+];
+// 同一件旧物，三位造型师各出一版；没有图的是占位
+const PROPS = {
+  headphone: {
+    item: '一副旧耳机',
+    guang: { name: '旧耳机床头灯', img: IMG.murmur, use: '床头灯，旋钮调亮度', look: '耳罩透出暖光，头梁弯成灯臂', mats: '水磨石底座', time: '约 2 小时', stars: 2 },
+    sen: { name: '耳罩苔藓盆', img: '', use: '桌上的小盆栽', look: '两只耳罩种上苔藓，头梁当提手', mats: '苔藓、小石子', time: '约 1 小时', stars: 1 },
+    fang: { name: '耳罩小音箱', img: IMG.murmurW, use: '蓝牙小音箱', look: '喇叭原样留着，装进木盒', mats: '蓝牙小板、木盒', time: '约 2 小时', stars: 3 }
+  },
+  phone: {
+    item: '一台旧手机',
+    guang: { name: '手机屏小夜灯', img: '', use: '床边的小夜灯', look: '屏幕换成磨砂玻璃，背后透光', mats: '灯片、磨砂玻璃', time: '约 2 小时', stars: 2 },
+    sen: { name: '手机壳微景盒', img: '', use: '书桌上的摆件', look: '手机壳里铺苔藓，放一个小人', mats: '苔藓、小人摆件', time: '约 1 小时', stars: 1 },
+    fang: { name: '旧手机桌面钟', img: IMG.amber, use: '桌面钟，第一台手机原样留着', look: '两片玻璃夹着主板，电池仓换成时钟屏', mats: '压花、胡桃木底座', time: '约 3 小时', stars: 3 }
+  }
+};
+const ITEMS = [['headphone', '旧耳机'], ['phone', '旧手机']];
+const starOf = (n) => ({ on: '★'.repeat(n), off: '★'.repeat(3 - n) });
+const pic = (img) => ({ img, has: !!img, none: !img });
+
+class Component extends DCLogic {
+  state = { ver: 'a', filt: 'all', bItem: 'headphone', cItem: '', cPick: '', studio: null, says: [], ver2: 1, settled: false };
+  openStudio(sty, item) {
+    this.setState({ studio: { sty, item }, says: [], ver2: 1, settled: false });
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => () => this.setState(o);
+    const propOf = (item, k) => {
+      const p = PROPS[item][k];
+      const st = starOf(p.stars);
+      return Object.assign(pic(p.img), { name: p.name, use: p.use, look: p.look, mats: p.mats, time: p.time, on: st.on, off: st.off, sty: STY[k].name, good: STY[k].good });
+    };
+    // A：先挑造型师
+    const a = {
+      stylists: SKEYS.map((k) => {
+        const mine = REC.filter((r) => r.sty === k);
+        const thumbs = [0, 1, 2].map((i) => Object.assign(pic(mine[i] ? mine[i].img : ''), { name: mine[i] ? mine[i].name : '' }));
+        return {
+          name: STY[k].name, good: STY[k].good, style: STY[k].style, thumbs, count: String(mine.length),
+          cls: s.filt === k ? 'sty on' : 'sty', talk: () => this.openStudio(k, ''), filter: set({ filt: k })
+        };
+      }),
+      chips: [['all', '全部'], ...SKEYS.map((k) => [k, STY[k].name])].map(([k, label]) => ({ label, cls: s.filt === k ? 'chip on' : 'chip', pick: set({ filt: k }) })),
+      recipes: REC.filter((r) => s.filt === 'all' || r.sty === s.filt).map((r) => {
+        const st = starOf(r.stars);
+        return Object.assign(pic(r.img), { name: r.name, sty: STY[r.sty].name, mats: r.mats, time: r.time, on: st.on, off: st.off });
+      })
+    };
+    // B：先说旧物
+    const b = {
+      items: ITEMS.map(([k, label]) => ({ label, cls: s.bItem === k ? 'ichip on' : 'ichip', pick: set({ bItem: k }) })),
+      picked: !!s.bItem, item: s.bItem ? PROPS[s.bItem].item.replace('一副', '').replace('一台', '') : '',
+      props: s.bItem ? SKEYS.map((k) => Object.assign(propOf(s.bItem, k), { talk: () => this.openStudio(k, s.bItem) })) : []
+    };
+    // C：一起聊
+    const c = {
+      faces: SKEYS.map((k) => ({ name: STY[k].name })),
+      asked: !!s.cItem, item: s.cItem ? PROPS[s.cItem].item : '',
+      items: ITEMS.map(([k, label]) => ({ label, pick: set({ cItem: k, cPick: '' }) })),
+      replies: s.cItem ? SKEYS.map((k) => Object.assign(propOf(s.cItem, k), {
+        cls: !s.cPick ? 'rcardk' : s.cPick === k ? 'rcardk on' : 'rcardk off',
+        pickLabel: s.cPick === k ? '选了这个' : '要这个', pick: set({ cPick: k })
+      })) : [],
+      chosen: !!s.cPick, sty: s.cPick ? STY[s.cPick].name : '',
+      go: () => this.openStudio(s.cPick, s.cItem)
+    };
+    // 和一位造型师接着聊
+    let st = { chat: [], quick: [], swap: [] };
+    if (s.studio) {
+      const k = s.studio.sty;
+      const item = s.studio.item || 'headphone';
+      const p = propOf(item, k);
+      const chat = [];
+      if (!s.studio.item) chat.push({ cls: 'bub ai', text: '你好，我是' + STY[k].name + '。你有什么旧物？' }, { cls: 'bub me', text: '我有' + PROPS[item].item });
+      else chat.push({ cls: 'bub me', text: '我有' + PROPS[item].item });
+      chat.push({ cls: 'bub ai', text: '可以做成' + p.name + '：' + p.look + '。' });
+      s.says.forEach((t, i) => chat.push({ cls: 'bub me', text: t }, { cls: 'bub ai', text: '好，第 ' + (i + 2) + ' 版改了：' + t + '。' }));
+      const stars = starOf(PROPS[item][k].stars);
+      st = Object.assign(pic(p.img), {
+        name: p.name, ver: String(s.ver2), use: p.use, look: p.look, mats: p.mats, time: p.time, on: stars.on, off: stars.off,
+        sty: STY[k].name, good: STY[k].good, chat,
+        quick: STY[k].quick.map((t) => ({ label: t, say: () => this.setState({ says: [...s.says, t], ver2: s.ver2 + 1 }) })),
+        swap: SKEYS.map((x) => ({ label: STY[x].name, cls: x === k ? 'sg on' : 'sg', pick: () => this.openStudio(x, item) })),
+        open: !s.settled, settled: s.settled, settle: set({ settled: true }), close: set({ studio: null })
+      });
+    }
+    const v = { a: s.ver === 'a', b: s.ver === 'b', c: s.ver === 'c', studio: !!s.studio };
+    const dk = { ver: [['a', 'A 先挑造型师'], ['b', 'B 先说旧物'], ['c', 'C 一起聊']].map(([k, label]) => ({ label, cls: s.ver === k ? 'sg on' : 'sg', pick: set({ ver: k, studio: null }) })) };
+    return { v, a, b, c, st, dk };
+  }
+}
+</script>
+</body>
+</html>

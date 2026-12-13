@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配方图鉴 · 废墟里的婆婆纳</title>
+<style>
+  :root {
+    --ink: #2F2B2C;
+    --ink-2: #57514F;
+    --ink-3: #8A8382;
+    --bg: #CFCCC6;          /* 混凝土 */
+    --panel: #E3E0DB;
+    --tile-off: #D6D2CD;
+    --sw-blue: #2C55BB;
+    --sw-blue-2: #4B64C1;
+    --stamen: #F3E9A8;
+    --hand: "Liansheng Lingguangti", "莲生灵光体", "LXGW WenKai", "Kaiti SC", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; padding: 40px 24px 80px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--sw-blue); outline-offset: 3px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* 双线框面板 */
+  .panel { max-width: 1080px; margin: 0 auto; background: var(--panel); border: 2px solid var(--ink); box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6.5px var(--ink); padding: 34px 36px 26px; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .title { font-family: var(--hand); font-size: 28px; font-weight: 700; padding: 2px 18px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: #F2F0EC; }
+  .tally { display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); }
+  .tally b { color: var(--ink); font-size: 16px; margin-left: 4px; }
+  .tally .ready b { color: var(--sw-blue); }
+
+  .row { display: grid; grid-template-columns: 180px auto 1fr 156px; align-items: center; gap: 18px; padding: 16px 0 14px; border-top: 2px solid var(--ink); }
+  .row:last-child { border-bottom: 2px solid var(--ink); }
+  .label .name { font-family: var(--hand); font-size: 26px; font-weight: 700; line-height: 1.15; }
+  .label .kind { font-size: 13px; color: var(--ink-2); }
+  .label .prog { display: flex; gap: 4px; margin-top: 8px; align-items: center; font-size: 12px; color: var(--ink-2); }
+  .label .prog i { width: 14px; height: 6px; border-radius: 2px; background: var(--tile-off); box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .label .prog i.on { background: var(--sw-blue-2); box-shadow: none; }
+  .label .prog span { margin-left: 4px; }
+
+  .mats { display: grid; grid-template-columns: repeat(3, 112px); gap: 16px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .tile .sq { position: relative; width: 112px; height: 112px; border: 2px solid var(--ink); overflow: hidden; background: var(--tile-off); transition: transform .15s, box-shadow .15s; }
+  .tile .sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile.on .sq { box-shadow: 4px 4px 0 var(--ink); }
+  .tile.on:hover .sq { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .tile.off .sq { border-style: dashed; border-color: var(--ink-3); }
+  .tile.off .sq img { filter: grayscale(1) contrast(.7) brightness(1.15); opacity: .32; }
+  .tile.off .lens { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); transition: color .15s; }
+  .tile.off .lens svg { width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: rgb(243 241 237 / .9); box-sizing: content-box; }
+  .tile.off:hover .sq, .tile.off:focus-visible .sq { border-color: var(--ink); }
+  .tile.off:hover .lens { color: var(--sw-blue); }
+  .tile .nm { font-size: 13px; line-height: 1.3; max-width: 120px; }
+  .tile.off .nm { color: var(--ink-2); }
+  .tile .mark { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; }
+
+  .arrow { position: relative; height: 2px; margin: 0 4px 22px; background-image: linear-gradient(90deg, var(--ink-3) 50%, transparent 50%); background-size: 8px 2px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; width: 10px; height: 10px; border: solid var(--ink-3); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .row.ready .arrow { background-image: linear-gradient(90deg, var(--sw-blue-2) 50%, transparent 50%); }
+  .row.ready .arrow::after { border-color: var(--sw-blue-2); }
+  .product { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .product .sq { position: relative; width: 156px; height: 117px; border: 2px solid var(--ink); overflow: hidden; }
+  .product .sq img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .3s; }
+  .product.locked .sq img { filter: saturate(.25) brightness(1.05); }
+  .product .badge { position: absolute; left: 6px; top: 6px; font-size: 12px; font-weight: 600; padding: 1px 8px; border: 1.5px solid var(--ink); background: #F2F0EC; }
+  .product .badge.ready { background: var(--sw-blue); color: #fff; border-color: var(--sw-blue); }
+  .product .badge.near { background: var(--stamen); }
+  .product .nm { font-size: 13px; color: var(--ink-2); }
+
+  /* 悬停说明卡 */
+  .tip { position: fixed; z-index: 10; width: 280px; background: #F2F0EC; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+  .tip.show { opacity: 1; transform: none; }
+  .tip h4 { font-family: var(--hand); font-size: 20px; line-height: 1.25; }
+  .tip .cat { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .tip .spec { font-size: 12px; color: var(--ink-2); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--ink-3); }
+  .tip .from { margin-top: 8px; font-size: 13px; }
+  .tip .from b { display: block; font-size: 12px; color: var(--ink-2); font-weight: 600; margin-bottom: 4px; }
+  .tip .from span { display: inline-block; margin: 0 4px 4px 0; padding: 1px 8px; border: 1px solid var(--ink-3); border-radius: 4px; font-size: 12px; background: var(--panel); }
+  .tip .state { margin-top: 8px; font-size: 13px; font-weight: 600; }
+  .tip .state.have { color: var(--sw-blue); }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 16px; font-size: 13px; opacity: 0; transition: .25s; z-index: 20; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flower" viewBox="-12 -12 24 24">
+    <g fill="#4B64C1" stroke="#2F2B2C" stroke-width=".8">
+      <ellipse cx="0" cy="-5.6" rx="4.8" ry="5.6"/><ellipse cx="-5.8" cy="0" rx="5.6" ry="4.5"/>
+      <ellipse cx="5.8" cy="0" rx="5.6" ry="4.5"/><ellipse cx="0" cy="5.4" rx="3.4" ry="4.2"/>
+    </g>
+    <circle r="2.5" fill="#fff"/>
+    <circle cx="-3.6" cy="-5.6" r="1.2" fill="#F3E9A8"/><circle cx="3.6" cy="-5.6" r="1.2" fill="#F3E9A8"/>
+  </symbol>
+  <symbol id="lens" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g></symbol>
+</svg>
+
+<section class="panel">
+  <div class="head">
+    <h1 class="title">配方图鉴</h1>
+    <div class="tally tnum" id="tally"></div>
+  </div>
+  <div id="rows"></div>
+</section>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 材料信息来自 workbench/data/material-passports-v2.json；图片暂时从成品渲染图里裁出
+const M = {
+  HS01: { nm: '功放散热片', full: '退役功放铸铝散热片', cat: '工业金属旧件', spec: '约 120 × 85 × 68 mm · 460 g', from: ['旧功放', '台式机 CPU 散热器', '电子拆解回收站'] },
+  CN01: { nm: '混凝土试块', full: '断裂建筑混凝土试块', cat: '建筑余料', spec: '约 126 × 92 × 38 mm · 680 g', from: ['工地试块余料', '装修拆下的混凝土块'] },
+  OF01: { nm: '光纤和镜片', full: '侧发光光纤与手机微距镜片', cat: '光学与光源旧件', spec: '光纤 Φ3 × 140 mm，镜片 Φ14 mm · 18 g', from: ['旧手机摄像头', '光纤小夜灯'] },
+  HD01: { nm: '3.5 寸旧硬盘', full: '退役机械硬盘腔体与磁头臂', cat: '精密电子结构件', spec: '146 × 101.6 × 26.1 mm · 520 g', from: ['旧电脑', '公司机房淘汰的硬盘'] },
+  AC01: { nm: '导光板面罩', full: '废旧显示器导光板透明面罩', cat: '光学回收塑料', spec: '146 × 101.6 × 3 mm · 48 g', from: ['坏掉的显示器', '液晶电视背光板'] },
+  BT01: { nm: '苔藓刻度环', full: '苔藓蓝玻刻度环与静音机芯', cat: '生态装饰与计时模块', spec: '外径 96 mm，内径 82 mm · 34 g', from: ['花艺店余料', '碎蓝玻璃', '旧挂钟机芯'] },
+  CR01: { nm: '开裂粗陶碗', full: '开裂窑变粗陶残碗', cat: '残次陶瓷器皿', spec: '口径约 135–160 mm，高约 78 mm · 410 g', from: ['陶艺工作室窑裂次品', '家里磕坏的碗'] },
+  SP01: { nm: '自行车辐条', full: '回收自行车不锈钢辐条', cat: '金属线材旧件', spec: 'Φ2 mm，单根 260 mm × 3 · 45 g', from: ['车行换下的旧轮组'] },
+  PD01: { nm: '雾化芯舱', full: '磁吸声波雾化芯舱', cat: '声学与微雾核心模块', spec: 'Φ58 × 64 mm · 165 g', from: ['旧蓝牙音箱', '旧加湿器'] },
+  FG01: { nm: '风扇护网', full: '报废电风扇金属护网罩', cat: '金属网格旧件', spec: '直径约 220 mm · 310 g', from: ['报废台式电风扇'] },
+  NY01: { nm: '尼龙余布', full: '回收冲锋衣防撕裂尼龙', cat: '机能回收织物', spec: '展开 340 × 340 mm · 24 g', from: ['旧冲锋衣', '户外服装厂余料'] },
+  BL01: { nm: '静音涡轮', full: '拆机笔记本静音涡轮', cat: '风道与扩香旧件', spec: '70 × 70 × 12 mm · 82 g', from: ['旧笔记本散热风扇'] },
+  ST01: { nm: '机箱冲孔钢板', full: '旧电脑机箱冲孔钢板外壳', cat: '大宗钣金旧件', spec: '190 × 125 × 72 mm · 640 g', from: ['旧台式机机箱侧板'] },
+  LC01: { nm: '液晶屏光学膜', full: '报废液晶屏多层光学膜', cat: '光学回收薄膜', spec: '6 层切片，最大 160 × 55 mm', from: ['碎屏显示器', '旧笔记本屏幕'] },
+  AU01: { nm: '扬声器和功放板', full: '拆机全频扬声器与蓝牙功放板', cat: '声学电子旧件', spec: '扬声器 Φ52 mm × 2 · 210 g', from: ['旧蓝牙音箱', '条形音箱'] },
+  PR01: { nm: '打印机光轴', full: '退役打印机光轴与铝型材', cat: '精密机电旧件', spec: '立柱高 280 mm，光轴 Φ8 mm · 540 g', from: ['旧打印机', '报废 3D 打印机'] },
+  GL01: { nm: '旧玻璃瓶', full: '回收透明玻璃瓶与弹簧瓶夹', cat: '回收玻璃容器', spec: '瓶径约 55–75 mm，高约 120 mm', from: ['冷萃咖啡瓶', '药瓶'] },
+  LG01: { nm: '补光灯环', full: '全光谱植物补光灯环', cat: '照明功能模块', spec: '外径 95 mm，5 W · 96 g', from: ['旧台灯灯环'] },
+  KB01: { nm: '键盘定位板', full: '机械键盘铝合金定位板与外壳', cat: '消费电子旧件', spec: '96 × 96 × 24 mm · 235 g', from: ['坏机械键盘'] },
+  SW01: { nm: '旧键帽', full: '磨损旧键帽与蓝玻璃主键', cat: '触觉交互旧件', spec: '1U 键帽 × 6 · 42 g', from: ['旧键帽', '社区回收'] },
+  KN01: { nm: '收音机旋钮', full: '老收音机滚花金属旋钮', cat: '音频控制旧件', spec: 'Φ26 × 18 mm · 98 g', from: ['老收音机', '调音台'] },
+};
+// 我已有的旧物：材料 → 拆自哪件
+const MINE = { KB01: '坏机械键盘', SW01: '坏机械键盘', KN01: '老收音机', ST01: '旧台式机', LC01: '旧笔记本', HS01: '旧台式机', CR01: '家里的粗陶碗', GL01: '冷萃咖啡瓶', FG01: '坏电风扇' };
+const R = [
+  { name: '印痕', kind: '盲文声景盒', img: '07-palimpsest-soundbox.jpg', mats: ['KB01', 'SW01', 'KN01'] },
+  { name: '星屑', kind: '折光音箱', img: '05-shard-prism-audio.jpg', mats: ['ST01', 'LC01', 'AU01'] },
+  { name: '隙光', kind: '缝生灯', img: '01-fissure-bloom.jpg', mats: ['HS01', 'CN01', 'OF01'] },
+  { name: '露息', kind: '声波雾皿', img: '03-dew-resonance.jpg', mats: ['CR01', 'SP01', 'PD01'] },
+  { name: '芽架', kind: '水培补光灯', img: '06-sprout-gantry.jpg', mats: ['PR01', 'GL01', 'LG01'] },
+  { name: '风信', kind: '织网香器', img: '04-anemone-diffuser.jpg', mats: ['FG01', 'NY01', 'BL01'] },
+  { name: '苔钟', kind: '机芯标本', img: '02-lichen-horology.jpg', mats: ['HD01', 'AC01', 'BT01'] },
+];
+const $ = s => document.querySelector(s);
+const has = id => id in MINE;
+
+function render() {
+  const rows = R.map(r => ({ r, n: r.mats.filter(has).length })).sort((a, b) => b.n - a.n);
+  const ready = rows.filter(x => x.n === 3).length, near = rows.filter(x => x.n === 2).length;
+  $('#tally').innerHTML = `<span class="ready">可以做<b>${ready}</b></span><span>差 1 件<b>${near}</b></span><span>全部<b>${R.length}</b></span>`;
+  $('#rows').innerHTML = rows.map(({ r, n }) => {
+    const miss = 3 - n, st = miss === 0 ? ['ready', '可以做'] : miss === 1 ? ['near', '差 1 件'] : ['', `差 ${miss} 件`];
+    return `<div class="row ${miss ? '' : 'ready'}">
+      <div class="label">
+        <div class="name">${r.name}</div><div class="kind">${r.kind}</div>
+        <div class="prog tnum">${r.mats.map(id => `<i class="${has(id) ? 'on' : ''}"></i>`).join('')}<span>${n} / 3</span></div>
+      </div>
+      <div class="mats">${r.mats.map(id => has(id)
+        ? `<button class="tile on" data-m="${id}"><span class="sq"><img src="mat/${id}.jpg" alt=""><svg class="mark"><use href="#flower"/></svg></span><span class="nm">${M[id].nm}</span></button>`
+        : `<button class="tile off" data-m="${id}" aria-label="去找${M[id].nm}"><span class="sq"><img src="mat/${id}.jpg" alt=""><span class="lens"><svg><use href="#lens"/></svg></span></span><span class="nm">${M[id].nm}</span></button>`).join('')}
+      </div>
+      <span class="arrow"></span>
+      <button class="product ${miss ? 'locked' : ''}" data-p="${r.name}">
+        <span class="sq"><img src="../assets/cases/${r.img}" alt="${r.name}成品效果图"><span class="badge ${st[0]}">${st[1]}</span></span>
+        <span class="nm">${r.name} · 成品</span>
+      </button>
+    </div>`;
+  }).join('');
+}
+
+const tip = $('#tip');
+function showTip(el) {
+  const id = el.dataset.m, m = M[id], own = has(id);
+  tip.innerHTML = `<h4>${m.full}</h4><div class="cat">${m.cat}</div>
+    <div class="spec tnum">${m.spec}</div>
+    <div class="from"><b>可能来自</b>${m.from.map(f => `<span>${f}</span>`).join('')}</div>
+    <div class="state ${own ? 'have' : ''}">${own ? `你已经有了 · 拆自${MINE[id]}` : '还没有 · 点一下去找'}</div>`;
+  const b = el.querySelector('.sq').getBoundingClientRect();
+  let x = b.right + 14, y = b.top - 6;
+  if (x + 290 > innerWidth) x = b.left - 294;
+  tip.style.left = x + 'px';
+  tip.style.top = Math.max(8, Math.min(y, innerHeight - tip.offsetHeight - 8)) + 'px';
+  tip.classList.add('show');
+}
+const hideTip = () => tip.classList.remove('show');
+document.addEventListener('mouseover', e => { const t = e.target.closest('.tile'); t ? showTip(t) : hideTip(); });
+document.addEventListener('focusin', e => { const t = e.target.closest('.tile'); t ? showTip(t) : hideTip(); });
+addEventListener('scroll', hideTip, { passive: true });
+
+let tt;
+function toast(s) { const el = $('#toast'); el.textContent = s; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1800); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.matches('.tile.off')) return toast(`去材料库找「${M[t.dataset.m].nm}」· 材料库还没做`);
+  if (t.dataset.p) return toast(`${t.dataset.p}的配方详情还没做`);
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>R 让蓝色活起来</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.wrap{width:1440px;background:#FAFAF7;color:#1C1F26;font-family:'Noto Sans SC',sans-serif;font-weight:400;padding:56px 64px 72px;box-sizing:border-box;--hand:"Liansheng Lingguangti","莲生灵光体","LXGW WenKai","霞鹜文楷","Long Cang","Kaiti SC","STKaiti",cursive}
+.sub,.lbl{color:#60666D}
+.lbl{font-size:12px;letter-spacing:.12em}
+.hx{font-family:var(--hand)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;gap:48px}
+.top .t{display:flex;flex-direction:column;gap:10px}
+.top h1{margin:0;font-size:36px;font-weight:400;font-family:var(--hand);display:flex;align-items:center;gap:12px}
+.top .t>span{font-size:13px;line-height:1.7;max-width:720px}
+.refs{display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.6;min-width:300px}
+.refs b{font-weight:500;color:#1C1F26}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-bottom:80px}
+.col{display:flex;flex-direction:column;gap:16px}
+.col h2{margin:0;font-family:var(--hand);font-weight:400;font-size:28px;display:flex;align-items:baseline;gap:10px}
+.col h2 small{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:#60666D;letter-spacing:.12em}
+.note{font-size:12px;line-height:1.75;color:#60666D}
+.ctl{display:flex;gap:8px;align-items:center}
+.b{height:32px;line-height:32px;padding:0 14px;border-radius:999px;font-size:12px;cursor:pointer;border:1px solid #ECEDEF;background:#fff;color:#1C1F26}
+.b.p{background:#1F3F8F;border-color:#1F3F8F;color:#fff}
+.sg{height:30px;line-height:30px;padding:0 12px;border-radius:999px;font-size:12px;cursor:pointer;border:1px solid #ECEDEF;background:#fff;color:#60666D}
+.sg.on{border-color:#1F3F8F;color:#1F3F8F}
+
+/* 1 显影 */
+.frames{display:flex;gap:10px}
+.fr{flex:1;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#60666D}
+.fr .im{aspect-ratio:1/1;overflow:hidden;position:relative}
+.sh{width:100%;height:100%;object-fit:contain;padding:12%;box-sizing:border-box;display:block;filter:grayscale(1) contrast(3) brightness(1.6) invert(1);mix-blend-mode:screen}
+.tile{aspect-ratio:1/1;position:relative;overflow:hidden;background:#DCE3EF}
+.tile .sh{position:absolute;inset:0;opacity:.85}
+.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.tile .tg{position:absolute;left:12px;bottom:10px;font-family:var(--hand);font-size:16px;color:#1F3F8F}
+.tile.got{background:#1F3F8F} .tile.got .ph{opacity:1} .tile.got .tg{color:#fff}
+.tile.got.anim{animation:dev 3.2s ease-in-out both}
+.tile.got.anim .sh{animation:sharp 3.2s ease-in-out both}
+.tile.got.anim .ph{animation:fin 3.2s ease-in-out both}
+@keyframes dev{0%{background:#DCE3EF}62%{background:#1F3F8F}100%{background:#1F3F8F}}
+@keyframes sharp{0%{opacity:.55;filter:grayscale(1) contrast(3) brightness(1.6) invert(1) blur(3px)}62%{opacity:.95;filter:grayscale(1) contrast(3) brightness(1.6) invert(1) blur(0)}100%{opacity:0}}
+@keyframes fin{0%,62%{opacity:0}100%{opacity:1}}
+
+/* 2 脉纹 */
+.vf{display:flex;justify-content:center;padding:6px 0}
+.vl{stroke:#1F3F8F;display:block}
+.prog{display:flex;gap:0;align-items:center}
+.ps{width:72px;height:22px;position:relative}
+.ps .seg{width:72px;height:22px;stroke:#D5D8DE;stroke-dasharray:2 3}
+.ps.on .seg{stroke:#1F3F8F;stroke-dasharray:none}
+.ps .pl{display:none;position:absolute;left:0;right:2px;top:10px;height:2px;background:#E3E6EB}
+.ps.on .pl{background:#1F3F8F}
+.nov .ps .seg{display:none} .nov .ps .pl{display:block}
+.pnum{font-size:12px;color:#60666D;margin-left:10px}
+
+/* 3 一点暖色 */
+.duo{display:flex;gap:16px}
+.mc{flex:1;background:#fff;box-shadow:0 0 0 1px #ECEDEF;padding:14px;display:flex;flex-direction:column;gap:8px}
+.mc img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.mc .tt{font-family:var(--hand);font-size:19px;line-height:1.3}
+.mc .st{display:flex;align-items:center;gap:6px;font-size:15px;font-family:var(--hand);color:#1F3F8F}
+.dot{width:8px;height:8px;border-radius:50%;background:#D9A93A;display:inline-block}
+.swat{display:flex;gap:10px;align-items:center;font-size:11px;color:#60666D}
+.swat i{width:28px;height:28px;display:block}
+
+/* 合在一起 */
+.all{background:#fff;box-shadow:0 0 0 1px #ECEDEF;display:grid;grid-template-columns:520px 1fr;min-height:620px}
+.all .big{position:relative;overflow:hidden;background:#F1F2F4}
+.all .big img{width:100%;height:100%;object-fit:cover;display:block}
+.all .rt{padding:40px 48px;display:flex;flex-direction:column;gap:22px}
+.all .tt{font-family:var(--hand);font-size:32px;line-height:1.3;display:flex;align-items:center;gap:12px}
+.all .tt .fc{transition:fill .6s}
+.warm.done .tt .fc{fill:#D9A93A}
+.row{display:flex;gap:24px;align-items:flex-start}
+.row .tile{width:180px;flex:none}
+.mlist{display:flex;flex-direction:column;gap:12px;font-size:14px;padding-top:4px}
+.mlist .m{display:flex;align-items:center;gap:8px}
+.mlist i{width:7px;height:7px;border-radius:50%;background:#1F3F8F;display:block}
+.mlist .m.lack{color:#60666D} .mlist .m.lack i{background:#DCE3EF}
+.can{font-family:var(--hand);font-size:18px;color:#1F3F8F;display:flex;align-items:center;gap:8px}
+.can .dot{display:none}
+.warm.done .can .dot{display:inline-block}
+.tog{display:flex;gap:8px;align-items:center;margin-bottom:20px}
+</style>
+</helmet>
+<div class="wrap">
+<div class="top"><div class="t"><h1><svg viewBox="0 0 48 48" width="32" height="32" class=""><g fill="#1F3F8F"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><circle class="fc" cx="24" cy="24" r="2.6" fill="#fff"/></svg>让蓝色活起来</h1>
+<span class="sub">还是只有普鲁士蓝一种颜色。活力不靠加颜色，靠三件事：蓝色会显出来、线条像长出来的、做成的那一下才有一点暖色。下面每种都能点一下看，最下面是三种放在一起。</span></div>
+<div class="refs"><span class="lbl">参考</span>
+<span><b>Anna Atkins 藻类蓝晒（1843）</b>：一种蓝，靠植物轮廓和深浅不匀</span>
+<span><b>马蒂斯晚年的蓝色剪纸</b>：一种蓝，手剪的边缘带来动感</span>
+<span><b>德岛 BUAISOU 蓝染</b>：同一缸染出好几层深浅</span></div></div>
+
+<div class="cols">
+<div class="col"><h2>显影<small>1</small></h2>
+<span class="note">材料凑齐的那一刻，那块浅浅的晒影慢慢变成深蓝，像蓝晒纸曝光，然后换成原色照片。全程 3 秒左右，只发生在“凑齐了”这一下。</span>
+<div class="frames"><div class="fr"><div class="im" style="background:#DCE3EF"><img class="sh" style="filter:grayscale(1) contrast(3) brightness(1.6) invert(1) blur(3px);opacity:0.55" src="/_blob/08d762a92033a22f8f92e77ee7e76628" alt="晒影"></div><span>还缺：浅影</span></div><div class="fr"><div class="im" style="background:#7F93C2"><img class="sh" style="filter:grayscale(1) contrast(3) brightness(1.6) invert(1) blur(1.2px);opacity:0.8" src="/_blob/08d762a92033a22f8f92e77ee7e76628" alt="晒影"></div><span>刚凑齐</span></div><div class="fr"><div class="im" style="background:#1F3F8F"><img class="sh" style="filter:grayscale(1) contrast(3) brightness(1.6) invert(1) blur(0px);opacity:0.95" src="/_blob/08d762a92033a22f8f92e77ee7e76628" alt="晒影"></div><span>显好了</span></div><div class="fr"><div class="im"><img style="width:100%;height:100%;object-fit:cover;display:block" src="/_blob/3fe7c67e54abe649d9aaab08e6e79b9b" alt="铁皮机器人"></div><span>换成原色</span></div></div>
+<div class="tile {{v.t1}}"><img class="sh" src="/_blob/08d762a92033a22f8f92e77ee7e76628" alt="晒影"><img class="ph" src="/_blob/3fe7c67e54abe649d9aaab08e6e79b9b" alt="铁皮机器人"><span class="tg">{{v.t1tag}}</span></div>
+<div class="ctl"><span class="b p" onClick="{{v.d1}}">{{v.d1l}}</span></div>
+</div>
+
+<div class="col"><h2>花瓣脉纹<small>2</small></h2>
+<span class="note">婆婆纳的花瓣上有一道道深蓝细纹。把它抽出来当线：分隔线、进度条都用这种一根主线带几根细支的线，像花和叶子长出来的。</span>
+<div class="vf"><svg viewBox="0 0 48 48" width="200" height="200"><g fill="#A9BCE6"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><g fill="none" stroke="#1F3F8F" stroke-width=".42" stroke-linecap="round"><path d="M22.68 20.87Q20.74 17.74 19.00 12.17"/><path d="M23.32 20.67Q22.11 16.28 21.13 9.84"/><path d="M24.00 20.60Q24.00 15.17 24.00 7.95"/><path d="M24.68 20.67Q25.89 16.28 26.87 9.84"/><path d="M25.32 20.87Q27.26 17.74 29.00 12.17"/><path d="M20.96 25.51Q17.89 27.68 12.38 29.77"/><path d="M20.72 24.88Q16.34 26.38 9.90 27.77"/><path d="M20.61 24.21Q15.10 24.54 7.82 24.99"/><path d="M20.63 23.53Q16.10 22.57 9.55 21.98"/><path d="M20.79 22.87Q17.48 21.10 11.77 19.69"/><path d="M27.21 22.87Q30.52 21.10 36.23 19.69"/><path d="M27.37 23.53Q31.90 22.57 38.45 21.98"/><path d="M27.39 24.21Q32.90 24.54 40.18 24.99"/><path d="M27.28 24.88Q31.66 26.38 38.10 27.77"/><path d="M27.04 25.51Q30.11 27.68 35.62 29.77"/><path d="M25.32 27.13Q26.87 29.51 28.40 34.41"/><path d="M24.68 27.33Q25.66 30.79 26.53 36.46"/><path d="M24.00 27.40Q24.00 31.77 24.00 38.12"/><path d="M23.32 27.33Q22.34 30.79 21.47 36.46"/><path d="M22.68 27.13Q21.13 29.51 19.60 34.41"/></g><circle cx="24" cy="24" r="2.9" fill="#fff"/></svg></div>
+<span class="lbl">分隔线</span><svg class="vl" viewBox="0 0 380 22" width="380" height="22" fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M2 11.0C114.0 9.8 266.0 12.2 378 11.0"/><path d="M30.0 11.0q5.0 2.2 9.0 5.4"/><path d="M75.7 11.0q5.5 -2.5 10.0 -6.0"/><path d="M121.4 11.0q6.1 2.8 11.0 6.6"/><path d="M167.1 11.0q6.6 -3.0 12.0 -7.2"/><path d="M212.9 11.0q7.2 3.2 13.0 7.8"/><path d="M258.6 11.0q7.7 -3.5 14.0 -8.4"/><path d="M304.3 11.0q5.0 2.2 9.0 5.4"/><path d="M350.0 11.0q5.5 -2.5 10.0 -6.0"/></svg>
+<span class="lbl">进度：做到第几步</span>
+<div class="prog {{v.pv}}"><sc-for list="{{v.steps}}" as="s" hint-placeholder-count="5"><span class="{{s.cls}}"><svg class="seg" viewBox="0 0 96 22" width="96" height="22" fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M2 11.0C28.799999999999997 9.8 67.19999999999999 12.2 94 11.0"/><path d="M30.0 11.0q5.5 -2.5 10.0 -6.0"/><path d="M66.0 11.0q6.1 2.8 11.0 6.6"/></svg><i class="pl"></i></span></sc-for><span class="pnum">{{v.pn}}</span></div>
+<div class="ctl"><span class="b p" onClick="{{v.next}}">下一步</span><span class="b" onClick="{{v.reset}}">重来</span><span class="sg {{v.pvc}}" onClick="{{v.pvt}}">{{v.pvl}}</span></div>
+</div>
+
+<div class="col"><h2>一点暖色<small>3</small></h2>
+<span class="note">平时页面上只有蓝。做成了那一刻，小花的花心和一个小圆点变成栀黄，像开了一朵花。栀黄只用来填小点，不用来写字，它在白底上对比度不到 3:1。</span>
+<div class="duo">
+<div class="mc"><img src="/_blob/c808499e34b17dafaf35f5a95fb216af" alt="铁皮机器人"><span class="tt">铁皮机器人住进了苔藓里</span><span class="st"><svg viewBox="0 0 48 48" width="16" height="16" class=""><g fill="#1F3F8F"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><circle class="fc" cx="24" cy="24" r="2.6" fill="#fff"/></svg>动手中，第 3 步</span></div>
+<div class="mc"><img src="/_blob/c808499e34b17dafaf35f5a95fb216af" alt="铁皮机器人"><span class="tt">铁皮机器人住进了苔藓里</span><span class="st"><svg viewBox="0 0 48 48" width="16" height="16" class=""><g fill="#1F3F8F"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><circle class="fc" cx="24" cy="24" r="2.6" fill="#D9A93A"/></svg>做好了<i class="dot"></i></span></div>
+</div>
+<div class="swat"><i style="background:#1F3F8F"></i>普鲁士蓝 #1F3F8F<i style="background:#D9A93A;margin-left:14px;width:14px;height:14px;border-radius:50%"></i>栀黄 #D9A93A，只填小点</div>
+</div>
+</div>
+
+<div class="tog"><span class="lbl" style="margin-right:8px">三种放在一起：从还缺一样到做好</span><sc-for list="{{v.togs}}" as="g" hint-placeholder-count="3"><span class="{{g.cls}}" onClick="{{g.pick}}">{{g.label}}</span></sc-for></div>
+<div class="all {{v.allc}}">
+<div class="big"><img src="/_blob/c808499e34b17dafaf35f5a95fb216af" alt="铁皮机器人住进了苔藓里"></div>
+<div class="rt">
+<span class="tt"><svg viewBox="0 0 48 48" width="30" height="30" class="tf"><g fill="#1F3F8F"><ellipse cx="24" cy="14.5" rx="6.6" ry="8.4"/><ellipse cx="14.2" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="33.8" cy="24.6" rx="8.2" ry="6.6"/><ellipse cx="24" cy="33.6" rx="4.6" ry="5.8"/></g><circle class="fc" cx="24" cy="24" r="2.6" fill="#fff"/></svg>铁皮机器人住进了苔藓里</span>
+<span class="sub" style="font-size:13px">老周 · AI 造型师 小木 · 约 2 小时</span>
+<div class="row"><div class="tile {{v.t2}}"><img class="sh" src="/_blob/08d762a92033a22f8f92e77ee7e76628" alt="晒影"><img class="ph" src="/_blob/3fe7c67e54abe649d9aaab08e6e79b9b" alt="铁皮机器人"><span class="tg">{{v.t2tag}}</span></div>
+<div class="mlist"><span class="{{v.m1}}"><i></i>铁皮机器人</span><span class="m"><i></i>旧玻璃瓶</span><span class="m"><i></i>一小块苔藓</span></div></div>
+<span class="lbl">做到第几步</span>
+<div class="prog {{v.pv2}}"><sc-for list="{{v.steps2}}" as="s" hint-placeholder-count="5"><span class="{{s.cls}}"><svg class="seg" viewBox="0 0 96 22" width="96" height="22" fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M2 11.0C28.799999999999997 9.8 67.19999999999999 12.2 94 11.0"/><path d="M30.0 11.0q5.5 -2.5 10.0 -6.0"/><path d="M66.0 11.0q6.1 2.8 11.0 6.6"/></svg><i class="pl"></i></span></sc-for><span class="pnum">{{v.pn2}}</span></div>
+<span class="can"><i class="dot"></i>{{v.can}}</span>
+<div class="ctl"><span class="b p" onClick="{{v.go}}">{{v.gol}}</span></div>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  state = { d1: false, step: 2, vein: true, stage: 0, on: { dev: true, vein: true, warm: true } };
+  renderVals() {
+    const s = this.state, set = o => this.setState(o);
+    const steps = n => [1,2,3,4,5].map(i => ({ cls: i <= n ? 'ps on' : 'ps' }));
+    const n2 = [2,3,5][s.stage];
+    const togs = [['dev','显影'],['vein','脉纹'],['warm','暖色']].map(([k,label]) => ({ label, cls: s.on[k] ? 'sg on' : 'sg', pick: () => set({ on: { ...s.on, [k]: !s.on[k] } }) }));
+    return { v: {
+      t1: s.d1 ? 'got anim' : 'lack', t1tag: s.d1 ? '齐了' : '还缺',
+      d1: () => set({ d1: !s.d1 }), d1l: s.d1 ? '回到还缺' : '凑齐了',
+      steps: steps(s.step), pn: s.step + ' / 5',
+      next: () => set({ step: Math.min(5, s.step + 1) }), reset: () => set({ step: 0 }),
+      pv: s.vein ? '' : 'nov', pvc: s.vein ? 'on' : '', pvl: s.vein ? '脉纹线' : '普通线', pvt: () => set({ vein: !s.vein }),
+      togs,
+      allc: (s.on.warm ? 'warm' : '') + (s.stage === 2 ? ' done' : ''),
+      t2: s.stage === 0 ? 'lack' : (s.on.dev ? 'got anim' : 'got'), t2tag: s.stage === 0 ? '还缺' : '齐了',
+      m1: s.stage === 0 ? 'm lack' : 'm',
+      steps2: steps(n2), pn2: n2 + ' / 5', pv2: s.on.vein ? '' : 'nov',
+      can: ['还缺铁皮机器人，广场上有人在送', '材料都齐了，可以开始做', '做好了'][s.stage],
+      gol: ['我拿到了铁皮机器人', '做完了', '再看一遍'][s.stage],
+      go: () => set({ stage: (s.stage + 1) % 3 }),
+    } };
+  }
+}
+</script>
+</body>
+</html>

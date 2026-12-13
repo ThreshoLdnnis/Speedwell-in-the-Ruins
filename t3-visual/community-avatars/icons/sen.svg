@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #active:target .branch { transform-origin: 34px 99px; animation: wind 2.6s ease-in-out infinite }
+      #active:target .leaf { transform-origin: 52px 65px; animation: rustle 2.6s ease-in-out infinite }
+      @keyframes wind { 28% { transform: rotate(-12deg) } 64% { transform: rotate(5deg) } }
+      @keyframes rustle { 39% { transform: rotate(-7deg) } 76% { transform: rotate(4deg) } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #active:target { opacity: .8 }
+    }
+  </style>
+  <clipPath id="disc"><circle cx="50" cy="50" r="46"/></clipPath>
+  <g id="active" clip-path="url(#disc)">
+    <path fill="#d9dfc0" d="M0 0h100v100H0z"/>
+    <path fill="#83965b" d="M34 94Q44 36 112 23Q106 81 34 94Z"/>
+    <g class="branch" fill="#244b3d">
+      <path d="M30 103C40 76 50 56 66 32C58 48 49 66 37 104Z"/>
+      <path d="M43 78Q4 73 0 36Q37 43 43 78ZM43 75C56 52 78 48 99 54C85 72 63 79 43 75Z"/>
+      <path class="leaf" d="M51 59C31 46 28 23 36 13C53 24 56 42 51 59ZM58 47C55 22 67 8 90 1C90 22 77 39 58 47Z"/>
+    </g>
+  </g>
+</svg>

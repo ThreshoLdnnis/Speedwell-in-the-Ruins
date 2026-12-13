@@ -1,0 +1,6 @@
+# Local release trees and private QA evidence stay out of source control.
+build/
+personal/
+qa/
+__pycache__/
+*.pyc

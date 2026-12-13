@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #active:target .glass { transform-origin: 50px 50px; animation: orbit 2.6s linear infinite }
+      #active:target .ripple { animation: lift 2.6s ease-in-out infinite }
+      @keyframes orbit { to { transform: rotate(360deg) } }
+      @keyframes lift { 50% { transform: translate(-6px,12px) } }
+    }
+  </style>
+  <clipPath id="disc"><circle cx="50" cy="50" r="46"/></clipPath>
+  <g id="active" clip-path="url(#disc)">
+    <path fill="#453a73" d="M0 0H100V100H0Z"/>
+    <circle class="ripple" cx="30" cy="29" r="34" fill="#a093e2"/>
+    <g class="glass">
+      <ellipse cx="60" cy="57" rx="25" ry="40" fill="#78dacd" transform="rotate(38 60 57)"/>
+      <circle cx="65" cy="22" r="8" fill="#e0f8ec"/>
+    </g>
+    <path d="M12 88C9 62 32 39 54 41C83 44 81 76 59 98Z" fill="#d9d0ff" opacity=".65"/>
+    <g class="ripple"><ellipse cx="49" cy="48" rx="43" ry="21" transform="rotate(-36 49 48)" fill="none" stroke="#fffef1" stroke-width="3"/></g>
+  </g>
+</svg>

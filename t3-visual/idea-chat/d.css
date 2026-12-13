@@ -1,0 +1,99 @@
+/* 参照首页、画廊、百宝箱：纸面上一件主角，旧物在页底，名字和动作手写。 */
+:root{--ink:#1c1f26;--sub:#60666d;--blue:#1f3f8f;--anchor:33svh;--hero:min(47svh,42vw);--side:min(21svh,15vw)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100svh;overflow:hidden;background:#fffef9 url(/gallery/paper.svg);color:var(--ink);font:400 15px/1.6 -apple-system,"PingFang SC","Source Han Sans SC",sans-serif;-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:1.5px solid var(--blue);outline-offset:4px}
+header{position:absolute;inset:24px 3% auto;display:flex;align-items:center;gap:9px;z-index:5}
+.home img{display:block;transition:transform .4s ease}
+.home:hover img{transform:rotate(45deg)}
+.tag{border:1px solid #989997;line-height:1.3;padding:.02em .8em;rotate:-4deg;background:#fff}
+.tag:hover,#past:hover{color:var(--blue);border-color:currentColor}
+header sw-stem{position:absolute;left:50%;transform:translateX(-50%)}
+#past{margin-left:auto;min-height:40px;font-size:14px}
+main{position:absolute;inset:0}
+
+/* 每件东西只有两种位置：中间，或者边上。 */
+.piece{position:absolute;left:var(--x,50%);top:var(--y,var(--anchor));width:var(--hero);aspect-ratio:1;translate:-50% -50%;scale:var(--s,1);transition:left .55s cubic-bezier(.2,.75,.2,1),top .55s cubic-bezier(.2,.75,.2,1),scale .55s cubic-bezier(.2,.75,.2,1),opacity .3s;display:grid;place-items:center;mix-blend-mode:multiply}
+.piece img,.piece canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.piece canvas{cursor:grab;touch-action:none}
+.piece canvas:active{cursor:grabbing}
+.piece[data-id=photo] img{filter:brightness(1.02)}
+.piece[data-id=old][data-at=center] img{padding:8% 7% 2%}
+.piece[data-at=left]{--x:17%;--y:40svh;--s:.42}
+.piece[data-at=right]{--x:83%;--y:36svh;--s:.42}
+.piece[data-at=off]{opacity:0;pointer-events:none;visibility:hidden;--s:.3}
+.piece span{position:absolute;top:100%;font:400 50px/1.4 var(--pen);color:var(--sub);white-space:nowrap;rotate:-2deg}
+.piece[data-at=center] span,.piece[data-at=center] .call{display:none}
+.piece[data-at=center]:is(button){cursor:default}
+.call{position:absolute;inset:0}
+@media(hover:hover){
+ .piece:is([data-at=left],[data-at=right]):hover :is(img,canvas){transform:scale(1.09) rotate(-2deg)}
+ .piece:hover span{color:var(--blue)}
+}
+
+.caption{position:absolute;top:calc(var(--anchor) + var(--hero)*.5 + .6svh);left:50%;translate:-50%;width:min(540px,92vw);display:flex;flex-direction:column;align-items:center}
+.name{position:relative;rotate:-1deg}
+h1{margin:0;font:400 clamp(26px,4.2svh,42px)/1.3 var(--pen);letter-spacing:.025em;white-space:nowrap}
+#next{position:absolute;left:calc(100% + 20px);bottom:.2em;font:400 20px/1.5 var(--pen);color:var(--blue);white-space:nowrap}
+#next:hover{text-decoration:underline;text-underline-offset:5px}
+.story{display:flex;align-items:center;gap:5px;margin-top:1.4svh}
+#face{width:clamp(38px,5.4svh,52px);flex:none;rotate:-5deg}
+.bubble{position:relative;padding:.85em 1.5em .95em 1.9em;min-width:290px}
+.bubble svg{position:absolute;inset:0;width:100%;height:100%;stroke:#62625f;stroke-width:1.15}
+.bubble path{vector-effect:non-scaling-stroke}
+.bubble .fill{fill:#fff}
+#note{position:relative;margin:0;font:400 18px/1.6 var(--pen);white-space:pre-line}
+#ideas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:2.2svh}
+#ideas button{position:relative;font:400 18px/1.6 var(--pen);color:var(--blue);min-height:32px}
+#ideas button:after{content:"";display:block;height:3px;border-top:1px solid;border-radius:50%;rotate:-2deg;transition:scale .22s}
+#ideas button:nth-child(even):after{rotate:2deg}
+#ideas button:hover:after{scale:.75 1}
+form{display:flex;align-items:flex-end;width:min(430px,86vw);margin-top:1.6svh;border-bottom:1px solid var(--ink);padding:6px 2px}
+form:focus-within{border-color:var(--blue)}
+textarea{flex:1;min-width:0;resize:none;outline:0;font-size:16px;line-height:1.5;max-height:72px}
+textarea::placeholder{color:#777973}
+#send{width:30px;height:28px;display:grid;place-items:center;color:var(--blue)}
+#send svg{width:21px;transition:translate .25s}
+#send:enabled:hover svg{translate:2px -2px}
+#send:disabled{color:#b5b8ba;cursor:default}
+
+#mine{position:absolute;left:calc(50% + 250px);top:calc(var(--anchor) + var(--hero)*.5 + 10svh);width:max-content;max-width:min(230px,50vw - 270px);margin:0;font:400 18px/1.6 var(--pen);color:var(--blue);rotate:-3deg;text-wrap:balance}
+#mine:after{content:"";display:block;height:4px;border-top:1.2px solid;border-radius:50%;rotate:1deg}
+#mine:empty{display:none}
+
+#pile button{position:absolute;bottom:var(--b);left:var(--l);width:var(--w);rotate:var(--r);transition:translate .34s ease}
+#pile img{display:block;width:100%;filter:drop-shadow(0 4px 5px #1c1f261e)}
+#pile button:not([data-id=headphone]){mix-blend-mode:multiply}
+#pile button:not([data-id=headphone]) img{filter:brightness(1.09)}
+#pile button span{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50%;font:400 19px/1.3 var(--pen);color:var(--blue);white-space:nowrap;opacity:0;transition:opacity .2s}
+#pile button:is(:hover,:focus-visible){translate:0 -14%}
+#pile button:is(:hover,:focus-visible) span{opacity:1}
+
+dialog{width:min(92vw,560px);max-height:78svh;padding:34px 36px 24px;border:1.2px solid #62625f;border-radius:19px 16px 21px 14px;background:#fffef9;color:inherit}
+dialog::backdrop{background:#1c1f2626}
+.close{position:absolute;right:14px;top:12px;width:32px;height:32px;display:grid;place-items:center}
+.close svg{width:20px}
+#log p{margin:0 0 18px;font:400 18px/1.65 var(--pen);white-space:pre-line}
+#log .user{color:var(--blue);text-align:right}
+#again{color:var(--blue);font:400 17px var(--pen);border-bottom:1px solid}
+
+@media(prefers-reduced-motion:no-preference){.fresh{animation:arrive .3s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:1020px){#mine{display:none}}
+@media(max-width:760px){
+ :root{--anchor:30svh;--hero:min(36svh,66vw)}
+ header{inset:16px 4% auto}
+ .tag{display:none}
+ header sw-stem{width:50%}
+ #past{font-size:13px}
+ .piece[data-at=left]{--x:13%;--y:17svh;--s:.28}
+ .piece[data-at=right]{--x:87%;--y:17svh;--s:.28}
+ .piece span{font-size:54px}
+ #pile button{width:calc(var(--w)*1.1)}
+}
+@media(max-height:700px){#pile button{translate:0 35%}}

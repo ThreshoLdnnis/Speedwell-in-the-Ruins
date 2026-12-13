@@ -1,0 +1,279 @@
+[
+  {
+    "id": "headphone",
+    "name": "旧耳机",
+    "src": "/box/objects/headphone.webp",
+    "cm": 22
+  },
+  {
+    "id": "phone",
+    "name": "旧手机",
+    "src": "/box/objects/phone.webp",
+    "cm": 15
+  },
+  {
+    "id": "denim",
+    "name": "旧牛仔裤",
+    "src": "/box/objects/denim.webp",
+    "cm": 30
+  },
+  {
+    "id": "toy",
+    "name": "铁皮机器人",
+    "src": "/box/objects/toy.webp",
+    "cm": 20
+  },
+  {
+    "id": "ball",
+    "name": "网球",
+    "src": "/box/objects/ball.webp",
+    "cm": 7
+  },
+  {
+    "id": "scissors",
+    "name": "绿柄剪刀",
+    "src": "/box/objects/scissors.webp",
+    "cm": 15
+  },
+  {
+    "id": "pencil",
+    "name": "双色铅笔",
+    "src": "/box/objects/pencil.webp",
+    "cm": 17
+  },
+  {
+    "id": "key",
+    "name": "老钥匙",
+    "src": "/box/objects/key.webp",
+    "cm": 9
+  },
+  {
+    "id": "bear",
+    "name": "毛绒熊",
+    "src": "/box/objects/bear.webp",
+    "cm": 28
+  },
+  {
+    "id": "spoon",
+    "name": "木勺",
+    "src": "/box/objects/spoon.webp",
+    "cm": 26
+  },
+  {
+    "id": "remote",
+    "name": "遥控器",
+    "src": "/box/objects/remote.webp",
+    "cm": 19
+  },
+  {
+    "id": "cassette",
+    "name": "白磁带",
+    "src": "/box/objects/cassette.webp",
+    "cm": 10
+  },
+  {
+    "id": "sock",
+    "name": "针织袜",
+    "src": "/box/objects/sock.webp",
+    "cm": 13
+  },
+  {
+    "id": "cap",
+    "name": "毛线帽",
+    "src": "/box/objects/cap.webp",
+    "cm": 24
+  },
+  {
+    "id": "comb",
+    "name": "发梳",
+    "src": "/box/objects/comb.webp",
+    "cm": 10
+  },
+  {
+    "id": "spatula",
+    "name": "木铲",
+    "src": "/box/objects/spatula.webp",
+    "cm": 31
+  },
+  {
+    "id": "mug",
+    "name": "马克杯",
+    "src": "/box/objects/mug.webp",
+    "cm": 11
+  },
+  {
+    "id": "tape",
+    "name": "胶带卷",
+    "src": "/box/objects/tape.webp",
+    "cm": 6
+  },
+  {
+    "id": "cube",
+    "name": "魔方",
+    "src": "/box/objects/cube.webp",
+    "cm": 6
+  },
+  {
+    "id": "pliers",
+    "name": "蓝柄钳",
+    "src": "/box/objects/pliers.webp",
+    "cm": 17
+  },
+  {
+    "id": "driver",
+    "name": "螺丝刀",
+    "src": "/box/objects/driver.webp",
+    "cm": 19
+  },
+  {
+    "id": "album",
+    "name": "老相盒",
+    "src": "/box/objects/album.webp",
+    "cm": 10
+  },
+  {
+    "id": "calculator",
+    "name": "计算器",
+    "src": "/box/objects/calculator.webp",
+    "cm": 15
+  },
+  {
+    "id": "hanger",
+    "name": "衣架",
+    "src": "/box/objects/hanger.webp",
+    "cm": 43
+  },
+  {
+    "id": "glasses",
+    "name": "圆眼镜",
+    "src": "/box/objects/glasses.webp",
+    "cm": 13
+  },
+  {
+    "id": "opener",
+    "name": "开瓶器",
+    "src": "/box/objects/opener.webp",
+    "cm": 12
+  },
+  {
+    "id": "fork",
+    "name": "银叉",
+    "src": "/box/objects/fork.webp",
+    "cm": 18
+  },
+  {
+    "id": "ruler",
+    "name": "木折尺",
+    "src": "/box/objects/ruler.webp",
+    "cm": 18
+  },
+  {
+    "id": "brush",
+    "name": "旧牙刷",
+    "src": "/box/objects/brush.webp",
+    "cm": 16
+  },
+  {
+    "id": "pouch",
+    "name": "零钱包",
+    "src": "/box/objects/pouch.webp",
+    "cm": 12
+  },
+  {
+    "id": "flask",
+    "name": "保温壶",
+    "src": "/box/objects/flask.webp",
+    "cm": 26
+  },
+  {
+    "id": "book",
+    "name": "硬皮本",
+    "src": "/box/objects/book.webp",
+    "cm": 21
+  },
+  {
+    "id": "clock",
+    "name": "旧挂钟",
+    "src": "/box/objects/clock.webp",
+    "cm": 28
+  },
+  {
+    "id": "disk",
+    "name": "软盘",
+    "src": "/box/objects/disk.webp",
+    "cm": 9
+  },
+  {
+    "id": "lock",
+    "name": "挂锁",
+    "src": "/box/objects/lock.webp",
+    "cm": 8
+  },
+  {
+    "id": "racket",
+    "name": "乒乓球拍",
+    "src": "/box/objects/racket.webp",
+    "cm": 26
+  },
+  {
+    "id": "block",
+    "name": "字母积木",
+    "src": "/box/objects/block.webp",
+    "cm": 4
+  },
+  {
+    "id": "stereo",
+    "name": "头戴耳机",
+    "src": "/box/objects/stereo.webp",
+    "cm": 21
+  },
+  {
+    "id": "moss",
+    "name": "苔藓",
+    "src": "/box/objects/moss.webp",
+    "cm": 13,
+    "material": true
+  },
+  {
+    "id": "base",
+    "name": "水磨石底座",
+    "src": "/box/objects/base.webp",
+    "cm": 17,
+    "material": true
+  },
+  {
+    "id": "box",
+    "name": "木盒",
+    "src": "/box/objects/box.webp",
+    "cm": 22,
+    "material": true
+  },
+  {
+    "id": "bluetooth",
+    "name": "蓝牙板",
+    "src": "/box/objects/bluetooth.webp",
+    "cm": 8,
+    "material": true
+  },
+  {
+    "id": "panel",
+    "name": "灯片",
+    "src": "/box/objects/panel.webp",
+    "cm": 12,
+    "material": true
+  },
+  {
+    "id": "stone",
+    "name": "小石子",
+    "src": "/box/objects/stone.webp",
+    "cm": 8,
+    "material": true
+  },
+  {
+    "id": "clip",
+    "name": "灯头卡扣",
+    "src": "/box/objects/clip.webp",
+    "cm": 7,
+    "material": true
+  }
+]

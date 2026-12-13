@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>废墟里的婆婆纳</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="model/viewer.css">
+  <link rel="stylesheet" href="/shared/paper.css">
+  <link rel="stylesheet" href="work.css">
+  <script type="module" src="/shared/stem.js"></script>
+  <script type="module" src="work.js"></script>
+</head>
+<body data-mode="single">
+  <div class="bar">
+    <a class="back" href="../make/#studio">← 回画布</a>
+    <sw-stem hidden step="4"></sw-stem>
+    <div id="workActions"><a id="remake" hidden>我也想做一个 ↗</a>
+    <a class="action" id="pick" href="#recipe" hidden>带走秘方 ↗</a></div>
+    <div id="take" hidden>
+      <button type="button" id="print">打印 / PDF</button>
+      <button type="button" id="share">扫码带走</button>
+      <button type="button" id="save" class="action">保存长图 ↓</button>
+    </div>
+  </div>
+  <main id="viewer" hidden>
+    <div class="waiting" role="status"><img src="/shared/states/make.svg" alt="">正在展开作品…</div>
+  </main>
+  <article id="recipe" aria-label="DIY 秘方" hidden>
+    <div class="cover">
+      <div class="portrait">
+        <img id="photo" alt="">
+        <img id="sketch" alt="选中稿的草图" hidden>
+      </div>
+      <div class="summary">
+        <div class="stamp"><span class="flag">DIY 秘方</span><img alt="" src="/shared/states/done.svg"></div>
+        <h1 tabindex="-1"></h1>
+        <p id="intro"></p>
+        <p id="authorship"></p>
+        <p id="revision" hidden></p>
+        <div class="workshop-choice">
+          <button type="button" id="tryDIY">自己试做 ↓</button>
+          <button id="workshop" type="button" aria-haspopup="dialog" class="action">请工坊评估 ↗</button>
+        </div>
+      </div>
+    </div>
+    <div class="columns">
+      <section>
+        <h2 id="keep"></h2>
+        <div class="keepsake"><img id="original" alt=""><p id="memory"></p></div>
+        <ul id="retained"></ul>
+        <a id="seeParts" href="#parts">在拆解图里看位置 ↗</a>
+        <h2 id="supplyTitle">还要准备</h2>
+        <ul id="supplies"></ul>
+        <p id="unused" hidden></p>
+      </section>
+      <section>
+        <h2 id="try" tabindex="-1">先试一试</h2>
+        <figure id="fit" hidden>
+          <img alt="量耳罩内径，剪两张纸圆，一张试灯头角度，另一张放在桌面。">
+          <figcaption>量一量　·　剪两个圆　·　试试角度</figcaption>
+        </figure>
+        <ol id="steps"></ol>
+        <p id="caution"></p>
+      </section>
+    </div>
+    <div class="signature">
+      <button id="markdown" type="button">下载笔记 .md ↓</button>
+      <a class="seal" href="../"><img src="mark.svg" alt="">废墟里的婆婆纳</a>
+    </div>
+  </article>
+  <div id="end" hidden>
+    <a href="../make/#studio">回画布继续改 ↗</a>
+    <a href="../mine/" id="mine">我的作品 ↗</a>
+    <button id="publish" type="button" hidden>模拟分享到社区</button>
+    <a href="../gallery/">去看其他作品 ↗</a>
+    <span id="feedback" role="status"></span>
+  </div>
+  <dialog id="workshopView" aria-labelledby="workshopTitle">
+    <form method="dialog"><button aria-label="关闭询样单">×</button></form>
+    <p>工坊询样单 · 草稿未发送</p>
+    <h2 id="workshopTitle"></h2>
+    <dl id="workshopDetails"></dl>
+    <p class="handoff">请将询样单和旧件照片一起交给工坊。</p>
+    <button type="button" class="action" id="saveWorkshop">下载询样单 ↓</button>
+  </dialog>
+  <dialog id="shareView" aria-labelledby="sharedTitle">
+    <button type="button" class="dismiss" aria-label="关闭二维码"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <p class="kicker">用手机扫码，带走这份秘方</p>
+    <h2 id="sharedTitle"></h2>
+    <p class="detail"></p>
+    <canvas role="img" aria-label="这份秘方的二维码"></canvas>
+    <p class="privacy">分享链接不含聊天记录。</p>
+    <div><a href="/" target="_blank" rel="noopener noreferrer">打开秘方 ↗</a><button id="copy">复制链接</button></div>
+    <input type="text" aria-label="秘方链接" readonly hidden>
+  </dialog>
+  <noscript>请打开浏览器的 JavaScript，查看作品和秘方。</noscript>
+</body>
+</html>

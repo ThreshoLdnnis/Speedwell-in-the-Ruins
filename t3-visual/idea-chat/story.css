@@ -1,0 +1,96 @@
+.story #role{display:flex;align-items:center;gap:9px}
+.story #role b{font:italic 24px var(--pen);color:var(--blue)}
+.story #role span{font:13px var(--sans)}
+.story #history .line{max-width:91%}
+.story #history .say{max-width:100%;text-wrap:pretty}
+.story .objects img:not(:first-child){width:42px}
+.story #ideas{gap:5px}
+.story #ideas button{padding:5px 9px;font-weight:400}
+.story #workspace:not(.on-board) .board-bar:after{margin-left:auto;content:'构思画布';color:#707580;font-size:12px}
+.story .plans-back{color:var(--blue);white-space:nowrap}
+.story #workspace .scene{overflow:auto;min-height:0;display:flex;padding:32px clamp(22px,4vw,72px);background:radial-gradient(#ced1d9 .82px,transparent 1px) center / 18px 18px}
+.scene-content{margin:auto;width:min(100%,824px);display:grid;gap:30px}
+.scene-title,.concept-name,.memo,.offer,.offer span{display:flex;align-items:center}
+.scene-title,.concept-name{justify-content:space-between}
+.scene-title{margin-bottom:12px;font-size:15px}
+.scene-title strong,.concept-name strong,.offer strong{font-weight:550}
+.scene-title span,.notice,.concept p,.offer small{color:#60666d;font-size:13px}
+.kit,.concepts,.offers{display:grid;gap:18px}
+.kit{grid-template-columns: .88fr 1.12fr}
+.supply-row,.concept,.offers,.memo{background:white;border:1px solid #e0e3e7;box-shadow:0 1px 5px #17234607}
+.supply-row{display:flex;padding:14px;justify-content:space-evenly;align-items:center;gap:8px}
+.supply-row figure{display:grid;justify-items:center;gap:6px;margin:0;min-width:0}
+.supply-row figcaption{font-size:13px}
+.supply-row img{width:100%;height:72px;object-fit:contain}
+.supply-row img:not([src*="headphone"]),.offer>img{mix-blend-mode:multiply;filter:brightness(1.08)}
+.kit .supply-row{padding:20px;gap:16px}
+.kit .supply-row:last-child{display:grid;grid-template-columns:1fr 1fr}
+.kit .supply-row:first-child img{height:clamp(172px,27vh,252px)}
+.kit .supply-row:last-child img{height:clamp(84px,13vh,130px)}
+.kit figcaption{font-size:14px}
+.memo{margin-top:18px;padding:16px 22px;gap:22px;font-size:13px;color:#666b71}
+.memo strong{color:var(--blue);font:22px var(--pen)}
+.concepts{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.concept{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left;padding:16px 18px;transition:border-color .15s}
+button.concept:is(:hover,:focus-visible){border-color:var(--blue);box-shadow:0 3px 10px #1f3f8f0d}
+.concept img{width:100%;height:clamp(136px,21vh,218px);object-fit:contain;margin-bottom:14px}
+.concept-name span{font-size:13px;color:var(--blue)}
+.concept p{margin:6px 0 12px;flex:1}
+.concept small{font-size:12px;color:var(--blue)}
+[data-scene=lamps] .concept,[data-scene=fold] .concept{display:grid;grid-template-columns:42% auto;column-gap:16px;align-content:center}
+[data-scene=lamps] .concept img,[data-scene=fold] .concept img{grid-row:1/4;margin:auto;max-height:160px}
+[data-scene=fold] .concept img{max-height:210px}
+.offers{gap:0}
+.offer{padding:12px 18px;gap:14px;text-align:left}
+.offer+.offer{border-top:1px solid #eceef0}
+.offer>img{width:70px;height:64px;object-fit:contain}
+.offer>div{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;flex:1}
+.offer strong{font-size:14px}
+.offer span{gap:5px;font-size:12px;color:#61656f}
+.offer span img{height:19px;width:19px}
+.offer small{display:block;width:100%;font-size:12px}
+.offer button,#detail .offer button{color:var(--blue);font-size:13px;background:#eff4fc;padding:6px 11px;border-radius:7px;white-space:nowrap;margin:0;border:0}
+.offer button[aria-pressed=true]{background:#1f3f8f;color:white}
+.notice{margin-top:12px;font-size:12px}
+.story #detail .supply-row,.story #detail .offers{margin:15px 0}
+.story #detail .supply-row{flex-wrap:wrap}
+.story #detail .supply-row figure{width:28%}
+.story #detail p{font-size:14px}
+@media(max-width:1140px){
+ .story #workspace .scene{padding:20px}
+ .scene-content{gap:20px}
+ .concepts{gap:10px}
+ .concept{padding:12px}
+ [data-scene=lamps] .concept{display:flex}
+ [data-scene=lamps] .concept img{height:120px;margin-bottom:8px}
+ .offer{padding:8px 12px}
+ .offer>img{width:52px;height:48px}
+ .story .board-bar{gap:4px}
+}
+@media(max-width:780px){
+ .story #workspace .scene{padding:10px 12px}
+ .scene-title{font-size:13px;margin-bottom:6px}
+ .scene-title span,.notice,.concept p,.concept small{font-size:11px}
+ .kit{gap:8px}
+ .kit .supply-row,.supply-row{padding:6px;gap:4px}
+ .supply-row img,.kit .supply-row:last-child img{height:44px}
+ .kit .supply-row:first-child img{height:98px}
+ .supply-row figcaption{font-size:10px}
+ .memo{font-size:11px;gap:12px;margin-top:6px;padding:6px}
+ .memo strong{font-size:16px}
+ .concepts{gap:6px}
+ .concept{padding:6px}
+ .concept-name strong{font-size:13px}
+ .concept img,[data-scene=lamps] .concept img{height:80px}
+ .concept p{margin:3px 0}
+ .concept small{display:none}
+ .story #workspace.on-board .plans-back{font-size:11px}
+ .story #workspace.on-board #align{font-size:0}
+ .story .offer{gap:6px}
+ .story .offer>img{width:40px}
+ .story .offer span{font-size:10px}
+ .story .offer small{font-size:11px}
+ .story .offer button{padding:5px;font-size:12px}
+ .story #detail .offer{padding:6px}
+ .story dialog{padding:30px 15px}
+}

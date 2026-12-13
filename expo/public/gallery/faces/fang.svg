@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <clipPath id="disc"><circle cx="50" cy="50" r="46"/></clipPath>
+  <g clip-path="url(#disc)">
+    <path fill="#2a467f" d="M0 0h100v100H0z"/>
+    <g fill="none" stroke="#e0e8ee" stroke-width="7" transform="rotate(-14 50 50)">
+      <path id="wave" d="M-8 33H22C41 33 38 62 54 62C69 62 65 33 84 33H109"/>
+      <use href="#wave" y="-16"/>
+      <use href="#wave" y="16"/>
+      <use href="#wave" y="32"/>
+    </g>
+  </g>
+</svg>

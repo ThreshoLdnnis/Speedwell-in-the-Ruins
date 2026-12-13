@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>废墟里的婆婆纳 · 花标新稿</title>
+<link rel="icon" href="svg/32.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1650px;padding:0 4vw 32px;font:15px/1.4 'Helvetica Neue',Arial,'PingFang SC',sans-serif;color:#161616;--blue:#1f3f8f;--acid:#dcdf20;--rule:1px solid #ccc}
+button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header,.bar,.controls,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:28px 0 24px;justify-content:space-between;border-bottom:1px solid}
+header img{width:clamp(168px,19vw,285px)}
+header span{font-size:14px;letter-spacing:.05em}
+header em{display:inline-block;font:400 19px/1.35 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.03em;border:1px solid #aaa;padding:0 14px;border-radius:2em;rotate:4deg;margin-left:8px}
+main{display:grid;grid-template-columns:1fr clamp(310px,27vw,416px);gap:3vw;padding:24px 0}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+#grid button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(132px,18.5vh,222px);padding:16px 0 10px;font-size:13px;outline-offset:-2px}
+#grid img{width:min(6.4vw,11vh,124px);min-width:58px}
+b{font-weight:500;font-variant-numeric:tabular-nums}
+#grid span{display:flex;gap:8px;align-items:center;padding:2px 9px}
+#grid button[aria-pressed=true] span{background:var(--acid);rotate:-4deg}
+aside{display:flex;flex-direction:column;align-self:start;position:sticky;top:12px;border-left:var(--rule);padding-left:2.6vw;gap:16px}
+.bar{justify-content:space-between}
+h1{margin:0;font-size:23px;font-weight:450}
+.pill{border:1px solid #aaa;padding:5px 13px;border-radius:20px;font-size:14px}
+[aria-pressed=true].pill,.primary{background:#161616;color:white;border-color:#161616}
+#large{width:clamp(126px,20vh,226px);align-self:center;margin:8px 0}
+#samples{display:flex;align-items:baseline;justify-content:center;gap:24px;padding-bottom:16px;border-bottom:var(--rule)}
+#samples span{font-size:12px;color:#666;display:grid;justify-items:center;gap:5px}
+#samples img{align-self:end}
+.crop{height:236px;overflow:hidden;position:relative}
+iframe{border:none;position:absolute;pointer-events:none;left:-40px;top:-18px;width:1180px;height:760px}
+.controls{gap:8px;justify-content:space-between}
+footer{border-top:1px solid;padding-top:16px;justify-content:space-between;font-size:14px}
+footer a,.down{text-decoration:underline;text-underline-offset:4px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;overflow:hidden;overscroll-behavior:contain}
+dialog[open] .crop{position:absolute;inset:0;height:100%}
+dialog[open] iframe{inset:0;width:100%;height:100%}
+dialog .controls{position:absolute;right:2%;top:3%;padding:7px;background:white;gap:12px;border:var(--rule)}
+body:has(dialog[open]){overflow:hidden}
+.step{font-size:21px;min-width:32px}
+@media(max-width:372px){aside iframe{transform:scale(.43);left:-26px}.crop{height:114px}#samples{gap:6px}header em{display:none}}
+@media(hover:hover){button:hover,a:hover{color:var(--blue)}#grid button:hover span{outline:1px solid #aaa}.pill:hover{border-color:var(--blue)}.primary:hover,[aria-pressed=true].pill:hover{background:var(--blue);color:white}}
+@media(prefers-reduced-motion:no-preference){button{transition:scale .15s ease-out}button:active{scale:.96}}
+@media(min-width:781px) and (max-width:1280px){aside iframe{width:1140px;height:740px;left:-42px} .crop{height:225px}}
+@media(max-width:955px){#grid{grid-template-columns:repeat(4,1fr)}#grid span{padding-inline:4px;gap:4px}main{gap:1vw}}
+@media(max-width:780px){
+ header{padding:19px 0}header em{font-size:14px;padding-inline:7px}header span{font-size:12px}
+ main{display:flex;flex-direction:column-reverse;gap:14px;padding:16px 0}aside{position:static;padding:0;border:0;display:grid;width:100%;grid-template-columns:1fr 1fr;gap:10px}
+ .bar,.controls{grid-column:1/-1}#large{width:min(28vw,145px);justify-self:center}
+ .crop{height:122px;align-self:center;grid-row:2/4;grid-column:2}
+ aside iframe{transform-origin:0 0;transform:scale(.52);top:-14px;left:-23px}
+ #samples{gap:12px;border:0;padding:0}#samples span{font-size:10px}
+ #grid{grid-template-columns:repeat(4,1fr);border-top:var(--rule)}
+ #grid button{min-height:100px;font-size:11px;gap:8px}#grid img{min-width:0;width:54px}
+ dialog .controls{top:auto;bottom:16%;right:50%;translate:50%;width:max-content;gap:6px}
+}
+</style>
+<header><img src="../objects/wordmark.svg" alt="废墟里的婆婆纳"><span>花标新稿 <em>21 — 40</em></span></header>
+<main>
+<section id="grid" aria-label="20 款花标"></section>
+<aside>
+ <div class="bar"><h1 aria-live="polite"></h1><button class="pill compare">对照原版</button></div>
+ <img id="large" alt="放大预览">
+ <div id="samples"></div>
+ <div class="crop"><iframe src="../#3" tabindex="-1" inert title="新版导航实景"></iframe></div>
+ <div class="controls"><button class="step prev" aria-label="上一款">←</button><button class="step next" aria-label="下一款">→</button><button class="pill primary" id="expand">看整屏 ↗</button><a class="down" download>下载 SVG</a></div>
+</aside>
+</main>
+<footer><a href="../marks/">← 上一组 01–20</a><span>点击花标或按 ← → 切换，按 0 对照原版</span><a href="speedwell-21-40.zip" download>打包下载 20 款 ↓</a></footer>
+<dialog aria-label="整屏试放"><div class="controls"><button class="step prev" aria-label="上一款">←</button><b id="label"></b><button class="step next" aria-label="下一款">→</button><button class="pill compare">对照原版</button><button id="close" class="pill primary">收起 ×</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const names='野枝 蓝拓 速写 木刻 脉冲 转角 折纸 存档 回声 生长箱 碎瓷 接头 蓝晒 压花 信封 纳 出走 石缝 螺帽 捧起'.split(' ')
+const number=i=>String(i+21).padStart(2,'0')
+const url=i=>'svg/'+number(i)+'.svg'
+let selected=numberFromHash()
+if(!names[selected])selected=11
+function numberFromHash(){return Number(location.hash.slice(1))-21}
+const frame=$('iframe'),dialog=$('dialog'),crop=$('.crop')
+function applyLogo(){
+ const doc=frame.contentDocument
+ if(!doc?.querySelector('.mark'))return
+ doc.querySelector('.mark').src=$('#large').src
+ doc.querySelector('.variants').hidden=true
+}
+frame.addEventListener('load',applyLogo)
+names.forEach((name,i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<img src="'+url(i)+'" alt=""><span><b>'+number(i)+'</b>'+name+'</span>'
+ button.onclick=()=>show(i)
+ $('#grid').append(button)
+})
+for(const width of [16,24,35,44]){
+ const sample=document.createElement('span')
+ sample.innerHTML='<img alt="" width="'+width+'">'+width+' px'
+ $('#samples').append(sample)
+}
+let original=false
+function show(index,compare=false){
+ selected=(index+names.length)%names.length
+ original=compare
+ $("link[rel=icon]").href=original?"../objects/mark.svg":url(selected)
+ const label=original?'原版':number(selected)+'　'+names[selected]
+ $('h1').textContent=$('#label').textContent=label
+ const src=original?'../objects/mark.svg':url(selected)
+ document.querySelectorAll('#large,#samples img').forEach(img=>img.src=src)
+ $('.down').href=src
+ document.querySelectorAll('.compare').forEach(b=>{
+  b.setAttribute('aria-pressed',original)
+  b.textContent=original?'回到 '+number(selected):'对照原版'
+ })
+ Array.from($('#grid').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected&&!original))
+ history.replaceState(null,'','#'+number(selected))
+ applyLogo()
+}
+document.querySelectorAll('.prev').forEach(b=>b.onclick=()=>show(selected-1))
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(selected+1))
+document.querySelectorAll('.compare').forEach(b=>b.onclick=()=>show(selected,!original))
+function placePreview(parent,before){
+ if(parent.moveBefore)parent.moveBefore(crop,before)
+ else parent.insertBefore(crop,before)
+}
+$('#expand').onclick=()=>{placePreview(dialog,dialog.firstChild);dialog.showModal()}
+$('#close').onclick=()=>dialog.close()
+dialog.onclose=()=>placePreview($('aside'),$('aside .controls'))
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key==='ArrowLeft')show(selected-1)
+ if(e.key==='ArrowRight')show(selected+1)
+ if(e.key==='0')show(selected,!original)
+})
+window.onhashchange=()=>{if(names[numberFromHash()])show(numberFromHash())}
+show(selected)
+</script>
+</html>

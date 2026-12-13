@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件基调 · 废墟里的婆婆纳</title>
+<style>
+  :root {
+    --ink: #1C1B1F;
+    --ink-2: #57555E;
+    --ink-3: #8F8D96;
+    --line: #D9DAE0;
+    --sw: #3557D0;
+    --sw-wash: #F2F3F5;
+    --hand: "Liansheng Lingguangti", "莲生灵光体", "LXGW WenKai", "Kaiti SC", serif;
+    --out: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--sw); color: #fff; }
+  body { background: #fff; color: var(--ink); font: 15px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--sw); outline-offset: 6px; border-radius: 8px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  img { display: block; user-select: none; -webkit-user-drag: none; }
+
+  .board { max-width: 1080px; margin: 0 auto; padding: 64px 40px 120px; }
+  .board > h1 { font-family: var(--hand); font-weight: 400; font-size: 40px; line-height: 1.1; }
+  section { margin-top: 72px; }
+  section > h2 { font-family: var(--hand); font-weight: 400; font-size: 26px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); margin-bottom: 40px; }
+  .opts { display: grid; gap: 48px; }
+  .opts.three { grid-template-columns: repeat(3, 1fr); }
+  .opts.two { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .opt > .tag { font-size: 13px; color: var(--ink-3); margin-bottom: 20px; }
+  .opt > .tag b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+  .pair { display: flex; gap: 14px; align-items: flex-start; }
+
+  /* 通用贴纸 */
+  .sticker { filter: drop-shadow(0 1px 1px rgb(20 20 40 / .14)) drop-shadow(0 6px 10px rgb(20 20 40 / .10)); transition: transform .35s var(--out), filter .35s var(--out); }
+  .lens { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid var(--ink); transition: background .2s, color .2s, transform .3s var(--out); }
+  .lens svg { width: 18px; height: 18px; }
+
+  /* A 贴纸：没有容器，物件就是卡 */
+  .a { width: 138px; text-align: center; position: relative; }
+  .a .pic { position: relative; height: 140px; display: grid; place-items: center; }
+  .a .pic img { max-width: 132px; max-height: 128px; }
+  .a.on .pic img { transform: rotate(-4deg); }
+  .a.on:hover .pic img { transform: rotate(0) translateY(-4px) scale(1.04); filter: drop-shadow(0 2px 2px rgb(20 20 40 / .12)) drop-shadow(0 14px 18px rgb(20 20 40 / .14)); }
+  .a .nm { font-family: var(--hand); font-size: 21px; margin-top: 10px; line-height: 1.2; }
+  .a .w { font-size: 13px; color: var(--sw); margin-top: 2px; }
+  .a.off .nm { color: var(--ink-3); }
+  .a.off .w { color: var(--ink-3); }
+  .a.off:hover .lens { background: var(--ink); color: #fff; transform: scale(1.08); }
+  .a .note { position: absolute; left: 118px; top: 6px; white-space: nowrap; font-family: var(--hand); font-size: 17px; color: var(--sw); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .35s var(--out); pointer-events: none; display: flex; align-items: center; gap: 2px; }
+  .a .note svg { width: 30px; height: 22px; }
+  .a.on:hover .note { opacity: 1; transform: none; }
+
+  /* B 吊牌：品牌蓝的牌子用线系在物件上 */
+  .b { width: 138px; position: relative; }
+  .b .pic { position: relative; height: 128px; display: grid; place-items: center; }
+  .b .pic img { max-width: 128px; max-height: 118px; }
+  .b.on .pic img { transform: rotate(3deg); }
+  .b .string { display: block; width: 60px; height: 26px; margin-left: 40px; }
+  .b .label { margin: -2px 0 0 14px; width: 124px; padding: 18px 10px 11px; white-space: nowrap; background: var(--sw); color: #fff; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px); position: relative; transform: rotate(-3deg); transform-origin: 50% 0; transition: transform .5s var(--out); }
+  .b .label::before { content: ""; position: absolute; left: 50%; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff; }
+  .b .label .nm { font-family: var(--hand); font-size: 19px; line-height: 1.2; }
+  .b .label .w { font-size: 12px; opacity: .85; margin-top: 4px; }
+  .b.on:hover .label { transform: rotate(4deg); }
+  .b.off .label { background: #fff; color: var(--ink-3); outline: 1.5px dashed var(--ink-3); outline-offset: -1.5px; clip-path: none; border-radius: 4px; }
+  .b.off .label::before { background: var(--line); }
+  .b.off:hover .lens { background: var(--ink); color: #fff; }
+
+  /* C 票根：一张能收进册子的卡 */
+  .c { width: 138px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; position: relative; transition: transform .35s var(--out), box-shadow .35s var(--out); }
+  .c .pic { position: relative; height: 132px; display: grid; place-items: center; background: var(--sw-wash); border-radius: 8px 8px 0 0; }
+  .c .pic img { max-width: 112px; max-height: 104px; }
+  .c .perf { position: relative; height: 0; border-top: 1.5px dashed var(--ink); }
+  .c .perf::before, .c .perf::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ink); }
+  .c .perf::before { left: -9px; clip-path: inset(0 0 0 50%); }
+  .c .perf::after { right: -9px; clip-path: inset(0 50% 0 0); }
+  .c .stub { padding: 9px 12px 11px; }
+  .c .stub .w { display: block; margin-top: 1px; }
+  .c .nm { display: block; font-family: var(--hand); font-size: 19px; line-height: 1.2; }
+  .c .w { font-size: 12px; color: var(--sw); }
+  .c.on:hover { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 14px 24px -12px rgb(20 20 40 / .3); }
+  .c.off { border-style: dashed; border-color: var(--ink-3); }
+  .c.off .pic { background: #fff; }
+  .c.off .perf { border-color: var(--ink-3); }
+  .c.off .perf::before, .c.off .perf::after { border-style: dashed; border-color: var(--ink-3); }
+  .c.off .nm, .c.off .w { color: var(--ink-3); }
+  .c.off:hover .lens { background: var(--ink); color: #fff; }
+
+  /* 配方卡 */
+  .recipe { position: relative; }
+  .reset { font-size: 13px; color: var(--ink-3); margin-top: 18px; padding: 4px 0; }
+  .reset:hover { color: var(--ink); }
+
+  /* V1 贴纸册：一行三个槽位，箭头指向成品 */
+  .v1 .top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+  .v1 .name { font-family: var(--hand); font-size: 40px; line-height: 1; }
+  .v1 .count { font-family: var(--hand); font-size: 22px; color: var(--ink-3); transition: color .3s; }
+  .v1 .count b { font-weight: 400; color: var(--sw); }
+  .v1 .row { display: flex; align-items: center; gap: 6px; }
+  .slot { position: relative; width: 88px; height: 92px; display: grid; place-items: center; }
+  .slot img { max-width: 84px; max-height: 76px; position: absolute; }
+  .slot .ghost { opacity: 1; transition: opacity .3s; }
+  .slot .real { opacity: 0; transform: scale(1.35) rotate(-14deg) translateY(-18px); filter: drop-shadow(0 24px 22px rgb(20 20 40 / .25)); }
+  .slot.on .real { opacity: 1; transform: rotate(var(--r, -3deg)); filter: drop-shadow(0 1px 1px rgb(20 20 40 / .14)) drop-shadow(0 5px 8px rgb(20 20 40 / .10)); }
+  .slot.on .ghost { opacity: 0; }
+  .slot.on .lens { opacity: 0; transform: scale(.6); pointer-events: none; }
+  .slot.land .real { transition: transform .55s var(--out), opacity .18s, filter .55s var(--out); }
+  .slot .lens { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+  .slot .lens svg { width: 15px; height: 15px; }
+  .slot:not(.on):hover .lens { background: var(--ink); color: #fff; transform: scale(1.08); }
+  .v1 .plus { color: var(--ink-3); font-size: 18px; width: 10px; text-align: center; }
+  .v1 .arrow { width: 54px; height: 24px; margin: 0 4px; color: var(--ink-3); transition: color .3s; flex: none; }
+  .v1.ready .arrow { color: var(--ink); }
+  .v1 .arrow path { stroke-dasharray: 4 5; transition: stroke-dasharray .4s; }
+  .v1.ready .arrow path { stroke-dasharray: none; }
+  .polaroid { position: relative; overflow: hidden; background: #fff; padding: 7px 7px 26px; box-shadow: 0 1px 2px rgb(20 20 40 / .12), 0 10px 24px -6px rgb(20 20 40 / .22); transform: rotate(3deg); flex: none; }
+  .polaroid img { width: 168px; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(1) sepia(.12) contrast(.45) brightness(1.32) blur(1.4px); transition: filter 1.6s var(--out), transform .5s var(--out); }
+  .ready .polaroid img { filter: none; }
+  .polaroid:hover img, .v2 .print:hover img { transform: scale(1.025); }
+  .polaroid > img, .v2 .print > img { will-change: filter; }
+  .v1 .foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 26px; padding-top: 14px; border-top: 1.5px solid var(--ink); }
+  .kg { font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  .kg small { font-size: 15px; font-weight: 500; margin-left: 3px; }
+  .kg-l { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  .go { font-family: var(--hand); font-size: 22px; color: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; transition: color .3s; }
+  .make { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 10px; background: var(--sw); color: #fff; font: 600 15px/1 -apple-system, "PingFang SC", sans-serif; box-shadow: 0 1px 0 rgb(255 255 255 / .2) inset, 0 6px 14px -6px rgb(53 87 208 / .6); animation: make-in .5s .9s var(--out) both; transition: transform .15s var(--out), background .15s; }
+  .make:hover { background: #2A49BD; transform: translateY(-1px); }
+  .make:active { transform: translateY(1px) scale(.98); }
+  .make svg { width: 18px; height: 12px; transition: transform .2s var(--out); }
+  .make:hover svg { transform: translateX(3px); }
+  @keyframes make-in { from { opacity: 0; transform: translateY(6px); } }
+  .go svg { width: 22px; height: 14px; }
+  .go .gn { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 18px; font-weight: 500; }
+
+  /* V2 拼贴：成品照片为主，材料贴在照片边上 */
+  .v2 .stage { position: relative; height: 330px; }
+  .v2 .print { overflow: hidden; position: absolute; left: 36px; top: 24px; background: #fff; padding: 9px; box-shadow: 0 1px 2px rgb(20 20 40 / .12), 0 14px 30px -8px rgb(20 20 40 / .25); transform: rotate(-2deg); }
+  .v2 .print img { width: 300px; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(1) sepia(.12) contrast(.45) brightness(1.32) blur(1.4px); transition: filter 1.6s var(--out), transform .5s var(--out); }
+  .v2.ready .print img { filter: none; }
+  .v2 .name { position: absolute; left: 14px; top: 0; font-family: var(--hand); font-size: 46px; line-height: 1; z-index: 3; background: #fff; padding: 2px 12px 6px; transform: rotate(-4deg); }
+  .v2 .slot { position: absolute; z-index: 4; width: 104px; height: 104px; }
+  .v2 .slot img { max-width: 100px; max-height: 92px; }
+  .v2 .s1 { left: 296px; top: 0; }
+  .v2 .s2 { left: 318px; top: 118px; }
+  .v2 .s3 { left: 276px; top: 222px; }
+  .v2 .tape { position: absolute; width: 56px; height: 18px; background: rgb(222 214 194 / .75); z-index: 5; transform: rotate(-8deg); }
+  .v2 .meter { position: absolute; left: 36px; bottom: -6px; display: flex; gap: 28px; align-items: baseline; }
+  .v2 .go { margin-top: 0; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+            <symbol id="arr" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c6-3 12-3 19-1M16 2.5 21 7l-5 4.5"/></symbol>
+  </defs>
+</svg>
+
+<main class="board">
+  <h1>婆婆纳 · 组件基调</h1>
+
+  <section>
+    <h2>材料卡</h2>
+    <div class="opts three">
+      <div class="opt">
+        <p class="tag"><b>A</b>贴纸</p>
+        <div class="pair">
+          <button class="a on">
+            <div class="pic"><img class="sticker" src="st/KN01.png" alt=""></div>
+            <div class="nm">收音机旋钮</div>
+            <div class="w tnum">98 g</div>
+            <span class="note"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M28 6C18 2 9 6 4 15M4 15l1-7M4 15l7-2"/></svg>老收音机上拆的</span>
+          </button>
+          <button class="a off" aria-label="去找机箱冲孔钢板">
+            <div class="pic"><img src="st/ST01-ghost.png" alt=""><span class="lens"><svg><use href="#lens"/></svg></span></div>
+            <div class="nm">机箱钢板</div>
+            <div class="w tnum">640 g</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <p class="tag"><b>B</b>吊牌</p>
+        <div class="pair">
+          <button class="b on">
+            <div class="pic"><img class="sticker" src="st/KN01.png" alt=""></div>
+            <svg class="string" viewBox="0 0 60 26" fill="none" stroke="var(--ink)" stroke-width="1.3"><path d="M10 0C14 14 30 10 34 24"/></svg>
+            <div class="label"><div class="nm">收音机旋钮</div><div class="w tnum">98 g · 老收音机</div></div>
+          </button>
+          <button class="b off" aria-label="去找机箱冲孔钢板">
+            <div class="pic"><img src="st/ST01-ghost.png" alt=""><span class="lens"><svg><use href="#lens"/></svg></span></div>
+            <svg class="string" viewBox="0 0 60 26" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="3 3"><path d="M10 0C14 14 30 10 34 24"/></svg>
+            <div class="label"><div class="nm">机箱钢板</div><div class="w tnum">640 g</div></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <p class="tag"><b>C</b>票根</p>
+        <div class="pair">
+          <button class="c on">
+            <div class="pic"><img class="sticker" src="st/KN01.png" alt=""></div>
+            <div class="perf"></div>
+            <div class="stub"><span class="nm">收音机旋钮</span><span class="w tnum">98 g</span></div>
+          </button>
+          <button class="c off" aria-label="去找机箱冲孔钢板">
+            <div class="pic"><img src="st/ST01-ghost.png" alt="" style="max-width:104px"><span class="lens"><svg><use href="#lens"/></svg></span></div>
+            <div class="perf"></div>
+            <div class="stub"><span class="nm">机箱钢板</span><span class="w tnum">640 g</span></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>配方卡 · 点亮</h2>
+    <div class="opts two">
+      <div class="opt">
+        <p class="tag"><b>1</b>贴纸册 · 点空位放进最后一件</p>
+        <div class="recipe v1" data-recipe>
+          <div class="top"><span class="name">印痕</span><span class="count tnum"><b data-n>2</b> / 3</span></div>
+          <div class="row">
+            <button class="slot on" style="--r:-4deg" data-w="235"><img class="ghost" src="st/KB01-ghost.png" alt=""><img class="real" src="st/KB01.png" alt="键盘定位板"><span class="lens"><svg><use href="#lens"/></svg></span></button>
+            <span class="plus">+</span>
+            <button class="slot on" style="--r:3deg" data-w="252"><img class="ghost" src="st/SW01-ghost.png" alt=""><img class="real" src="st/SW01.png" alt="旧键帽"><span class="lens"><svg><use href="#lens"/></svg></span></button>
+            <span class="plus">+</span>
+            <button class="slot" style="--r:-2deg" data-w="98" aria-label="放进收音机旋钮"><img class="ghost" src="st/KN01-ghost.png" alt=""><img class="real" src="st/KN01.png" alt="收音机旋钮"><span class="lens"><svg><use href="#lens"/></svg></span></button>
+            <svg class="arrow" viewBox="0 0 54 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14C16 6 34 6 50 12"/><path d="M43 5.5 50.5 12 42 16.5" style="stroke-dasharray:none"/></svg>
+            <div class="polaroid"><img src="ph/yinhen.jpg" alt="印痕成品"></div>
+          </div>
+          <div class="foot">
+            <div><div class="kg tnum"><span data-kg>487</span><small>g</small></div><div class="kg-l">旧料再用</div></div>
+            <span class="go" data-go></span>
+          </div>
+        </div>
+        <button class="reset" data-reset>重来</button>
+      </div>
+
+      <div class="opt">
+        <p class="tag"><b>2</b>拼贴 · 点空位放进最后一件</p>
+        <div class="recipe v2" data-recipe>
+          <div class="stage">
+            <div class="print"><img src="ph/yinhen.jpg" alt="印痕成品"></div>
+            <span class="name">印痕</span>
+            <button class="slot s1 on" style="--r:8deg" data-w="235"><img class="ghost" src="st/KB01-ghost.png" alt=""><img class="real" src="st/KB01.png" alt="键盘定位板"><span class="lens"><svg><use href="#lens"/></svg></span></button>
+            <button class="slot s2 on" style="--r:-6deg" data-w="252"><img class="ghost" src="st/SW01-ghost.png" alt=""><img class="real" src="st/SW01.png" alt="旧键帽"><span class="lens"><svg><use href="#lens"/></svg></span></button>
+            <button class="slot s3" style="--r:5deg" data-w="98" aria-label="放进收音机旋钮"><img class="ghost" src="st/KN01-ghost.png" alt=""><img class="real" src="st/KN01.png" alt="收音机旋钮"><span class="lens"><svg><use href="#lens"/></svg></span></button>
+            <span class="tape" style="left:318px;top:4px"></span>
+            
+          </div>
+          <div class="v1" style="margin-top:28px"><div class="foot">
+            <div><div class="kg tnum"><span data-kg>487</span><small>g</small></div><div class="kg-l">旧料再用 · <span data-n>2</span>/3</div></div>
+            <span class="go" data-go></span>
+          </div></div>
+        </div>
+        <button class="reset" data-reset>重来</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('[data-recipe]').forEach(card => {
+  const slots = [...card.querySelectorAll('.slot')];
+  const render = (animateFrom) => {
+    const on = slots.filter(s => s.classList.contains('on'));
+    const sum = on.reduce((a, s) => a + +s.dataset.w, 0);
+    card.querySelectorAll('[data-n]').forEach(n => n.textContent = on.length);
+    const ready = on.length === slots.length;
+    card.classList.toggle('ready', ready);
+    card.closest('.opt').querySelector('.v1')?.classList.toggle('ready', ready);
+    card.querySelectorAll('[data-go]').forEach(g => g.innerHTML = ready ? '<button class="make">开始制作<svg><use href="#arr"/></svg></button>' : `还差 <span class="gn">${slots.length - on.length}</span> 件`);
+    card.querySelectorAll('[data-kg]').forEach(el => {
+      if (animateFrom == null) { el.textContent = sum; return; }
+      const t0 = performance.now(), d = 600;
+      const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(animateFrom + (sum - animateFrom) * e); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    return sum;
+  };
+  let total = render();
+  card.addEventListener('sync', () => { total = render(); });
+  slots.forEach(s => s.addEventListener('click', () => {
+    if (s.classList.contains('on')) return;
+    s.classList.add('land');
+    void s.offsetWidth; s.classList.add('on'); const from = total; total = render(from);
+  }));
+  card.parentElement.querySelector('[data-reset]').addEventListener('click', () => {
+    const last = slots[slots.length - 1];
+    last.classList.remove('land', 'on');
+    total = render();
+  });
+});
+if (location.hash === '#lit') { document.querySelectorAll('.recipe .slot:not(.on)').forEach(s => s.classList.add('on')); document.querySelectorAll('[data-recipe]').forEach(c => c.dispatchEvent(new Event('sync'))); }
+</script>
+</body>
+</html>

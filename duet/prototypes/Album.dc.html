@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>C 集卡册 配方图鉴</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.pill{all:unset;cursor:pointer;padding:8px 16px;border:1px solid #17191C;border-radius:999px;font-size:14px;color:#17191C}
+.pill:hover{background:#F3F4F5}
+.row{background:#FFFFFF;border-radius:16px;border:1px solid transparent}
+.row.open{border-color:#2F55D4}
+.rb{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:24px;padding:16px}
+.tm{width:96px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.tm.gray{filter:grayscale(1);opacity:.75}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;width:160px;font-size:14px}
+.tile.dim{color:#60666D}
+a{color:#17191C}a:hover{color:#2F55D4}
+</style>
+</helmet>
+<div style="width:1440px;height:1420px;box-sizing:border-box;background:#F3F4F5;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px">
+  <header style="height:72px;padding:0 120px;display:flex;align-items:center;gap:40px">
+    <span class="hand" style="font-size:28px">婆婆纳</span>
+    <nav style="display:flex;gap:32px;flex:1">
+      <a href="#" style="text-decoration:none;border-bottom:1px solid #17191C;padding-bottom:4px">配方图鉴</a>
+      <a href="#" style="text-decoration:none;color:#60666D">回收广场</a>
+      <a href="#" style="text-decoration:none;color:#60666D">我的</a>
+    </nav>
+    <button class="pill" style="font-size:15px">扫描旧物</button>
+  </header>
+  <div style="padding:40px 120px 64px;display:flex;flex-direction:column;gap:48px">
+    <section style="display:flex;flex-direction:column;gap:20px">
+      <h1 class="hand" style="margin:0;font-size:40px;font-weight:400;line-height:1">我的旧物</h1>
+      <div style="background:#FFFFFF;border-radius:24px;padding:24px 32px;display:flex;gap:24px;align-items:flex-end">
+        <sc-for list="{{shelf}}" as="m" hint-placeholder-count="5">
+          <div class="{{m.cls}}">
+            <img src="{{m.src}}" alt="{{m.name}}" style="width:120px;height:120px;object-fit:contain">
+            <span>{{m.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0 0 4px;font-size:14px;font-weight:400;color:#60666D">{{g.title}}</h2>
+          <sc-for list="{{g.items}}" as="r" hint-placeholder-count="2">
+            <div class="{{r.rowCls}}">
+              <button class="rb" onClick="{{r.pick}}">
+                <img class="{{r.tmCls}}" src="{{r.img}}" alt="">
+                <span class="hand" style="width:240px;font-size:24px;line-height:30px">{{r.name}}</span>
+                <span style="display:flex;gap:4px;flex:1">
+                  <sc-for list="{{r.mats}}" as="m" hint-placeholder-count="3">
+                    <img src="{{m.src}}" alt="{{m.name}}" style="width:44px;height:44px;object-fit:contain">
+                  </sc-for>
+                </span>
+                <span style="font-size:14px;color:#60666D">{{r.lack}}</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{r.chev}}" fill="none" stroke="#17191C" stroke-width="1"></path></svg>
+              </button>
+              <sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
+                <div style="margin:0 16px;padding:20px 0;border-top:1px solid #E4E9EF;display:flex;align-items:center;gap:24px">
+                  <div data-picture-slot style="width:40px;height:40px;border-radius:50%;background:#E4E9EF;font-size:11px;color:#60666D;display:flex;align-items:center;justify-content:center;flex:none">形象</div>
+                  <p style="margin:0;flex:1;line-height:1.6">{{r.tip}}</p>
+                  <div style="display:flex;gap:8px"><button class="pill">就这样</button><button class="pill">换个做法</button></div>
+                  <sc-if value="{{r.canMake}}" hint-placeholder-val="{{true}}">
+                    <button style="all:unset;cursor:pointer;text-align:center;width:160px;height:48px;line-height:48px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500">开始做</button>
+                  </sc-if>
+                  <sc-if value="{{r.notYet}}" hint-placeholder-val="{{false}}">
+                    <a href="#" style="text-align:center;width:160px;height:48px;line-height:48px;border-radius:999px;border:1px solid #17191C;font-size:16px;font-weight:500;text-decoration:none">去回收广场找</a>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+const B = '/_blob/';
+const M = {
+  record: { n: '黑胶唱片', c: B + '70c41402eb26717ec3df74e44d5a9983', g: B + 'a20e62f3eca44215c0f86b0d947fe97b', own: true },
+  lens: { n: '旧镜头', c: B + '2e8e760b9f045a6b1eba00d7f98e7e7e', g: B + 'f0fe856e0d1f1f1b6f75b0567928fc25', own: true },
+  towel: { n: '旧毛巾', c: B + '024adab32bba8268a6e9d9b73bc817db', g: B + 'c15279e4c9ecf4a6ecbe61a369ee8f8b', own: true },
+  nut: { n: '黄铜螺母', c: B + '36a4209a0a84f2932982326a0ed0c6d5', g: B + '41ac3d02bea55fd4656492ff261dd312', own: false },
+  grille: { n: '音箱网罩', c: B + '78b86913732c479f6365c1a55353a91a', g: B + '7d3e11261b27e299a0d8e35d931ede25', own: false }
+};
+const R = [
+  { id: 'xg', name: '隙光·缝生灯', img: B + '7e6139a5aadf86f2a58265222500ded0', mats: ['record', 'lens'], tip: '唱片的纹路刚好能透光，镜头放在底座当聚光。可以先做一盏小的试试亮度。' },
+  { id: 'lx', name: '露息·声波雾皿', img: B + 'c874b818512dd7dce70efd0fb5aaaea6', mats: ['lens', 'towel'], tip: '毛巾剪成细条吸水，镜头盖住雾口，水汽会顺着弧面散开。' },
+  { id: 'xx', name: '星屑·折光音箱', img: B + '4652c3269cea550530ef2d1a46b82198', mats: ['record', 'lens', 'grille'], tip: '只差一块音箱网罩。回收广场上这类网罩很常见，找到后折光面就齐了。' },
+  { id: 'tz', name: '苔钟·机芯标本', img: B + '83996bfe1fd27bf6864b64595554f466', mats: ['lens', 'nut'], tip: '螺母用来固定镜头的边，换成别的金属小件也可以，要不要看看替代？' },
+  { id: 'fx', name: '风信·织网香器', img: B + 'd4a40977372a64ab0a942cf230714daf', mats: ['towel', 'nut', 'grille'], tip: '毛巾你已经有了，网罩和螺母可以一起在回收广场找。' },
+  { id: 'yh', name: '印痕·盲文声景盒', img: B + '5ea8341c9e459cc6f0e17e518072c32e', mats: ['record', 'grille', 'nut'], tip: '唱片做盒面，网罩当出声孔。还差两件，不着急，先收着。' }
+];
+class Component extends DCLogic {
+  state = { open: 'tz' };
+  renderVals() {
+    const open = this.state.open;
+    const all = R.map((r) => {
+      const lackKeys = r.mats.filter((k) => !M[k].own);
+      const miss = lackKeys.length;
+      const isOpen = r.id === open;
+      return {
+        ...r, miss, open: isOpen, canMake: miss === 0, notYet: miss > 0,
+        rowCls: isOpen ? 'row open' : 'row',
+        tmCls: miss ? 'tm gray' : 'tm',
+        lack: miss ? '差 ' + lackKeys.map((k) => M[k].n).join('、') : '',
+        chev: isOpen ? 'M3 10 L8 5 L13 10' : 'M3 6 L8 11 L13 6',
+        mats: r.mats.map((k) => ({ name: M[k].n, src: M[k].own ? M[k].c : M[k].g })),
+        pick: () => this.setState({ open: isOpen ? null : r.id })
+      };
+    });
+    const keys = ['record', 'lens', 'towel', 'nut', 'grille'];
+    return {
+      shelf: keys.map((k) => ({ name: M[k].n, src: M[k].own ? M[k].c : M[k].g, cls: M[k].own ? 'tile' : 'tile dim', label: M[k].own ? M[k].n : M[k].n + ' · 还没有' })),
+      groups: [
+        { title: '现在能做', items: all.filter((r) => r.miss === 0) },
+        { title: '差一件', items: all.filter((r) => r.miss === 1) },
+        { title: '还差几件', items: all.filter((r) => r.miss > 1) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

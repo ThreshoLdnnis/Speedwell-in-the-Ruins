@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>F 婆婆纳完整结构</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.hand{font-family:'莲生灵光体','Long Cang',cursive;font-weight:400}
+.pill{all:unset;cursor:pointer;box-sizing:border-box;padding:0 20px;height:44px;line-height:42px;border:1px solid #17191C;border-radius:999px;font-size:15px;color:#17191C;text-align:center}
+.pill:hover{background:#FFFFFF}
+.blue{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;height:52px;line-height:52px;padding:0 28px;border-radius:999px;background:#2F55D4;color:#FFFFFF;font-size:16px;font-weight:500}
+.ink{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;height:52px;line-height:52px;padding:0 28px;border-radius:999px;background:#17191C;color:#FFFFFF;font-size:16px;font-weight:500}
+.st{all:unset;cursor:pointer;display:flex;align-items:center;height:100%;box-sizing:border-box;font-size:17px;color:#60666D;border-bottom:1px solid transparent;margin-bottom:-1px}
+.st.on{color:#17191C;font-weight:500;border-bottom-color:#2F55D4}
+.ch{all:unset;cursor:pointer;box-sizing:border-box;height:36px;line-height:34px;padding:0 16px;border-radius:999px;border:1px solid #E4E9EF;font-size:14px;color:#60666D;background:#FFFFFF}
+.ch.on{border-color:#2F55D4;color:#2F55D4}
+.wk{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;width:100%;break-inside:avoid;margin-bottom:28px}
+.wk img.ph{width:100%;object-fit:cover;border-radius:16px;display:block}
+.wk:hover img.ph{outline:1px solid #17191C;outline-offset:3px}
+.ph.gray{filter:grayscale(1);opacity:.7}
+.tall{aspect-ratio:4/5}.sq{aspect-ratio:1/1}.wide{aspect-ratio:16/10}
+.mt{font-size:14px;color:#60666D;flex:1}.mt.can{color:#2F55D4}
+.big{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.big.gray{filter:grayscale(1);opacity:.75}
+.st96{width:96px;height:96px;object-fit:contain}.st60{width:60px;height:60px;object-fit:contain}
+.dk{all:unset;cursor:pointer;box-sizing:border-box;height:56px;min-width:56px;padding:0 16px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;color:#60666D;font-size:15px}
+.dk .lb{display:none}
+.dk.on{background:#F3F4F5;color:#17191C;font-weight:500}
+.dk.on .lb{display:inline}
+.scan{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;background:#2F55D4;display:flex;align-items:center;justify-content:center;margin:0 6px}
+.rt{box-sizing:border-box;background:#FFFFFF;border-radius:20px;border:1px solid #FFFFFF;padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.rt.lack{border-color:#17191C}
+a{color:#17191C}a:hover{color:#2F55D4}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#F3F4F5;color:#17191C;font-family:'PingFang SC','Noto Sans SC',sans-serif;font-size:15px">
+<div style="position:absolute;inset:0;overflow-y:auto;box-sizing:border-box;padding:0 64px 140px">
+
+  <sc-if value="{{v.find}}" hint-placeholder-val="{{true}}">
+    <header style="height:88px;display:flex;align-items:center;gap:48px;border-bottom:1px solid #E4E9EF;margin-bottom:24px">
+      <span class="hand" style="font-size:30px">婆婆纳</span>
+      <nav role="tablist" style="display:flex;gap:36px;height:100%">
+        <sc-for list="{{subs}}" as="s" hint-placeholder-count="3">
+          <button role="tab" class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button>
+        </sc-for>
+      </nav>
+    </header>
+  </sc-if>
+  <sc-if value="{{v.other}}" hint-placeholder-val="{{false}}">
+    <header style="height:88px;display:flex;align-items:center;border-bottom:1px solid #E4E9EF;margin-bottom:24px">
+      <span class="hand" style="font-size:30px">{{v.title}}</span>
+    </header>
+  </sc-if>
+
+  <sc-if value="{{v.hero}}" hint-placeholder-val="{{true}}">
+    <section style="position:relative;height:600px;background:#E4E9EF;border-radius:32px">
+      <div style="position:absolute;left:48px;top:48px;width:720px;height:504px">
+        <img class="{{hero.bigCls}}" src="{{hero.img}}" alt="{{hero.name}}">
+      </div>
+      <sc-for list="{{hero.mats}}" as="m" hint-placeholder-count="3">
+        <svg width="1312" height="600" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none"><line x1="{{m.x1}}" y1="{{m.y1}}" x2="{{m.x2}}" y2="{{m.y2}}" stroke="#17191C" stroke-width="1"></line><circle cx="{{m.x2}}" cy="{{m.y2}}" r="3" fill="#17191C"></circle></svg>
+      </sc-for>
+      <div style="position:absolute;left:808px;top:48px;width:140px;height:504px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center">
+        <sc-for list="{{hero.mats}}" as="m" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <img src="{{m.src}}" alt="{{m.name}}" class="{{m.stCls}}">
+            <sc-if value="{{m.own}}" hint-placeholder-val="{{true}}"><span style="font-size:14px;line-height:20px">{{m.name}}</span></sc-if>
+            <sc-if value="{{m.missing}}" hint-placeholder-val="{{false}}"><a href="#" onClick="{{toSwap}}" style="font-size:14px;line-height:20px">去找{{m.name}}</a></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position:absolute;left:988px;top:48px;width:276px;height:504px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px">
+        <span style="font-size:14px;color:#60666D">{{hero.status}}</span>
+        <h1 class="hand" style="margin:0;font-size:44px;font-weight:400;line-height:1.15">{{hero.name}}</h1>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div data-picture-slot style="width:36px;height:36px;border-radius:50%;background:#FFFFFF;font-size:11px;color:#60666D;display:flex;align-items:center;justify-content:center;flex:none">形象</div>
+          <p style="margin:0;line-height:1.6">{{hero.tip}}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{hero.canMake}}" hint-placeholder-val="{{true}}"><button class="blue">{{hero.go}}</button></sc-if>
+          <sc-if value="{{hero.notYet}}" hint-placeholder-val="{{false}}"><button class="ink" onClick="{{toSwap}}">去回收广场找</button></sc-if>
+          <button class="pill" onClick="{{next}}">换一件</button>
+        </div>
+      </div>
+    </section>
+    <section style="margin-top:40px;display:flex;flex-direction:column;gap:24px">
+      <sc-if value="{{v.tpl}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;gap:10px">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+            <button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{v.ppl}}" hint-placeholder-val="{{true}}">
+        <span style="font-size:14px;color:#60666D">大家最近做的</span>
+      </sc-if>
+      <div style="column-count:4;column-gap:24px">
+        <sc-for list="{{feed}}" as="w" hint-placeholder-count="8">
+          <button class="wk" onClick="{{w.pick}}">
+            <img class="{{w.phCls}}" src="{{w.img}}" alt="{{w.name}}">
+            <span class="hand" style="font-size:20px;line-height:26px">{{w.name}}</span>
+            <span style="display:flex;align-items:center;gap:8px;min-height:28px">
+              <span class="{{w.metaCls}}">{{w.meta}}</span>
+              <span style="display:flex;gap:2px">
+                <sc-for list="{{w.mats}}" as="m" hint-placeholder-count="3">
+                  <img src="{{m.src}}" alt="{{m.name}}" style="width:28px;height:28px;object-fit:contain">
+                </sc-for>
+              </span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{v.ai}}" hint-placeholder-val="{{false}}">
+    <section style="position:relative;height:600px;background:#E4E9EF;border-radius:32px;display:flex;gap:48px;padding:48px;box-sizing:border-box">
+      <div data-picture-slot style="flex:none;width:420px;height:504px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#60666D;font-size:14px">设计师形象</div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:24px">
+        <div style="background:#FFFFFF;border-radius:20px;padding:20px 24px;line-height:1.7;max-width:560px">我看了你的 4 件旧物。唱片和网罩放在一起最顺手，想做个能出声的东西，还是先随便看看？</div>
+        <div style="display:flex;align-items:center;gap:12px;height:60px;background:#FFFFFF;border:1px solid #2F55D4;border-radius:999px;padding:0 8px 0 24px">
+          <span style="flex:1;color:#B9BEC4;font-size:16px">比如：用旧毛巾做个能挂墙的东西</span>
+          <button aria-label="发送" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#2F55D4;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M10 16V4M5 9l5-5 5 5"></path></svg></button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="pill">只用我有的</button>
+          <button class="pill">差一件也行</button>
+          <button class="pill">适合送人的</button>
+        </div>
+      </div>
+    </section>
+    <section style="margin-top:40px;display:flex;flex-direction:column;gap:24px">
+      <span style="font-size:14px;color:#60666D">最近一起想的</span>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+        <sc-for list="{{aiRecent}}" as="w" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <img class="{{w.phCls}}" src="{{w.img}}" alt="{{w.name}}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block">
+            <span class="hand" style="font-size:20px;line-height:26px">{{w.name}}</span>
+            <span class="{{w.metaCls}}">{{w.meta}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{v.scan}}" hint-placeholder-val="{{false}}">
+    <section style="position:relative;height:600px;background:#E4E9EF;border-radius:32px">
+      <div style="position:absolute;left:48px;top:48px;width:720px;height:504px;background:#FFFFFF;border-radius:20px;display:flex;align-items:center;justify-content:center">
+        <svg width="720" height="504" aria-hidden="true" style="position:absolute;left:0;top:0" fill="none" stroke="#17191C" stroke-width="1"><path d="M190 92h-40v40M530 92h40v40M190 412h-40v-40M530 412h40v-40"></path></svg>
+        <img src="{{scanImg}}" alt="旧镜头" style="width:300px;height:300px;object-fit:contain">
+      </div>
+      <div style="position:absolute;left:840px;top:48px;width:424px;height:504px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px">
+        <span style="font-size:14px;color:#60666D">认出来了</span>
+        <h1 class="hand" style="margin:0;font-size:44px;font-weight:400;line-height:1.15">旧镜头</h1>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div data-picture-slot style="width:36px;height:36px;border-radius:50%;background:#FFFFFF;font-size:11px;color:#60666D;display:flex;align-items:center;justify-content:center;flex:none">形象</div>
+          <p style="margin:0;line-height:1.6">老相机上拆下来的镜头，能聚光也能折光。有 5 个模版用得上它。</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="blue" style="flex:1">收进我的旧物</button>
+          <button class="pill" style="height:52px;line-height:50px">重拍</button>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{v.swap}}" hint-placeholder-val="{{false}}">
+    <section style="position:relative;height:280px;background:#E4E9EF;border-radius:32px;display:flex;align-items:center;gap:40px;padding:0 64px;box-sizing:border-box">
+      <img src="{{lackImg}}" alt="黄铜螺母" style="width:180px;height:180px;object-fit:contain">
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:14px;color:#60666D">你缺的</span>
+        <span class="hand" style="font-size:40px;line-height:1.15">黄铜螺母</span>
+        <span>附近有 3 个人在送。拿到它，苔钟、风信、印痕和回声岛就都能做了。</span>
+      </div>
+      <button class="ink" onClick="{{lackOnly}}">只看这件</button>
+    </section>
+    <section style="margin-top:40px;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;gap:10px">
+        <sc-for list="{{swapChips}}" as="c" hint-placeholder-count="2">
+          <button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px">
+        <sc-for list="{{swapList}}" as="r" hint-placeholder-count="10">
+          <div class="{{r.cls}}">
+            <img src="{{r.src}}" alt="{{r.name}}" style="width:120px;height:120px;object-fit:contain">
+            <span class="hand" style="font-size:20px;line-height:26px">{{r.name}}</span>
+            <span style="font-size:14px;color:#60666D">{{r.who}} 送出</span>
+            <button class="pill" style="height:36px;line-height:34px;font-size:14px;margin-top:4px">要这件</button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{v.box}}" hint-placeholder-val="{{false}}">
+    <section style="background:#E4E9EF;border-radius:32px;padding:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px">
+      <sc-for list="{{shelf}}" as="s" hint-placeholder-count="4">
+        <div style="background:#FFFFFF;border-radius:20px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+          <img src="{{s.src}}" alt="{{s.name}}" style="width:150px;height:150px;object-fit:contain">
+          <span class="hand" style="font-size:22px;line-height:28px">{{s.name}}</span>
+          <span style="font-size:14px;color:#60666D">{{s.use}}</span>
+        </div>
+      </sc-for>
+      <button onClick="{{toScan}}" style="all:unset;cursor:pointer;box-sizing:border-box;height:280px;border-radius:20px;border:1px solid #B9BEC4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#60666D">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#60666D" stroke-width="1"><path d="M16 6v20M6 16h20"></path></svg>
+        <span>再扫一件</span>
+      </button>
+    </section>
+    <section style="margin-top:40px;display:flex;flex-direction:column;gap:24px">
+      <span style="font-size:14px;color:#60666D">这几件现在就能做</span>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+        <sc-for list="{{canList}}" as="w" hint-placeholder-count="4">
+          <button class="wk" onClick="{{w.open}}">
+            <img class="ph sq" src="{{w.img}}" alt="{{w.name}}">
+            <span class="hand" style="font-size:20px;line-height:26px">{{w.name}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{v.me}}" hint-placeholder-val="{{false}}">
+    <section style="background:#E4E9EF;border-radius:32px;padding:48px;display:flex;align-items:center;gap:32px">
+      <div data-picture-slot style="width:120px;height:120px;border-radius:50%;background:#FFFFFF;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#60666D">头像</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+        <span class="hand" style="font-size:36px;line-height:1.15">[昵称]</span>
+        <span style="color:#60666D">做过 [N] 件，[克数] 旧物没进垃圾桶</span>
+      </div>
+      <button class="pill">编辑</button>
+    </section>
+    <section style="margin-top:40px;display:flex;flex-direction:column;gap:24px">
+      <div role="tablist" style="display:flex;gap:36px;height:48px;border-bottom:1px solid #E4E9EF">
+        <sc-for list="{{meTabs}}" as="s" hint-placeholder-count="3">
+          <button role="tab" class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+        <sc-for list="{{meList}}" as="w" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <img src="{{w.img}}" alt="{{w.name}}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block">
+            <span class="hand" style="font-size:20px;line-height:26px">{{w.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+</div>
+
+<nav aria-label="主导航" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:8px;background:#FFFFFF;border:1px solid #E4E9EF;border-radius:999px;box-shadow:0 8px 24px rgba(23,25,28,.08)">
+  <button class="{{d.find}}" onClick="{{go.find}}" aria-label="发现">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg><span class="lb">发现</span>
+  </button>
+  <button class="{{d.swap}}" onClick="{{go.swap}}" aria-label="回收广场">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h14l-3-3M20 15H6l3 3"></path></svg><span class="lb">回收广场</span>
+  </button>
+  <button class="scan" onClick="{{go.scan}}" aria-label="扫描旧物">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M4 9V4h5M17 4h5v5M22 17v5h-5M9 22H4v-5M9 13h8"></path></svg>
+  </button>
+  <button class="{{d.box}}" onClick="{{go.box}}" aria-label="我的旧物">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v9"></path></svg><span class="lb">我的旧物</span>
+  </button>
+  <button class="{{d.me}}" onClick="{{go.me}}" aria-label="我的">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="4"></circle><path d="M4.5 20c1.5-3.5 4.3-5 7.5-5s6 1.5 7.5 5"></path></svg><span class="lb">我的</span>
+  </button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const B = '/_blob/';
+const M = {
+  record: { n: '黑胶唱片', c: B + '70c41402eb26717ec3df74e44d5a9983', g: B + 'a20e62f3eca44215c0f86b0d947fe97b', own: true },
+  lens: { n: '旧镜头', c: B + '2e8e760b9f045a6b1eba00d7f98e7e7e', g: B + 'f0fe856e0d1f1f1b6f75b0567928fc25', own: true },
+  towel: { n: '旧毛巾', c: B + '024adab32bba8268a6e9d9b73bc817db', g: B + 'c15279e4c9ecf4a6ecbe61a369ee8f8b', own: true },
+  nut: { n: '黄铜螺母', c: B + '36a4209a0a84f2932982326a0ed0c6d5', g: B + '41ac3d02bea55fd4656492ff261dd312', own: false },
+  grille: { n: '音箱网罩', c: B + '78b86913732c479f6365c1a55353a91a', g: B + '7d3e11261b27e299a0d8e35d931ede25', own: true }
+};
+const TPL = [
+  { id: 'c5', name: '星屑·折光音箱', img: B + '4652c3269cea550530ef2d1a46b82198', shape: 'tall', mats: ['record', 'lens', 'grille'], tip: '唱片做底座，镜头折光，网罩当出声面。三件你都有，今晚就能装好。' },
+  { id: 'c1', name: '隙光·缝生灯', img: B + '7e6139a5aadf86f2a58265222500ded0', shape: 'wide', mats: ['record', 'lens'], tip: '唱片的纹路刚好能透光，镜头放在底座当聚光。' },
+  { id: 'c3', name: '露息·声波雾皿', img: B + 'c874b818512dd7dce70efd0fb5aaaea6', shape: 'wide', mats: ['lens', 'towel'], tip: '毛巾剪成细条吸水，镜头盖住雾口，水汽顺着弧面散开。' },
+  { id: 'c2', name: '苔钟·机芯标本', img: B + '83996bfe1fd27bf6864b64595554f466', shape: 'tall', mats: ['lens', 'nut'], tip: '螺母用来固定镜头的边，换成别的金属小件也可以。' },
+  { id: 'c6', name: '芽架·磁浮水培灯', img: B + 'e165c3427ff5944666221e05e9af0bb3', shape: 'sq', mats: ['lens', 'towel'], tip: '镜头当灯罩聚光，毛巾垫在瓶底保湿。' },
+  { id: 'c4', name: '风信·织网香器', img: B + 'd4a40977372a64ab0a942cf230714daf', shape: 'wide', mats: ['towel', 'nut', 'grille'], tip: '网罩做外壳，毛巾吸香，差的螺母用来收口。' },
+  { id: 'c7', name: '印痕·盲文声景盒', img: B + '5ea8341c9e459cc6f0e17e518072c32e', shape: 'tall', mats: ['record', 'grille', 'nut'], tip: '唱片做盒面，网罩当出声孔，螺母压住盒角。' }
+];
+const T = Object.fromEntries(TPL.map((t) => [t.id, t]));
+const PPL = [
+  { id: 'e1', name: '回声岛', by: '阿梨', img: B + '608cef2d4424f8e19f08b48ad7d299e8', shape: 'sq', mats: ['record', 'lens', 'nut', 'towel', 'grille'], tip: '阿梨用了五件旧物。你有四件，只差几颗黄铜螺母固定灯臂。' },
+  { id: 'p3', name: '露息·声波雾皿', by: '周周', img: T.c3.img, shape: 'wide', mats: T.c3.mats, tip: '周周把毛巾换成了旧棉袜，效果差不多。' },
+  { id: 'p5', name: '星屑·折光音箱', by: '小满', img: T.c5.img, shape: 'tall', mats: T.c5.mats, tip: '小满把网罩刷成了白色，放在书架上很安静。' },
+  { id: 'e2', name: '回声岛', by: '老周', img: B + '0eb3bf0b0252c9dd828c4bc7a5b51bec', shape: 'sq', mats: ['record', 'lens', 'nut', 'towel'], tip: '这版没装小音箱，只差螺母。' },
+  { id: 'p4', name: '风信·织网香器', by: '桃子', img: T.c4.img, shape: 'wide', mats: T.c4.mats, tip: '桃子用的是旧音箱的整块网罩，没有剪。' },
+  { id: 'p6', name: '芽架·磁浮水培灯', by: '老周', img: T.c6.img, shape: 'sq', mats: T.c6.mats, tip: '老周种的是薄荷，镜头离叶子一指宽刚好。' },
+  { id: 'p7', name: '印痕·盲文声景盒', by: '木木', img: T.c7.img, shape: 'tall', mats: T.c7.mats, tip: '木木给奶奶做的，按一下盒角会放一段旧歌。' },
+  { id: 'p1', name: '隙光·缝生灯', by: '阿梨', img: T.c1.img, shape: 'wide', mats: T.c1.mats, tip: '阿梨把灯挂在窗边，白天也能看到唱片纹路的影子。' }
+];
+const SWAP = [
+  ['nut', '小林'], ['grille', '周周'], ['record', '桃子'], ['nut', '阿梨'], ['lens', '老周'],
+  ['towel', '木木'], ['nut', '老周'], ['towel', '小满'], ['lens', '阿梨'], ['record', '小林']
+];
+const SUBS = [['ppl', '社区'], ['tpl', '模版'], ['ai', 'AI 设计师']];
+const CHIPS = [['all', '全部'], ['can', '现在能做'], ['one', '差一件']];
+const TITLES = { swap: '回收广场', box: '我的旧物', me: '我的', scan: '扫描旧物' };
+const lackOf = (w) => w.mats.filter((k) => !M[k].own);
+class Component extends DCLogic {
+  state = { dock: 'find', sub: 'ppl', f: 'all', hp: 'e1', ht: 'c5', sf: 'all', mt: 'made' };
+  renderVals() {
+    const { dock, sub, f, hp, ht, sf, mt } = this.state;
+    const isPpl = sub === 'ppl';
+    const list = isPpl ? PPL : TPL;
+    const hid = isPpl ? hp : ht;
+    const h = list.find((w) => w.id === hid);
+    const hMiss = lackOf(h).length;
+    const n = h.mats.length;
+    const big = n <= 3;
+    const size = big ? 96 : 60;
+    const itemH = size + 24;
+    const gap = (504 - n * itemH) / (n + 1);
+    const mats = h.mats.map((k, i) => {
+      const cy = 48 + gap * (i + 1) + itemH * i + size / 2;
+      return {
+        name: M[k].n, src: M[k].own ? M[k].c : M[k].g, own: M[k].own, missing: !M[k].own,
+        stCls: big ? 'st96' : 'st60',
+        x1: 878 - size / 2 - 8, y1: cy, x2: 660, y2: 150 + (n > 1 ? (300 * i) / (n - 1) : 150)
+      };
+    });
+    const pickHero = (id) => this.setState(isPpl ? { hp: id } : { ht: id });
+    const feed = list
+      .map((w) => ({ ...w, lack: lackOf(w) }))
+      .filter((w) => isPpl || f === 'all' || (f === 'can' && w.lack.length === 0) || (f === 'one' && w.lack.length === 1))
+      .map((w) => ({
+        ...w,
+        phCls: 'ph ' + w.shape + (!isPpl && w.lack.length ? ' gray' : ''),
+        meta: isPpl ? w.by + ' 做的' : (w.lack.length ? '差' + w.lack.map((k) => M[k].n).join('、') : '现在能做'),
+        metaCls: !isPpl && !w.lack.length ? 'mt can' : 'mt',
+        mats: w.mats.map((k) => ({ name: M[k].n, src: M[k].own ? M[k].c : M[k].g })),
+        pick: () => pickHero(w.id)
+      }));
+    const status = (isPpl ? h.by + ' 做的，' : '') + (hMiss ? '你差一件就能做' : '你现在就能做');
+    const can = TPL.filter((t) => lackOf(t).length === 0);
+    const go = {};
+    ['find', 'swap', 'box', 'me', 'scan'].forEach((k) => { go[k] = () => this.setState({ dock: k }); });
+    const d = {};
+    ['find', 'swap', 'box', 'me'].forEach((k) => { d[k] = dock === k ? 'dk on' : 'dk'; });
+    const find = dock === 'find';
+    return {
+      v: {
+        find, other: !find, title: TITLES[dock] || '',
+        hero: find && sub !== 'ai', ai: find && sub === 'ai', tpl: sub === 'tpl', ppl: sub === 'ppl',
+        swap: dock === 'swap', box: dock === 'box', me: dock === 'me', scan: dock === 'scan'
+      },
+      d, go,
+      subs: SUBS.map(([id, label]) => ({ label, cls: id === sub ? 'st on' : 'st', pick: () => this.setState({ sub: id }) })),
+      chips: CHIPS.map(([id, label]) => ({ label, cls: id === f ? 'ch on' : 'ch', pick: () => this.setState({ f: id }) })),
+      hero: {
+        ...h, mats, bigCls: hMiss ? 'big gray' : 'big', status,
+        canMake: hMiss === 0, notYet: hMiss > 0, go: isPpl ? '做同款' : '开始做'
+      },
+      next: () => {
+        const ids = list.map((w) => w.id);
+        pickHero(ids[(ids.indexOf(hid) + 1) % ids.length]);
+      },
+      toSwap: () => this.setState({ dock: 'swap', sf: 'lack' }),
+      toScan: () => this.setState({ dock: 'scan' }),
+      lackOnly: () => this.setState({ sf: 'lack' }),
+      feed,
+      aiRecent: [T.c5, PPL[0], T.c3, T.c4].map((w) => {
+        const l = lackOf(w).length;
+        return { name: w.name, img: w.img, phCls: l ? 'ph gray' : 'ph', meta: l ? '还差一件' : '现在能做', metaCls: l ? 'mt' : 'mt can' };
+      }),
+      scanImg: M.lens.c,
+      lackImg: M.nut.c,
+      swapChips: [['all', '全部'], ['lack', '你缺的']].map(([id, label]) => ({ label, cls: id === sf ? 'ch on' : 'ch', pick: () => this.setState({ sf: id }) })),
+      swapList: SWAP.filter(([k]) => sf === 'all' || !M[k].own).map(([k, who]) => ({
+        name: M[k].n, src: M[k].c, who, cls: M[k].own ? 'rt' : 'rt lack'
+      })),
+      shelf: Object.entries(M).filter(([, m]) => m.own).map(([k, m]) => ({
+        name: m.n, src: m.c, use: '用在 ' + TPL.filter((t) => t.mats.includes(k)).length + ' 个模版里'
+      })),
+      canList: can.map((t) => ({ name: t.name, img: t.img, open: () => this.setState({ dock: 'find', sub: 'tpl', ht: t.id }) })),
+      meTabs: [['made', '做过的'], ['fav', '收藏'], ['gave', '送出的']].map(([id, label]) => ({ label, cls: id === mt ? 'st on' : 'st', pick: () => this.setState({ mt: id }) })),
+      meList: (mt === 'made' ? [T.c1, T.c6, T.c3] : mt === 'fav' ? [PPL[0], T.c7] : [M.towel, M.record].map((m) => ({ name: m.n, img: m.c })))
+        .map((w) => ({ name: w.name, img: w.img }))
+    };
+  }
+}
+</script>
+</body>
+</html>

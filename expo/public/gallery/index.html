@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>找灵感 · 废墟里的婆婆纳</title>
+  <link rel="icon" href="/objects/mark-29d.svg">
+  <link rel="stylesheet" href="wall.css">
+  <script type="module" src="wall.js"></script>
+</head>
+<body>
+  <script type="module" src="/shared/visit.js"></script>
+  <nav class="discovery" aria-label="找灵感">
+    <span aria-current="page">精选画廊</span><a id="cabinetTab" href="/work/models.html">3D 展柜</a><a href="/community/">社区作品</a><a href="/community/sharing.html" id="sharedItems">共享旧物</a>
+  </nav>
+  <main aria-label="收藏品墙">
+    <section aria-label="当前作品">
+      <div class="showcase">
+        <button type="button" class="neighbor" id="previous"></button>
+        <div id="stage"></div>
+        <a id="unfold" hidden draggable="false" href="/work/models.html"></a>
+        <button type="button" class="neighbor" id="next"></button>
+      </div>
+
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <h1></h1>
+        <dl id="originalItem"><dt>前身</dt><dd></dd></dl>
+        <div class="story">
+          <p id="note"></p>
+          <small><img id="creator" src="faces/b11.svg" alt="创作者" draggable="false"><span lang="en">designed with</span><img id="designer" src="faces/fang.svg" alt="AI 设计师" draggable="false"><span id="credit"></span></small>
+        </div>
+      </div>
+      <div class="actions">
+      <a id="openWork" href="/box/">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 40Q9 34 11 29L32 7Q35 4 40 9T41 16L19 37Q14 39 8 40ZM28 12L36 20M11 29Q16 31 19 37"/>
+        </svg>
+        <span></span>
+      </a>
+      <a id="takeApart" class="tool" aria-label="查看 3D 拆解" hidden draggable="false" href="/work/models.html">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 3Q33 7 42 11Q33 16 24 19Q15 16 6 11Q15 7 24 3Z"/>
+          <path d="M6 24Q14 28 24 32Q34 28 42 24L41 37Q33 42 24 45Q15 42 7 37ZM24 32V45"/>
+          <path d="M6 16V19M42 16V19M24 24V27"/>
+        </svg>
+      </a>
+      <button type="button" id="replay" class="tool" aria-haspopup="dialog" aria-label="看设计过程">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 10V6Q27 4 42 6Q44 19 42 33L37 34"/>
+          <path d="M6 13Q20 11 36 13Q38 28 36 42Q21 44 6 42Q4 28 6 13Z"/>
+          <path d="M17 21Q23 24 28 28Q22 32 17 35Q16 28 17 21Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button type="button" id="favorite" aria-label="收藏当前作品" aria-pressed="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="star" d="M23 4 Q24 1 25.5 5 L31 16 Q37 16 44 17 Q47 17.5 44 20 L34 29 L36.8 41 Q37 44 34 42 Q29 38 23.6 36 L12 42 Q9 43 10 40 L12.9 28 Q7 23 3.8 19 Q1 16.5 5 16.6 L17 15.5 Q20 9 23 4Z"/>
+          <path class="pencil" d="M19 14 L23 6 M33 28 L42 20 M12 39 Q18 36 21 35"/>
+          <path class="crayon" d="M21 16 L25 12 M14 21 L26 14 M10 22 L28 16 M13 24 L32 18 M16 26 L37 20 M17 29 L31 24 M16 32 L31 27 M15 36 L32 30 M24 33 L32 32 M30 35 L33 34"/>
+        </svg>
+      </button>
+      </div>
+    </section>
+    <div id="wall" role="group" aria-label="选择作品"></div>
+  </main>
+  <a id="peek" href="/community/sharing.html"><img width="42" height="42" alt=""><span><small>社区共享</small><strong></strong></span></a>
+  <dialog id="journey" aria-labelledby="journeyTitle">
+    <button class="dismiss" aria-label="关闭">×</button>
+    <div id="journal">
+      <div class="folio">设计回放　<button id="playback">再看一次 ↻</button></div>
+      <h2 id="journeyTitle"></h2>
+      <div id="drafts" aria-label="点选画稿查看设计思路"></div>
+      <p id="observation" aria-live="polite"></p>
+      <div class="links"><button id="takeOver">我也想做一个</button><a class="ink" id="inspect">查看 3D 拆解 ↗</a></div>
+    </div>
+    <div id="sources" hidden>
+      <div class="folio">一起设计</div>
+      <h2 id="sourceTitle"></h2>
+      <img alt="" width="118" height="118">
+      <a class="ink" id="own"></a>
+      <a id="album">从相册选照片 ↗</a>
+      <a id="borrow">去社区找共享旧物 ↗</a>
+    </div>
+  </dialog>
+</body>
+</html>

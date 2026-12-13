@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #active:target .pleat { transform-origin: 17px 78px; animation: unfold 2.6s ease-in-out infinite }
+      @keyframes unfold { 45%, 55% { transform: rotate(-13deg) } }
+    }
+  </style>
+  <clipPath id="disc"><circle cx="50" cy="50" r="46"/></clipPath>
+  <g id="active" clip-path="url(#disc)">
+    <path fill="#f3ca50" d="M0 0H100V100H0Z"/>
+    <path fill="#282a2b" d="M17 78L105 28L90 100Z"/>
+    <g class="pleat">
+      <path fill="#fff1bd" d="M17 78L72 12L100 55Z"/>
+      <path fill="#c78c18" d="M17 78L85 32L100 55Z"/>
+      <g class="pleat">
+        <path fill="#272828" d="M17 78L41 -1L77 17Z"/>
+        <path fill="#f7a820" d="M17 78L59 8L77 17Z"/>
+        <g class="pleat">
+          <path fill="#fff4cd" d="M17 78L10 17L47 1Z"/>
+          <path fill="#dc8e13" d="M17 78L28 9L47 1Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

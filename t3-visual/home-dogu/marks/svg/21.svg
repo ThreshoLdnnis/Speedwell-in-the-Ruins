@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 96" fill="none" stroke-linejoin="round">
+<title>婆婆纳 21 · 墙缝</title>
+<path stroke="#121315" stroke-width="3.2" stroke-linecap="round" d="M28 91C58 62 39 48 68 26M44 67Q50 42 28 29M46 61Q62 49 78 54"/>
+<path fill="#121315" fill-rule="evenodd" d="M44 71C32 73 22 69 14 52L22 54L20 49Q37 49 44 71M47 63Q57 48 82 52L77 57L83 58Q65 70 47 63M37 84Q41 72 65 74Q57 87 37 84M38 41Q36 29 47 22Q50 36 38 41"/>
+<path stroke="white" stroke-width="1.4" stroke-linecap="round" d="M23 57L39 67M53 62L73 55"/>
+<path fill="#3159d9" fill-rule="evenodd" d="M32 34C22 36 12 28 18 23Q21 20 25 25Q25 13 32 17Q39 21 32 34"/>
+<path fill="#3159d9" fill-rule="evenodd" d="M66 27C38 33 43 13 56 18C49 1 67-1 72 16C79 0 96 13 84 23C97 33 77 48 69 29C64 39 56 36 57 32Z"/>
+<circle cx="69" cy="23" r="4" fill="white"/>
+<path stroke="white" stroke-width="1.8" stroke-linecap="round" d="M69 23L64 14M69 23L78 18"/>
+</svg>

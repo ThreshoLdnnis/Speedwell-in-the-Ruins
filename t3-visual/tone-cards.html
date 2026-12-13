@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婆婆纳 · 配方卡基调探索 01</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<style>
+  :root {
+    /* 取自参考图 3（婆婆纳）与图 2（石缝里的花）的实测色 */
+    --sw-blue: #2C55BB;      /* 花瓣深色脉纹 */
+    --sw-blue-2: #4B64C1;    /* 花瓣主色 */
+    --sw-blue-3: #8EA6EE;    /* 浅瓣 */
+    --sw-leaf: #6F8E1E;      /* 新叶 */
+    --sw-leaf-2: #99B036;
+    --stone-1: #DFD5D2;      /* 石面亮部 */
+    --stone-2: #C0B8BD;
+    --stone-3: #A29B9B;
+    --stone-4: #57514F;
+    --stone-5: #343031;      /* 石缝 */
+    --stamen: #F3E9A8;       /* 花蕊点缀 */
+    --paper: #FAFBFD;      /* 蓝晒用的冷白纸 */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #E7E3E2;
+    color: var(--stone-5);
+    font: 14px/1.5 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 48px 64px;
+  }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header p { color: var(--stone-4); margin-top: 4px; }
+  .swatches { display: flex; gap: 6px; }
+  .swatches span { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgb(0 0 0 / .08); }
+  .board { display: grid; grid-template-columns: repeat(3, 360px); gap: 40px; justify-content: center; align-items: start; }
+  .col > h2 { font-size: 15px; font-weight: 600; }
+  .col > p { color: var(--stone-4); font-size: 13px; margin: 2px 0 14px; min-height: 40px; }
+  .rough { filter: url(#rough); }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* ---------- A 大面积婆婆纳蓝 ---------- */
+  .a { background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px rgb(44 85 187 / .12); }
+  .a .art { background: var(--sw-blue); color: #fff; position: relative; padding: 18px 18px 4px; }
+  .a .art svg.ill { width: 100%; height: auto; display: block; }
+  .a .tag { position: absolute; top: 16px; left: 16px; background: var(--stamen); color: var(--sw-blue); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .a .body { padding: 18px 20px 20px; }
+  .a h3 { font-family: "LXGW WenKai", "Kaiti SC", serif; font-size: 28px; color: var(--sw-blue); font-weight: 700; line-height: 1.15; }
+  .a .sub { color: var(--stone-4); font-size: 13px; margin-top: 4px; }
+  .a .need { margin-top: 16px; border-top: 1px solid #E4DED2; }
+  .a .need li { list-style: none; display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #E4DED2; font-size: 13px; }
+  .a .need { padding: 0; }
+  .a .need li .src { margin-left: auto; color: var(--stone-4); font-size: 12px; }
+  .a .need li.miss { color: var(--sw-blue); font-weight: 600; }
+  .a .need li.miss .src { color: var(--sw-blue); }
+  .a .foot { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; color: var(--stone-4); }
+  .a .foot b { display: block; font-size: 17px; color: var(--stone-5); font-weight: 600; }
+
+  /* ---------- B 石缝里开花 ---------- */
+  .b { background: var(--stone-1); border-radius: 4px; padding: 14px; position: relative; color: var(--stone-5); }
+  .b::before { content: ""; position: absolute; inset: 0; border-radius: 4px; pointer-events: none; opacity: .35;
+    background-image: radial-gradient(rgb(52 48 49 / .25) .6px, transparent .8px); background-size: 5px 5px; }
+  .b .frame { position: relative; border: 1px solid var(--stone-3); padding: 10px 10px 0; }
+  .b .frame i { position: absolute; width: 9px; height: 9px; border-color: var(--stone-5); border-style: solid; }
+  .b .frame i:nth-child(1) { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .b .frame i:nth-child(2) { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .b .frame i:nth-child(3) { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .b .frame i:nth-child(4) { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .b .row { display: flex; justify-content: space-between; font-size: 11px; color: var(--stone-4); letter-spacing: .04em; }
+  .b svg.ill { width: 100%; height: auto; display: block; color: var(--stone-5); }
+  .b h3 { font-size: 26px; font-weight: 700; letter-spacing: -.01em; margin-top: 14px; }
+  .b .sub { font-size: 13px; color: var(--stone-4); }
+  .b .progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; color: var(--stone-4); }
+  .b .progress .bar { flex: 1; height: 4px; background: var(--stone-2); border-radius: 2px; overflow: hidden; }
+  .b .progress .bar span { display: block; width: 80%; height: 100%; background: var(--sw-blue-2); }
+  .b .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .b .slot { aspect-ratio: 1; border-radius: 8px; background: #EEE8E6; display: grid; place-items: center; position: relative; }
+  .b .slot svg { width: 26px; height: 26px; }
+  .b .slot.miss { background: transparent; border: 1.5px dashed var(--stone-3); }
+  .b .slot.miss svg { opacity: .3; filter: grayscale(1); }
+  .b .slot small { position: absolute; bottom: -18px; font-size: 10px; color: var(--stone-4); white-space: nowrap; }
+  .b .slot.miss small { color: var(--sw-blue); font-weight: 600; }
+  .b .data { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 30px; border-top: 1px solid var(--stone-3); }
+  .b .data div { padding: 10px 0 2px; font-size: 11px; color: var(--stone-4); }
+  .b .data div + div { padding-left: 10px; border-left: 1px solid var(--stone-2); }
+  .b .data b { display: block; font-size: 18px; color: var(--stone-5); font-weight: 600; }
+  .b .data b.blue { color: var(--sw-blue); }
+
+  /* ---------- C 蓝晒 / 手绘蓝图 ---------- */
+  .c { background: var(--paper); color: var(--sw-blue); border-radius: 3px; padding: 18px 20px 20px; position: relative;
+    box-shadow: 0 1px 1px rgb(0 0 0 / .05), 0 8px 24px rgb(0 0 0 / .06);
+    background-image: linear-gradient(rgb(44 85 187 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(44 85 187 / .07) 1px, transparent 1px);
+    background-size: 18px 18px; }
+  .c, .c * { font-family: "LXGW WenKai", "Kaiti SC", serif; }
+  .c .top { display: flex; justify-content: space-between; font-size: 13px; }
+  .c svg.ill { width: 100%; height: auto; display: block; color: var(--sw-blue); margin-top: 6px; }
+  .c h3 { font-size: 30px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
+  .c .sub { font-size: 14px; opacity: .8; }
+  .c .need { margin-top: 12px; padding: 0; }
+  .c .need li { list-style: none; display: flex; align-items: baseline; gap: 8px; font-size: 14px; padding: 4px 0; border-bottom: 1px dashed rgb(44 85 187 / .35); }
+  .c .need li em { font-style: normal; width: 18px; height: 18px; border: 1.2px solid currentColor; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; flex: none; }
+  .c .need li .src { margin-left: auto; font-size: 12px; opacity: .85; }
+  .c .need li.miss { background: var(--stamen); margin: 0 -10px; padding: 6px 10px; border-radius: 4px; }
+  .c .need li.miss .src { opacity: 1; }
+  .c .foot { display: flex; gap: 18px; margin-top: 14px; font-size: 12px; }
+  .c .foot b { display: block; font-size: 19px; }
+
+  .note { max-width: 1160px; margin: 44px auto 0; color: var(--stone-4); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  </defs>
+  <!-- 婆婆纳：上、左、右三瓣大，下瓣小；白心，两根花蕊 -->
+  <symbol id="flower" viewBox="-12 -12 24 24">
+    <g fill="var(--petal, #4B64C1)">
+      <ellipse cx="0" cy="-5.6" rx="4.8" ry="5.6"/>
+      <ellipse cx="-5.8" cy="0" rx="5.6" ry="4.5"/>
+      <ellipse cx="5.8" cy="0" rx="5.6" ry="4.5"/>
+      <ellipse cx="0" cy="5.4" rx="3.4" ry="4.2"/>
+    </g>
+    <g stroke="var(--vein, #2C55BB)" stroke-width=".6" opacity=".7" fill="none">
+      <path d="M0-2.5V-9M-2.5 0H-9M2.5 0H9"/>
+    </g>
+    <circle r="2.5" fill="#fff"/>
+    <g stroke="#fff" stroke-width="1" stroke-linecap="round"><path d="M-.8-1.2L-3.4-5.2M.8-1.2L3.4-5.2"/></g>
+    <circle cx="-3.6" cy="-5.6" r="1.2" fill="var(--stamen-tip, #F3E9A8)"/>
+    <circle cx="3.6" cy="-5.6" r="1.2" fill="var(--stamen-tip, #F3E9A8)"/>
+  </symbol>
+  <!-- 回声岛：唱片托盘底座 + 弧形支架 + 旧镜头 + 光环 + 毛绒音响 -->
+  <symbol id="echo" viewBox="0 0 320 220">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 176 v9 a120 22 0 0 0 240 0 v-9"/>
+      <ellipse cx="160" cy="176" rx="120" ry="22"/>
+      <ellipse cx="160" cy="176" rx="88" ry="15" stroke-width="1" opacity=".6"/>
+      <ellipse cx="160" cy="176" rx="58" ry="10" stroke-width="1" opacity=".6"/>
+      <path d="M156 176v-8h8v8" />
+      <path d="M92 178 C 84 140, 86 110, 106 84" stroke-width="5"/>
+      <path d="M92 178 C 84 140, 86 110, 106 84" stroke-width="2"/>
+      <circle cx="116" cy="74" r="17"/>
+      <circle cx="116" cy="74" r="10"/>
+      <circle cx="116" cy="74" r="4"/>
+      <path d="M129 60 A72 72 0 1 1 257 126" stroke-width="3.2"/>
+      <path d="M215 132 q-6 0 -6 12 v18 q0 12 14 12 h34 q14 0 14 -14 v-16 q0 -12 -14 -12 z"/>
+      <circle cx="228" cy="153" r="13"/>
+      <g stroke-width="1.4"><path d="M223 148h0M228 146h0M233 148h0M222 153h0M228 153h0M234 153h0M223 158h0M228 160h0M233 158h0"/></g>
+      <g stroke-width="1.2" opacity=".8"><path d="M248 136l4 4M256 136l4 4M264 138l3 4M249 166l4 4M257 168l4 3M266 162l3 4"/></g>
+    </g>
+  </symbol>
+</svg>
+
+<header>
+  <div>
+    <h1>配方卡 · 三种基调</h1>
+    <p>同一张《回声岛》配方卡，内容不变，只换基调。颜色取自你给的婆婆纳和石缝照片。</p>
+  </div>
+  <div class="swatches" title="婆婆纳蓝 / 浅瓣 / 花蕊 / 新叶 / 石面 / 石缝">
+    <span style="background:#2C55BB"></span><span style="background:#4B64C1"></span><span style="background:#8EA6EE"></span>
+    <span style="background:#F3E9A8"></span><span style="background:#6F8E1E"></span>
+    <span style="background:#DFD5D2"></span><span style="background:#A29B9B"></span><span style="background:#343031"></span>
+  </div>
+</header>
+
+<main class="board">
+
+  <!-- A -->
+  <section class="col">
+    <h2>A · 大面积婆婆纳蓝</h2>
+    <p>你提的方向。蓝色做整块底，花蕊黄只用在标签上。参考了 Aesop 配方卡和陶瓷小店。</p>
+    <article class="a">
+      <div class="art">
+        <span class="tag">差 1 件解锁</span>
+        <svg class="ill rough" viewBox="0 0 320 220" style="color:#fff"><use href="#echo"/></svg>
+      </div>
+      <div class="body">
+        <h3>回声岛</h3>
+        <div class="sub">唱片托盘做底座，旧镜头当光环中心</div>
+        <ul class="need">
+          <li><svg width="16" height="16"><use href="#flower"/></svg>旧唱片机托盘<span class="src">我的旧物</span></li>
+          <li><svg width="16" height="16"><use href="#flower"/></svg>旧摄像头镜头<span class="src">我的旧物</span></li>
+          <li><svg width="16" height="16"><use href="#flower"/></svg>回收灯带 · 毛绒外套<span class="src">我的旧物</span></li>
+          <li class="miss"><svg width="16" height="16" style="--petal:#C0B8BD;--vein:#A29B9B"><use href="#flower"/></svg>弧形支撑件<span class="src">附近 300m 可换 →</span></li>
+        </ul>
+        <div class="foot tnum">
+          <span>材料成本<b>¥38</b></span><span>减废<b>1.14 kg</b></span><span>DIY<b>★★☆</b></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- B -->
+  <section class="col">
+    <h2>B · 石缝里开花</h2>
+    <p>底是废墟的石灰色，用工业制图的框角和数据。蓝色只开在集到的材料上，集齐一件开一朵。</p>
+    <article class="b">
+      <div class="frame">
+        <i></i><i></i><i></i><i></i>
+        <div class="row tnum"><span>NO.03</span><span>声光摆件</span></div>
+        <svg class="ill" viewBox="0 0 320 220"><use href="#echo"/></svg>
+      </div>
+      <h3>回声岛</h3>
+      <div class="sub">唱片托盘做底座，旧镜头当光环中心</div>
+      <div class="progress tnum"><span>4 / 5</span><div class="bar"><span></span></div><span>差 1 件</span></div>
+      <div class="slots">
+        <div class="slot"><svg><use href="#flower"/></svg><small>托盘</small></div>
+        <div class="slot"><svg><use href="#flower"/></svg><small>镜头</small></div>
+        <div class="slot"><svg><use href="#flower"/></svg><small>灯带</small></div>
+        <div class="slot"><svg><use href="#flower"/></svg><small>毛绒</small></div>
+        <div class="slot miss"><svg><use href="#flower"/></svg><small>支撑件</small></div>
+      </div>
+      <div class="data tnum">
+        <div>材料成本<b>¥38</b></div>
+        <div>减废<b class="blue">1.14 kg</b></div>
+        <div>DIY 难度<b>★★☆</b></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- C -->
+  <section class="col">
+    <h2>C · 蓝晒手稿（我提的）</h2>
+    <p>只用一种婆婆纳蓝的墨，在纸上手绘。部件编号和尺寸线来自工程图，笔触来自手作。</p>
+    <article class="c">
+      <div class="top tnum"><span>配方 No.03</span><span>差 1 件</span></div>
+      <svg class="ill rough" viewBox="0 0 320 220">
+        <use href="#echo"/>
+        <g fill="none" stroke="currentColor" stroke-width="1" opacity=".75">
+          <path d="M40 206 H280 M40 201 v10 M280 201 v10"/>
+          <path d="M134 74 L150 74 M150 74 l-4 -3 M150 74 l-4 3" transform="translate(-34 -30)"/>
+        </g>
+        <g fill="currentColor" font-size="12" font-family="LXGW WenKai, Kaiti SC, serif">
+          <text x="148" y="218">Ø 300</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.1">
+          <circle cx="62" cy="40" r="8"/><path d="M70 42 L100 66"/>
+          <circle cx="292" cy="40" r="8"/><path d="M286 46 L262 66"/>
+          <circle cx="300" cy="140" r="8"/><path d="M292 142 L272 148"/>
+          <circle cx="24" cy="150" r="8"/><path d="M32 154 L46 168"/>
+          <circle cx="56" cy="110" r="8" stroke-dasharray="3 2"/><path d="M64 112 L86 124" stroke-dasharray="3 2"/>
+        </g>
+        <g fill="currentColor" font-size="11" text-anchor="middle" font-family="LXGW WenKai, Kaiti SC, serif">
+          <text x="62" y="44">2</text><text x="292" y="44">3</text><text x="300" y="144">4</text><text x="24" y="154">1</text><text x="56" y="114">5</text>
+        </g>
+      </svg>
+      <h3>回声岛</h3>
+      <div class="sub">唱片托盘做底座，旧镜头当光环中心</div>
+      <ul class="need">
+        <li><em>1</em>旧唱片机托盘<span class="src">我的旧物 ✓</span></li>
+        <li><em>2</em>旧摄像头镜头<span class="src">我的旧物 ✓</span></li>
+        <li><em>3</em>回收灯带<span class="src">我的旧物 ✓</span></li>
+        <li><em>4</em>毛绒玩具外套<span class="src">我的旧物 ✓</span></li>
+        <li class="miss"><em>5</em>弧形支撑件<span class="src">附近 300m 可换 →</span></li>
+      </ul>
+      <div class="foot tnum">
+        <span>材料成本<b>¥38</b></span><span>减废<b>1.14 kg</b></span><span>DIY<b>★★☆</b></span>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<p class="note">成本、减废、距离都是占位数字。插图是临时画的线稿，只用来比较基调。</p>
+</body>
+</html>

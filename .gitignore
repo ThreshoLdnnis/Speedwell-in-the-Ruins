@@ -10,3 +10,8 @@ dist/
 .reform-dist-*/
 *.qoder.site
 *.qoder.site.bak
+
+# Local caches & raw reference dumps (excluded from cloud backup)
+.claude/
+t3-visual/refs/raw/
+t3-visual/site/.taste-skill/
