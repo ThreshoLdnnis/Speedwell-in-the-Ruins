@@ -1,4 +1,4 @@
-# 废墟里的婆婆纳
+# 废墟里的婆婆纳Popona
 
 **Speedwell in the Ruins · AI 驱动的环保循环、艺术再造与智能制造品牌**
 
